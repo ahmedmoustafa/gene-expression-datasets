@@ -1,0 +1,32 @@
+# Expression dataset audit and decision log
+
+## 2026-12-14 · Teaching release
+
+Reviewed the [starting revision](https://github.com/ahmedmoustafa/gene-expression-datasets/tree/94802c0451e258a038ec29632aab72939d0e97d8). [PR 4](https://github.com/ahmedmoustafa/gene-expression-datasets/pull/4) merged as [6a0413c](https://github.com/ahmedmoustafa/gene-expression-datasets/commit/6a0413c3f4dcb40e0f9c381d5ff9a68fa61adb5c). Scope covers the twelve canonical TSV matrices, their notes and the associated study keys. The alternative cleaned, long, and transformed files have not been certified as equivalent. No original measurement, header, article, or existing sample file was replaced.
+
+### How the evidence was checked
+
+Locally checked out files included Git LFS pointers and older exports. We used the canonical data objects, compared SHA-256 digests, parsed the complete tables, and checked feature and sample labels, dimensions, missing values, and duplicate profiles. The [manifest](matrix-manifest.csv) identifies the inputs. All twelve passed [the validation script](scripts/check_matrices.py). See [reproduction instructions](MATRIX-CHECKS.md). Treat a pointer, digest mismatch or incomplete download as an input error.
+
+The old generic rule inferred measurement scale from minima and maxima. A range cannot identify prior processing. The revised notes distinguish linear intensities, log values, signed values, and transformed TPM. Microarray rows are probe sets, which may include controls or multiple probes for a gene. No global transformation or normalization was applied to the archived matrices.
+
+### Findings, decisions, and residual issues
+
+| Study | Evidence and action | Status or follow-up |
+|---|---|---|
+| [IRF6](datasets/irf6) | [GSE5800](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE5800) contains processed array signals. Distinguish the supplied values from the CEL workflow described in the paper. | A verified pairing key remains unavailable. Never infer pairs from numeric suffixes. |
+| [HDAC1](datasets/hdac1) | All 12,488 rows have positive values across six arrays. Report the log scale if used and inspect each profile. | Three arrays per group limit precision. |
+| [Huntington’s disease](datasets/huntingtons) | The previous reference was Borovecki et al. [PMID 16043692](https://pubmed.ncbi.nlm.nih.gov/16043692/). [GSE8762](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE8762) cites [PMID 17724341](https://pubmed.ncbi.nlm.nih.gov/17724341/). All 54,675 parsed rows matched the GEO identifiers and all 22 measurements in order. Added [the accession key](datasets/huntingtons/huntingtons.samples.csv) for repeated Ctrl and HD labels. | Corrected. Preserve the bundled article as related reading. Apply the key before reordering. |
+| [Leukemia](datasets/leukemia) | Row means span approximately −0.756 to 3.655. The global mean is near zero. Removed the claim of per-gene centering. | Treat as signed values. Exact historical scaling needs independent documentation. |
+| [BRCA](datasets/breast_cancer) | [Salmon et al.](https://pubmed.ncbi.nlm.nih.gov/23341570/) compared irradiated lymphocytes. Corrected the biological description and clarified the scope of multiple testing. | Separate adjustments per contrast do not control a single pooled family by construction. |
+| [Diet](datasets/primates_diet) | [GSE6285](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6285) is a mouse brain study. Four diets occur in both processing batches. Documented the two parts of each suffix. | Include batch in the comparison. |
+| [Parkinson’s disease](datasets/parkinsons) | The file contains 19 control and 40 PD columns. [GSE72267](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72267) describes 20 controls in the design but lists 59 samples in total. | Keep 59, preserve nonconsecutive IDs, and do not impute missing participants or assume covariates. |
+| [Cognitive aging](datasets/cognitive_aging) | Three values are zero. The oldest label is M23 with 13 arrays. [GSE9990](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9990) mentions both 25 and 23 months. | Retain the archived labels. Document a zero policy and clarify the age definition before fitting a continuous slope. |
+| [Medulloblastoma](datasets/medulloblastoma) | All 73 subgroup prefixes agree with the supplied key. [GSE37418](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE37418) describes 76 profiles. | Corrected the claim that prefixes were absent. The reason three profiles are absent remains unresolved. |
+| [African apes](datasets/african_apes) | Human2 and Human3 match across all 12,252 rows. There are 39 columns for three species, fewer than the full [GSE426](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE426) series. | Preserve both columns. Resolve donor provenance before counting them as independent. Consider cross-species hybridization bias. |
+| [COVID-19](datasets/covid19) | All 126 IDs match the metadata. One age is missing and another profile has unknown sex. Requiring both age and a male or female entry leaves 124. | Explain exclusions and model assumptions. Transformed TPM cannot serve as raw counts. |
+| [Yeast](datasets/cell_cycle) | Fourteen ordered profiles lack within-time replication. The supplied labels do not establish a physical interval or synchronization method. | Use descriptive trajectories. Treat [Spellman et al.](https://pubmed.ncbi.nlm.nih.gov/9843569/) as background pending an exact crosswalk. |
+
+### Maintenance
+
+Append a dated entry whenever a study, key, checksum, or interpretation changes. Record the source, prior and new values, evidence, remaining uncertainty, commit or PR, and validation outcome. Keep historical files available. Only the Huntington’s matrix received a complete row-by-row comparison against a GEO series matrix during this review. Structural validation of other studies does not establish their full provenance.

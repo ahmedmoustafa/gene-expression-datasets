@@ -46,3 +46,5 @@ data = pd.read_table(URL, index_col=0)
 ```
 
 Check the study record and dataset notes before transforming values. Array rows can represent probe sets or controls. The range alone cannot identify a transformation. See [matrix checks](MATRIX-CHECKS.md) for dimensions, file checksums and a reproducible validation command.
+
+See the [audit and decision log](AUDIT-LOG.md) for study-specific corrections, evidence and open questions.
