@@ -18,13 +18,12 @@ Histone deacetylase 1 (HDAC1) removes acetyl groups from histones and is general
 
 ## File: `hdac1.tsv`
 
-- **Shape:** 12,488 genes × 6 samples
-- **Scale:** Raw intensity (apply $\log_2$ before differential analysis)
+- **Shape:** 12,488 probe sets × 6 samples
+- **Scale:** Linear intensity (inspect before transforming)
 
 ## Notes
 
-The older U74A v2 array carries roughly a quarter of the probes of the IRF6 chip.
-
+The six arrays compare KO with WT. The supplied intensities are positive. A difference of mean log2 intensities gives the log2 ratio of geometric means. With three arrays per group, show the individual measurements and check sensitivity to influential observations.
 
 ## Load
 
@@ -65,4 +64,4 @@ sapply(data[, 1:min(8, ncol(data))],
        function(x) c(min = min(x), median = median(x), max = max(x)))
 ```
 
-A `min` near zero with `max` in the thousands indicates **raw intensities** (apply `log2` before any test). A `min` near 0 to 5 with `max` around 10 to 18 indicates **log2-transformed** data, ready for analysis. A negative `min` indicates a **per-gene-centered or log-ratio** matrix (deviations rather than absolute expression).
+Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.

@@ -4,7 +4,7 @@
 
 ## Background
 
-Comparison of expression patterns across humans and African great apes (chimpanzee, bonobo, gorilla) in cultured fibroblasts. The goal is to identify lineage-specific expression changes that may underlie human-specific traits.
+The supplied subset contains human, bonobo and gorilla fibroblast profiles. The original study included additional samples.
 
 ## Experimental design
 
@@ -18,13 +18,12 @@ Comparison of expression patterns across humans and African great apes (chimpanz
 
 ## File: `african_apes.tsv`
 
-- **Shape:** 12,252 genes × 39 samples
-- **Scale:** Raw intensity (apply $\log_2$ before differential analysis)
+- **Shape:** 12,252 probe sets × 39 samples
+- **Scale:** Linear intensity (inspect before transforming)
 
 ## Notes
 
-Cross-species comparison; the differential-expression question changes meaning in an evolutionary context (lineage-specific patterns rather than treatment effects). The matrix is post-cleaning from the original GEO submission (rows that did not map cleanly across species were dropped).
-
+The Human2 and Human3 columns are identical across all 12,252 rows. Check source records before treating them as independent. Count the profile once in a sensitivity analysis and report the difference. Human probes can hybridize differently across species. A signal difference alone cannot distinguish sequence mismatch from expression change.
 
 ## Load
 
@@ -65,4 +64,4 @@ sapply(data[, 1:min(8, ncol(data))],
        function(x) c(min = min(x), median = median(x), max = max(x)))
 ```
 
-A `min` near zero with `max` in the thousands indicates **raw intensities** (apply `log2` before any test). A `min` near 0 to 5 with `max` around 10 to 18 indicates **log2-transformed** data, ready for analysis. A negative `min` indicates a **per-gene-centered or log-ratio** matrix (deviations rather than absolute expression).
+Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.

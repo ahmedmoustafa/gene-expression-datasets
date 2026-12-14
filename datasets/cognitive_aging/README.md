@@ -18,13 +18,12 @@ Hippocampal expression profiles were collected from rats at five ages spanning t
 
 ## File: `cognitive_aging.tsv`
 
-- **Shape:** 15,923 genes × 49 samples
-- **Scale:** Raw intensity (apply $\log_2$ before differential analysis)
+- **Shape:** 15,923 probe sets × 49 samples
+- **Scale:** Linear intensity (inspect before transforming)
 
 ## Notes
 
-Time course in age, not a two-group study. Sensible analyses are 5-condition one-way ANOVA or a continuous-age linear model (treating month-of-age as a covariate). A plain two-group t-test does not directly apply.
-
+Three entries are zero. A direct logarithm yields nonfinite values. Document an offset or a filtering rule and check how the choice affects estimates. Treat M3, M6, M9, M12 and M23 as separate groups of animals. Preserve the original IDs. The oldest group has 13 profiles. GSE9990 mentions both 25 and 23 months, so state the source of the label when modeling age.
 
 ## Load
 
@@ -65,4 +64,4 @@ sapply(data[, 1:min(8, ncol(data))],
        function(x) c(min = min(x), median = median(x), max = max(x)))
 ```
 
-A `min` near zero with `max` in the thousands indicates **raw intensities** (apply `log2` before any test). A `min` near 0 to 5 with `max` around 10 to 18 indicates **log2-transformed** data, ready for analysis. A negative `min` indicates a **per-gene-centered or log-ratio** matrix (deviations rather than absolute expression).
+Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.

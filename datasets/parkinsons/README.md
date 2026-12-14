@@ -18,13 +18,12 @@ Parkinson's disease (PD) is a progressive neurodegenerative disorder defined cli
 
 ## File: `parkinsons.tsv`
 
-- **Shape:** 22,277 genes × 59 samples
+- **Shape:** 22,277 probe sets × 59 samples
 - **Scale:** $\log_2$ (no transformation needed)
 
 ## Notes
 
-The original paper adjusted for sex, age, and treatment status. Without covariate adjustment, a per-gene t-test will produce a DEG list contaminated by demographic effects rather than disease biology.
-
+Use the 19 Ctrl and 40 PD columns present in this file. Preserve gaps in the numeric suffixes. A simple contrast describes an association. Verify any demographic covariates against original sample records before fitting an adjusted model.
 
 ## Load
 
@@ -65,4 +64,4 @@ sapply(data[, 1:min(8, ncol(data))],
        function(x) c(min = min(x), median = median(x), max = max(x)))
 ```
 
-A `min` near zero with `max` in the thousands indicates **raw intensities** (apply `log2` before any test). A `min` near 0 to 5 with `max` around 10 to 18 indicates **log2-transformed** data, ready for analysis. A negative `min` indicates a **per-gene-centered or log-ratio** matrix (deviations rather than absolute expression).
+Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.
