@@ -4,7 +4,7 @@
 
 ## Background
 
-Multi-omic profiling of 102 hospitalized COVID-19 patients and 26 controls, with severity stratified by ICU admission. The original study used plasma for proteomics, metabolomics, and lipidomics, and used **leukocytes isolated from whole blood** (LeukoLOCK protocol) for the RNA-seq arm. This dataset is the leukocyte transcriptome arm.
+The original study examined several molecular measurements in hospitalized patients. This file contains the leukocyte transcriptomic subset.
 
 ## Experimental design
 
@@ -23,8 +23,7 @@ Multi-omic profiling of 102 hospitalized COVID-19 patients and 26 controls, with
 
 ## Notes
 
-The matrix has been pre-processed: TPM-normalized, log-transformed via `log2(TPM + 1)`, and zero-variance rows (genes never detected) removed. Per-sample metadata (age, sex, severity, condition) is in `covid19.meta.csv`. The analytical question is the *interaction* between COVID status and severity, which requires a covariate-adjusted linear model (e.g., `pydeseq2`, `limma`); a plain two-group t-test will produce a DEG list dominated by ICU/age/sex effects.
-
+Match [the metadata](covid19.meta.csv) by sample. The matrix includes 100 COVID and 26 NONCOVID profiles. One age is missing and a different profile has unknown sex. A complete-case analysis requiring age and recorded male or female sex has 124 observations. Report the analytic denominator. Model the supplied log2(TPM + 1) values as continuous measurements. ICU status is observational. A comparison within one stratum differs from an interaction test.
 
 ## Load
 
@@ -65,4 +64,4 @@ sapply(data[, 1:min(8, ncol(data))],
        function(x) c(min = min(x), median = median(x), max = max(x)))
 ```
 
-A `min` near zero with `max` in the thousands indicates **raw intensities** (apply `log2` before any test). A `min` near 0 to 5 with `max` around 10 to 18 indicates **log2-transformed** data, ready for analysis. A negative `min` indicates a **per-gene-centered or log-ratio** matrix (deviations rather than absolute expression).
+Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.

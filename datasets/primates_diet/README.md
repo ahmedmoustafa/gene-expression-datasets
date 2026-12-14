@@ -18,13 +18,12 @@ Tested whether expression differences observed between human and chimpanzee brai
 
 ## File: `primates_diet.tsv`
 
-- **Shape:** 43,014 genes × 24 samples
-- **Scale:** Raw intensity (apply $\log_2$ before differential analysis)
+- **Shape:** 43,014 probe sets × 24 samples
+- **Scale:** Linear intensity (inspect before transforming)
 
 ## Notes
 
-Multi-condition design; small per-cell sample size (3) limits the resolution of any one comparison.
-
+The digit before the period indicates processing batch and the final digit identifies a replicate within that combination. All four diets occur in both batches. Include batch in the analysis and check within-batch agreement. The measured tissue is mouse brain.
 
 ## Load
 
@@ -65,4 +64,4 @@ sapply(data[, 1:min(8, ncol(data))],
        function(x) c(min = min(x), median = median(x), max = max(x)))
 ```
 
-A `min` near zero with `max` in the thousands indicates **raw intensities** (apply `log2` before any test). A `min` near 0 to 5 with `max` around 10 to 18 indicates **log2-transformed** data, ready for analysis. A negative `min` indicates a **per-gene-centered or log-ratio** matrix (deviations rather than absolute expression).
+Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.

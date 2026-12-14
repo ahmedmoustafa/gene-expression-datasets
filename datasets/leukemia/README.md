@@ -18,13 +18,12 @@ The classic study that introduced gene-expression profiling as a tool for cancer
 
 ## File: `leukemia.tsv`
 
-- **Shape:** 7,129 genes × 38 samples
-- **Scale:** Log-ratio, per-gene centered (~62% of values are negative; *do not* re-apply log)
+- **Shape:** 7,129 probe sets × 38 samples
+- **Scale:** Signed expression values, centered across the matrix
 
 ## Notes
 
-The matrix is normalized as a deviation from each gene's overall mean, so values are signed. Skip any `log2()` step in the pipeline; the data is already in log space.
-
+The supplied values are signed. The overall mean is approximately zero, but individual row means vary. Avoid another logarithm and report differences on the supplied scale. A difference here does not establish a fold change in the original intensities. The 38 profiles are the training set. An in-sample difference cannot establish predictive accuracy.
 
 ## Load
 
@@ -65,4 +64,4 @@ sapply(data[, 1:min(8, ncol(data))],
        function(x) c(min = min(x), median = median(x), max = max(x)))
 ```
 
-A `min` near zero with `max` in the thousands indicates **raw intensities** (apply `log2` before any test). A `min` near 0 to 5 with `max` around 10 to 18 indicates **log2-transformed** data, ready for analysis. A negative `min` indicates a **per-gene-centered or log-ratio** matrix (deviations rather than absolute expression).
+Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.

@@ -18,13 +18,12 @@ Medulloblastoma is a malignant pediatric brain tumor with four molecular subgrou
 
 ## File: `medulloblastoma.tsv`
 
-- **Shape:** 54,675 genes × 73 samples
+- **Shape:** 54,675 probe sets × 73 samples
 - **Scale:** $\log_2$ (no transformation needed)
 
 ## Notes
 
-Sample condition labels are *not* in the column names; load `medulloblastoma.samples.tsv` for the sample-to-subgroup mapping. Multi-condition design requires either pairwise t-tests with shared FDR or one-way ANOVA.
-
+Group prefixes are present in the matrix. Match [the sample sheet](medulloblastoma.samples.tsv) by Sample and verify the Condition column against each prefix. The teaching matrix contains 73 of the 76 profiles described in GSE37418. Do not infer the reasons for exclusion from the names alone.
 
 ## Load
 
@@ -65,4 +64,4 @@ sapply(data[, 1:min(8, ncol(data))],
        function(x) c(min = min(x), median = median(x), max = max(x)))
 ```
 
-A `min` near zero with `max` in the thousands indicates **raw intensities** (apply `log2` before any test). A `min` near 0 to 5 with `max` around 10 to 18 indicates **log2-transformed** data, ready for analysis. A negative `min` indicates a **per-gene-centered or log-ratio** matrix (deviations rather than absolute expression).
+Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.

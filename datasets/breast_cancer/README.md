@@ -4,27 +4,26 @@
 
 ## Background
 
-Identified expression-based markers that distinguish lymphoblastoid cell lines from BRCA1 and BRCA2 mutation carriers from controls, with the goal of supporting non-invasive screening for hereditary breast cancer susceptibility.
+The study compared responses to irradiation in lymphocytes from BRCA1 and BRCA2 mutation carriers and controls.
 
 ## Experimental design
 
 | | |
 |---|---|
 | Organism | Human |
-| Tissue | Lymphoblastoid cell lines |
+| Tissue | Irradiated lymphocytes |
 | Conditions | Ctrl (9), BRCA1 (9), BRCA2 (8) |
 | Samples | 26 |
 | Platform | Affymetrix Human Genome U133A Array |
 
 ## File: `breast_cancer.tsv`
 
-- **Shape:** 22,277 genes × 26 samples
+- **Shape:** 22,277 probe sets × 26 samples
 - **Scale:** $\log_2$ (no transformation needed)
 
 ## Notes
 
-Three-condition design encoded directly in column names (`Ctrl_*`, `BRCA1_*`, `BRCA2_*`); no separate sample sheet needed. Suitable analyses are pairwise t-tests with shared FDR (Ctrl-vs-BRCA1, Ctrl-vs-BRCA2, BRCA1-vs-BRCA2) or one-way ANOVA across the three groups.
-
+This study examined gene expression in irradiated lymphocytes. The groups describe carrier status. Choose a planned contrast or an omnibus test. If the inferential family covers several contrasts, apply the adjustment to the combined set of P values. Separate adjustments within each contrast answer a different question.
 
 ## Load
 
@@ -65,4 +64,4 @@ sapply(data[, 1:min(8, ncol(data))],
        function(x) c(min = min(x), median = median(x), max = max(x)))
 ```
 
-A `min` near zero with `max` in the thousands indicates **raw intensities** (apply `log2` before any test). A `min` near 0 to 5 with `max` around 10 to 18 indicates **log2-transformed** data, ready for analysis. A negative `min` indicates a **per-gene-centered or log-ratio** matrix (deviations rather than absolute expression).
+Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.

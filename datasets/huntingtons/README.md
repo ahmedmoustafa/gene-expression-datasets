@@ -1,6 +1,6 @@
 # Huntington's disease blood transcriptomics
 
-**Source:** Borovecki F et al., 2005. *Genome-wide expression profiling of human blood reveals biomarkers for Huntington's disease*. Proc Natl Acad Sci U S A. PMID: [16043692](https://pubmed.ncbi.nlm.nih.gov/16043692/) | GEO: [GSE8762](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE8762)
+**Source:** *Analysis of potential transcriptomic biomarkers for Huntington’s disease in peripheral blood* (2007). PMID: [17724341](https://pubmed.ncbi.nlm.nih.gov/17724341/) | GEO: [GSE8762](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE8762)
 
 ## Background
 
@@ -18,13 +18,12 @@ Huntington's disease (HD) is a fatal neurodegenerative disorder caused by an exp
 
 ## File: `huntingtons.tsv`
 
-- **Shape:** 54,675 genes × 22 samples
+- **Shape:** 54,675 probe sets × 22 samples
 - **Scale:** $\log_2$ (no transformation needed)
 
 ## Notes
 
-Two-condition comparison; ports a standard differential-expression pipeline cleanly.
-
+The headers repeat Ctrl ten times and HD twelve times. Use [the sample key](huntingtons.samples.csv) in file order before reordering any columns. The feature identifiers and 22 measurements in each of the 54,675 rows agree with the [GSE8762 series matrix](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE8nnn/GSE8762/matrix/GSE8762_series_matrix.txt.gz). The sample accessions follow that file. The accompanying Borovecki et al. [paper](https://pubmed.ncbi.nlm.nih.gov/16043692/) is earlier related work. For this matrix, cite PMID 17724341.
 
 ## Load
 
@@ -65,4 +64,4 @@ sapply(data[, 1:min(8, ncol(data))],
        function(x) c(min = min(x), median = median(x), max = max(x)))
 ```
 
-A `min` near zero with `max` in the thousands indicates **raw intensities** (apply `log2` before any test). A `min` near 0 to 5 with `max` around 10 to 18 indicates **log2-transformed** data, ready for analysis. A negative `min` indicates a **per-gene-centered or log-ratio** matrix (deviations rather than absolute expression).
+Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.

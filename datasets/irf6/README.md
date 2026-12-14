@@ -18,13 +18,12 @@ Variants in the Interferon Regulatory Factor 6 (*IRF6*) gene cause Van der Woude
 
 ## File: `irf6.tsv`
 
-- **Shape:** 45,101 genes × 6 samples
-- **Scale:** Raw intensity (apply $\log_2$ before differential analysis)
+- **Shape:** 45,101 probe sets × 6 samples
+- **Scale:** Linear intensity (inspect before transforming)
 
 ## Notes
 
-Used as the in-class case study in BIOT 5206 Lecture 8. The lecture pipeline log-transforms this dataset as a teaching moment.
-
+These are positive, processed array intensities, distinct from raw CEL files. The GEO sample records describe MAS 5.0 processing. For a classroom comparison, check distributions and justify a log2 transformation. The published paired analysis requires a pairing key that the column aliases alone do not provide.
 
 ## Load
 
@@ -65,4 +64,4 @@ sapply(data[, 1:min(8, ncol(data))],
        function(x) c(min = min(x), median = median(x), max = max(x)))
 ```
 
-A `min` near zero with `max` in the thousands indicates **raw intensities** (apply `log2` before any test). A `min` near 0 to 5 with `max` around 10 to 18 indicates **log2-transformed** data, ready for analysis. A negative `min` indicates a **per-gene-centered or log-ratio** matrix (deviations rather than absolute expression).
+Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.

@@ -4,7 +4,7 @@
 
 ## Background
 
-The classic cell cycle dataset. Yeast cultures were synchronized via three different methods (alpha factor, cdc15 arrest, cdc28 arrest, plus an elutriation series), then sampled at regular time points across one to two cell cycles. This subset is the alpha-factor time course (T0.0 through T6.5, 14 time points in 0.5-cycle increments).
+The linked study examined cell cycle regulation in budding yeast. This teaching file contains 14 ordered profiles, T0.0 through T6.5. Treat Spellman et al. as the biological reference until an exact sample crosswalk is available.
 
 ## Experimental design
 
@@ -19,12 +19,11 @@ The classic cell cycle dataset. Yeast cultures were synchronized via three diffe
 ## File: `cell_cycle.tsv`
 
 - **Shape:** 6,006 genes × 14 time points
-- **Scale:** Log-ratio (signed, vs reference time point)
+- **Scale:** Signed log-ratios
 
 ## Notes
 
-**Time course, no replicates.** A per-gene t-test does *not* apply. Standard methods for this dataset are time-series analyses: Fourier (`JTK_CYCLE`), autocorrelation, sinusoidal regression. A pivot to time-series methodology is required; a plain t-test framing will produce a wrong-shaped analysis.
-
+There is one observation per time label. Preserve the order and analyze trajectories descriptively. Adjacent columns cannot serve as independent replicates. The teaching labels alone do not establish physical time units, synchronization method, or exact correspondence to a particular series from the linked paper. Report those limitations when comparing patterns.
 
 ## Load
 
@@ -65,4 +64,4 @@ sapply(data[, 1:min(8, ncol(data))],
        function(x) c(min = min(x), median = median(x), max = max(x)))
 ```
 
-A `min` near zero with `max` in the thousands indicates **raw intensities** (apply `log2` before any test). A `min` near 0 to 5 with `max` around 10 to 18 indicates **log2-transformed** data, ready for analysis. A negative `min` indicates a **per-gene-centered or log-ratio** matrix (deviations rather than absolute expression).
+Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.
