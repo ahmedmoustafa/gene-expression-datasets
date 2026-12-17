@@ -27,6 +27,16 @@ The old generic rule inferred measurement scale from minima and maxima. A range 
 | [COVID-19](datasets/covid19) | All 126 IDs match the metadata. One age is missing and another profile has unknown sex. Requiring both age and a male or female entry leaves 124. | Explain exclusions and model assumptions. Transformed TPM cannot serve as raw counts. |
 | [Yeast](datasets/cell_cycle) | Fourteen ordered profiles lack within-time replication. The supplied labels do not establish a physical interval or synchronization method. | Use descriptive trajectories. Treat [Spellman et al.](https://pubmed.ncbi.nlm.nih.gov/9843569/) as background pending an exact crosswalk. |
 
+## 2026-12-17 · Diet study tissue
+
+The 2026-12-14 entry above described [the diet matrix](datasets/primates_diet) as mouse brain and linked GSE6285. That was wrong. No measurement or header changed.
+
+- **Prior value.** Tissue: brain. Series: [GSE6285](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6285).
+- **New value.** Tissue: liver. Series: [GSE6297](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6297).
+- **Evidence.** Mean intensities are about 7,000 for albumin (1425260_at), 5,400 for Apoa1 (1419232_a_at) and 3,000 for transthyretin (1455913_x_at). Snap25, Plp1, Gfap and Mbp probe sets are between 5 and 15, at background. With batch in the model, every diet pair differs at BH 0.05 except cafeteria against fast food. [Somel et al.](https://pubmed.ncbi.nlm.nih.gov/18231591/) report that pattern for liver and no significant diet effect in brain. GEO titles GSE6297 as liver and GSE6285 as brain.
+- **Remaining uncertainty.** The matrix was not compared row by row with the GSE6297 series matrix. Probe set to gene assignments were not checked against the platform table.
+- **Validation.** The matrix checksum is unchanged. Only notes changed.
+
 ### Maintenance
 
 Append a dated entry whenever a study, key, checksum, or interpretation changes. Record the source, prior and new values, evidence, remaining uncertainty, commit or PR, and validation outcome. Keep historical files available. Only the Huntington’s matrix received a complete row-by-row comparison against a GEO series matrix during this review. Structural validation of other studies does not establish their full provenance.
