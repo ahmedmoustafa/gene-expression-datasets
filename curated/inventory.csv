@@ -1,0 +1,12 @@
+"study","source","platform","scale","rows","samples","controls","duplicates","no_symbol","ambiguous"
+"cell_cycle","GSE24","GPL59","signed log ratio",4830,14,0,0,1880,0
+"hdac1","GSE5583","GPL81","linear",12422,6,66,0,459,491
+"leukemia","golubEsets 1.56.0","GPL80","within-array z score",7071,38,58,0,656,392
+"african_apes","GSE426","GPL8300","linear",12558,38,67,1,399,664
+"primates_diet","GSE6297","GPL1261","log2 RMA",45037,24,64,0,5190,1196
+"breast_cancer","GSE39976","GPL571","log2",22215,26,62,0,1071,1223
+"parkinsons","GSE72267","GPL571","log2",22215,59,62,0,1071,1223
+"cognitive_aging","GSE9990","GPL341","linear",15866,49,57,0,2298,670
+"covid19","GSE157103","GPL24676","log2(TPM + 1)",18318,126,0,0,0,0
+"huntingtons","GSE8762","GPL570","log2",54613,22,62,0,9505,2214
+"medulloblastoma","GSE37418","GPL570","log2",54613,73,62,0,9505,2214

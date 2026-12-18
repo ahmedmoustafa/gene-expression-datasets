@@ -1,6 +1,6 @@
 # GEO comparison · 18 December 2026
 
-These are original deposited processed measurements. The workflow starts from GEO series matrices and the COVID-19 TPM supplement. It does not repeat primary processing of CEL files or reads. The Golub leukemia matrix has no verified corresponding GEO deposit here. Keep its original identifiers and cite the paper.
+These are original deposited processed measurements. The workflow starts from GEO series matrices and the COVID-19 TPM supplement. It does not repeat primary processing of CEL files or reads. The Golub leukemia matrix has no verified corresponding GEO deposit here. The [additional input manifest](curation-inputs.csv) now pins the historical Bioconductor training cohort and four more platform tables. See the [curated release](../curated/README.md) for the verified Golub transformation.
 
 ## Reproduce the checks
 
@@ -13,7 +13,7 @@ diff provenance/geo-comparison.csv ../geo-results/geo-comparison.csv
 diff provenance/yeast-discordant.txt ../geo-results/yeast-discordant.txt
 ```
 
-[File URLs and SHA-256 hashes](geo-files.tsv) cover 16 compressed inputs, including platform annotations. If a file changes, inspect the revision before accepting a new hash. The [sample map](geo-samples.tsv) follows teaching column order. Existing keys, titles and profile similarity guided matching. Verification aligns identifiers and compares every eligible measurement, with the rules below. Matching expression cannot independently authenticate donor identity. See [row and sample counts](geo-comparison.csv).
+[File URLs and SHA-256 hashes](geo-files.tsv) cover the first 16 of 21 compressed inputs, including platform annotations. If a file changes, inspect the revision before accepting a new hash. The [sample map](geo-samples.tsv) follows teaching column order. Existing keys, titles and profile similarity guided matching. Verification aligns identifiers and compares every eligible measurement, with the rules below. Matching expression cannot independently authenticate donor identity. See [row and sample counts](geo-comparison.csv).
 
 Each RDS contains a numeric matrix in teaching sample order with source rows and precision subject to the selections below. Use readRDS to load one. The optional [analysis helper](../scripts/analysis_view.R) accepts finite matrices with unique names. Review controls and duplicates before fitting. Retain the input for comparison.
 
