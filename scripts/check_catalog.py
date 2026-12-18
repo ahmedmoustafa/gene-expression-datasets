@@ -92,3 +92,10 @@ for entry in catalog:
 if json.loads(read(".zenodo.json"))["version"]!="1.1.0" or 'version: "1.1.0"' not in read("CITATION.cff"):
     raise ValueError("Collection version mismatch")
 print("Both download editions, local anchors and citation versions checked")
+
+fixed = read("downloads-v1.1.0.md")
+pin = "d1f391989497c01487f1b107e771d9e291bfe267"
+for entry in catalog:
+    k = entry["study"]
+    for path in (f"curated/{k}.zip", f"analysis/{k}_analysis.zip"):
+        assert fixed.count(f"/{pin}/{path})") == 1, path

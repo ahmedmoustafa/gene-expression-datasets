@@ -33,7 +33,7 @@ This page records the normalization of every study. The sample diagnostics (figu
 
 ## Features that a two-sample test cannot evaluate
 
-A t test needs variation in at least one of the two groups it compares. When a feature has exactly the same value in every sample of both groups, the test stops with an error ("data are essentially constant" in R) or returns a missing value. [qc_untestable_features.tsv](qc_untestable_features.tsv) lists every such feature, so that an analysis can exclude them by ID before testing.
+For an unpaired Welch test, check variation within the two groups you actually compare. If both groups have zero variance, the standard error is zero even if their means differ. [qc_untestable_features.tsv](qc_untestable_features.tsv) flags features for review across several possible comparisons. Keep the full matrix.
 
 | Study | Features listed | Cause | Comparisons affected |
 |---|---:|---|---|
@@ -41,7 +41,7 @@ A t test needs variation in at least one of the two groups it compares. When a f
 | COVID-19 and intensive care | 987 of 18,318 | The gene has zero TPM in every sample of two or more of the four cells formed by COVID-19 status and ICU status. | Comparisons within one ICU level or within one disease group. The comparison of all COVID-19 with all other patients is unaffected. |
 | The other ten studies | 0 | | None |
 
-The listed features carry no information for the affected comparison, so removing them does not discard evidence. It does change the number of tests, and with it the BH adjustment, so report the number removed. To exclude them in R, read the table and keep `x[!rownames(x) %in% listed$id[listed$study == study], ]`. A subset that you define yourself, such as one sex or one age range, can create further constant features. Check for them with the same rule. The [release checks](../reproducibility.md#release-checks) regenerate this table and fail if any study gains such a feature.
+For example, a feature with values (100, 100), (100, 100) and (110, 120) in groups A, B and C has zero standard error for A versus B. A versus C has a positive standard error. Check each prespecified comparison after selecting samples. Report the effect even when the test is undefined, record the reason and state the family size used for adjustment. For an adjusted linear model, check estimability and residual variation in that model. The [release checks](../reproducibility.md#release-checks) regenerate the flags.
 
 ## african_apes
 

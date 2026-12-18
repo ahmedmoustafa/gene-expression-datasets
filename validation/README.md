@@ -8,7 +8,7 @@ The collection publishes worked results for one study, [Irf6 knockout in embryon
 
 | Source | Comparison with published evidence | Scope and limitations |
 |---|---|---|
-| [Ingraham et al., 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC2082114/) | All three Lor probe sets were lower in knockout skin (−3.06, −2.63 and −0.39), consistent with the reported loss of loricrin. One passed adjustment. The Irf6 probe set was lower in every knockout sample (−3.99) and did not pass adjustment. | Unpaired Welch t test on MAS5 values with three profiles per genotype. The deposited table does not supply a verified pairing key or the original dChip model. The expression values indicate that all three knockout embryos and one wild-type embryo are male, so sex is partly confounded with genotype. |
+| [Ingraham et al., 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC2082114/) | All three Lor probe sets were lower in knockout skin (−3.06, −2.63 and −0.39), consistent with the reported loss of loricrin. One passed adjustment. The Irf6 probe set was lower in every knockout sample (−3.99) and did not pass adjustment. | Unpaired Welch t test on MAS5 values with three profiles per genotype. The deposited table does not supply a verified pairing key or the original dChip model. Marker expression suggests that all three knockout embryos and one wild-type embryo were male. Sex is inferred and may confound the comparison. |
 
 [Screen summary](validation_groups.tsv) · [Feature results](validation_markers.tsv) · [Worked example](../irf6_worked_example.md)
 
