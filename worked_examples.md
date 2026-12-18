@@ -1,8 +1,8 @@
 # Worked example: from one probe set to the whole array
 
-[First study](first_study.md) · [Notebooks](notebooks/README.md) · [Teaching guide](teaching_guide.md) · [Glossary](glossary.md)
+[First study](first_study.md) · [Notebook](notebooks/irf6_analysis.ipynb) · [Teaching guide](teaching_guide.md) · [Glossary](glossary.md)
 
-The [first study](first_study.md) compares one Lor probe set between three knockout and three wild-type skin samples. This example stays with the same study, [Irf6 knockout in embryonic skin](datasets/irf6/README.md), code `irf6`, and extends the comparison to all 45,037 probe sets. All numbers come from the analysis archive, and the [R code at the end](#reproduce-the-numbers-in-r) reproduces them.
+The [first study](first_study.md) compares one Lor probe set between three knockout and three wild-type skin samples. This example stays with the same study, [Irf6 knockout in embryonic skin](datasets/irf6/README.md), code `irf6`, and extends the comparison to all 45,037 probe sets. All numbers come from the analysis archive, and the [R notebook](notebooks/irf6_analysis.ipynb) reproduces them.
 
 IRF6 is the only study in the collection with worked results. The other eleven studies are supplied without solutions, so that they can be used for exercises and projects.
 
@@ -13,7 +13,8 @@ IRF6 is the only study in the collection with worked results. The other eleven s
 3. test every feature and explain why raw P values cannot be read one at a time;
 4. apply and interpret an adjustment for multiple testing;
 5. report an effect size beside each adjusted P value;
-6. state what three replicates per group can and cannot support.
+6. state what three replicates per group can and cannot support;
+7. relate a list of genes to the biology of the tissue.
 
 ## 1. Check the scale
 
@@ -163,58 +164,36 @@ A comparison of KO with WT on these probe sets gives large mean differences (−
 
 **What you can conclude.** Knockout skin shows lower signals for late differentiation genes and higher signals for genes of proliferating epidermis, in agreement with the phenotype. The list of individual probe sets is unstable: it changes from 253 to 9 with the choice of test. Report the model, the adjustment, the effect sizes and the individual values, and treat the list as a set of candidates.
 
-## Other designs
+## 7. Read the biology
 
-IRF6 compares two groups in one batch. Other studies in the collection add a design feature that changes the analysis. Each question below is left open.
+A list of probe sets is not yet a result. Ask whether related genes change together and whether the changes fit the phenotype.
 
-| Design feature | Question to ask before testing |
-|---|---|
-| Processing batch | Does an effect hold within each batch? What happens to the variance if batches are pooled? |
-| Time series with one sample per time point | Which claims need replicates, and which can a single ordered series support? |
-| Recorded covariates such as age, sex or severity | Does the comparison change within the levels of a covariate? Which question does an adjusted estimate answer? |
-| More than two groups | Which contrast was chosen before looking at the data, and which tests form the multiple-testing family? |
-| Values that are not log₂ intensities | What does one unit mean, and is 2 raised to a difference a ratio? |
+**Predict.** The paper reports that knockout epidermis has a basal layer and an expanded spinous layer, but no granular or cornified layer, and that cells keep dividing above the basal layer. Which kinds of genes should be lower in knockout skin, and which should be higher?
 
-The last question depends only on the units, which every archive records in `units.tsv`:
+<details>
+<summary>Check the gene families and the paper</summary>
 
-| Units | Studies | One unit means | Is 2^difference a ratio? |
-|---|---|---|---|
-| log₂ intensity, log₂, log₂ RMA | apes, HDAC1, IRF6, BRCA, Huntington's, Parkinson's, diet | A doubling of intensity | Yes |
-| log₂(intensity + 1), log₂(signal + 20), log₂(TPM + 1) | aging, medulloblastoma, COVID-19 | A doubling of the value plus its offset | Approximately, and poorly for low values |
-| Signed log₂ ratio | yeast | A doubling relative to the reference sample | Yes, relative to the reference |
-| Within-array z score | leukemia | One standard deviation of the array | No |
+Genes of the outermost layers are lost. Nine probe sets of the late cornified envelope family (Lce1) are lower in knockout skin by 7 to 11 log₂ units, and loricrin and filaggrin are lower as well. Genes of activated, dividing epidermis are gained: keratins 6a, 6b and 16 and S100a8 and S100a9 are higher by about 6 log₂ units.
 
-## Reproduce the numbers in R
+Table 1 of the paper lists fold changes for selected genes. The direction agrees for every one, and most sizes are close:
 
-Place `irf6_analysis.zip` in the working directory. The code uses base R only.
+| Gene | Paper | Here (probe sets) |
+|---|---:|---|
+| Irf6 | −20.4 | −15.9 |
+| Loricrin | −7.3 | −8.3, −6.2, −1.3 |
+| Filaggrin | −2.6 | −3.4 |
+| Keratin 14 | 2.4 | 1.8 to 2.3 |
+| Stratifin | 3.3 | 3.6 |
+| S100a8 | 61.8 | 62.5 |
+| S100a9 | 85.1 | 79.3 |
+| Keratin 6b | 156.1 | 123.4 |
 
-```r
-unzip("irf6_analysis.zip")
-x = as.matrix(read.delim("irf6_analysis/analysis.tsv.gz", row.names = 1, quote = ""))
-ko = x[, 1:3]
-wt = x[, 4:6]
+The paper used a different model and paired each knockout with a littermate, so exact agreement is not expected. The evidence for the overall pattern is strong, because many related genes change together in the expected direction. The evidence for any single gene is weaker.
 
-# Section 2: the knocked-out gene, sample correlations and PCA
-x["1418301_at", ]
-round(range(cor(x)[upper.tri(cor(x))]), 3)
-pcs = prcomp(t(x))
-round(100 * pcs$sdev^2 / sum(pcs$sdev^2), 1)
+</details>
 
-# Sections 3 and 4: one equal-variance t test per probe set
-d = rowMeans(ko) - rowMeans(wt)
-s2 = (apply(ko, 1, var) + apply(wt, 1, var)) / 2
-p = 2 * pt(-abs(d / sqrt(s2 * 2 / 3)), df = 4)
-q = p.adjust(p, "BH")
-c(raw = sum(p < 0.05), BH = sum(q <= 0.05), Bonferroni = sum(p.adjust(p, "bonferroni") <= 0.05))
+**Common error.** Reporting a list of significant probe sets without asking what the genes have in common.
 
-# Section 5: effect size beside significance
-table(passes = q <= 0.05, doubling = abs(d) >= 1)
+## Run the analysis
 
-# Section 6: Welch's test
-pw = sapply(seq_len(nrow(x)), function(i) t.test(ko[i, ], wt[i, ])$p.value)
-sum(p.adjust(pw, "BH") <= 0.05)
-```
-
-## Where to go next
-
-Open either [notebook](notebooks/README.md) to plot the samples and any probe set. The [biological checks](validation/README.md) report the Lor comparison with the same model.
+The [R notebook](notebooks/irf6_analysis.ipynb) carries out every step of this page in order, with the figures: scale check, sample clustering and PCA, the tests, a volcano plot, a heatmap and the comparison with the paper. The [biological checks](validation/README.md) report the same model.
