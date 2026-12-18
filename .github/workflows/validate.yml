@@ -27,7 +27,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends r-base-core
-          python -m pip install -r scripts/requirements.txt matplotlib nbformat
+          python -m pip install -r scripts/requirements.txt matplotlib scipy seaborn nbformat
       - name: Check archives, documentation and both readers
         run: |
           python scripts/check_catalog.py

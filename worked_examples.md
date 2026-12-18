@@ -1,8 +1,8 @@
 # Worked example: from one probe set to the whole array
 
-[First study](first_study.md) · [Notebook](notebooks/irf6_analysis.ipynb) · [Teaching guide](teaching_guide.md) · [Glossary](glossary.md)
+[First study](first_study.md) · [Notebooks](notebooks/README.md) · [Teaching guide](teaching_guide.md) · [Glossary](glossary.md)
 
-The [first study](first_study.md) compares one Lor probe set between three knockout and three wild-type skin samples. This example stays with the same study, [Irf6 knockout in embryonic skin](datasets/irf6/README.md), code `irf6`, and extends the comparison to all 45,037 probe sets. All numbers come from the analysis archive, and the [R notebook](notebooks/irf6_analysis.ipynb) reproduces them.
+The [first study](first_study.md) compares one Lor probe set between three knockout and three wild-type skin samples. This example stays with the same study, [Irf6 knockout in embryonic skin](datasets/irf6/README.md), code `irf6`, and extends the comparison to all 45,037 probe sets. All numbers come from the analysis archive, and the [R](notebooks/irf6_analysis_r.ipynb) and [Python](notebooks/irf6_analysis_python.ipynb) notebooks reproduce them.
 
 IRF6 is the only study in the collection with worked results. The other eleven studies are supplied without solutions, so that they can be used for exercises and projects.
 
@@ -63,14 +63,14 @@ With six samples, the first component cannot carry most of the variation: sample
 
 ## 3. Test every probe set
 
-For each probe set, a two-sample t test compares the three KO values with the three WT values. The test used here assumes equal variance in the two groups and has 4 degrees of freedom.
+For each probe set, a two-sample t test compares the three KO values with the three WT values. The test used here is Welch's t test, the default of `t.test` in R. It does not assume that the two groups have the same variance.
 
 **Predict.** If the knockout changed nothing at all, how many of the 45,037 probe sets would have a raw P value below 0.05?
 
 <details>
 <summary>Check the raw P values</summary>
 
-Under no effect, 5% of the tests fall below 0.05 by chance: 45,037 × 0.05 is about **2,252** probe sets. The data give **6,557**, which is nearly three times the chance expectation. So the knockout does change expression, but a list of 6,557 would contain on the order of two thousand false entries, and nothing in a single raw P value tells you which ones.
+Under no effect, 5% of the tests fall below 0.05 by chance: 45,037 × 0.05 is about **2,252** probe sets. The data give **5,097**, which is more than twice the chance expectation. So the knockout does change expression, but a list of 5,097 would contain on the order of two thousand false entries, and nothing in a single raw P value tells you which ones.
 
 </details>
 
@@ -82,26 +82,26 @@ The Benjamini and Hochberg (BH) adjustment controls the false discovery rate: am
 
 | Rule | Probe sets that pass |
 |---|---:|
-| Raw P below 0.05 | 6,557 |
-| BH adjusted P at or below 0.05 | 253 |
-| Bonferroni adjusted P at or below 0.05 | 5 |
+| Raw P below 0.05 | 5,097 |
+| BH adjusted P at or below 0.05 | 9 |
+| Bonferroni adjusted P at or below 0.05 | 2 |
 
 <details>
 <summary>Interpret the three counts</summary>
 
-The last raw P value that passes BH is 0.00028, at rank 253. A probe set therefore needs a raw P value roughly 180 times smaller than 0.05 to enter the list. Of the 253, 133 are higher in KO and 120 are lower.
+The last raw P value that passes BH is 0.000009, at rank 9. A probe set therefore needs a raw P value about 5,000 times smaller than 0.05 to enter the list. Of the nine, five are higher in KO and four are lower.
 
-Bonferroni controls a stricter error rate (the chance of even one false entry) and leaves five probe sets. Neither count is "the" number of affected genes. Each answers a different question, and both count probe sets, not genes.
+Bonferroni controls a stricter error rate (the chance of even one false entry) and leaves two probe sets. Neither count is "the" number of affected genes. Each answers a different question, and both count probe sets, not genes.
 
 Compare three rows:
 
 | Probe set | KO minus WT | Raw P | BH adjusted P | Passes |
 |---|---:|---:|---:|---|
 | `1427700_x_at` (Krt6a) | +6.92 | 0.00000004 | 0.0020 | Yes |
-| `1448745_s_at` (Lor) | −3.06 | 0.000095 | 0.035 | Yes |
-| `1418301_at` (Irf6) | −3.99 | 0.0021 | 0.099 | No |
+| `1448745_s_at` (Lor) | −3.06 | 0.0010 | 0.16 | No |
+| `1418301_at` (Irf6) | −3.99 | 0.0091 | 0.28 | No |
 
-Irf6, the gene that was knocked out, does not pass. Its three KO values spread from 7.2 to 8.8, and with three samples per group that spread is enough to keep it off the list. A failure to pass is not evidence that a gene is unchanged.
+Irf6, the gene that was knocked out, does not pass, and neither does the Lor probe set of the first study, although every KO value lies below every WT value in both rows. With three samples per group, a failure to pass is not evidence that a gene is unchanged.
 
 </details>
 
@@ -113,19 +113,19 @@ A P value measures how surprising a difference is, given the spread within the g
 
 | Probe set | KO1 | KO2 | KO3 | WT1 | WT2 | WT3 | KO minus WT | BH adjusted P |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `1417364_at` (Eef1g, Gm29753) | 16.147 | 16.125 | 16.140 | 15.884 | 15.877 | 15.876 | +0.26 | 0.015 |
-| `1453218_at` (Lce1c) | 4.36 | 7.42 | 4.81 | 16.14 | 16.28 | 16.11 | −10.65 | 0.055 |
+| `1427447_a_at` (Triobp) | 11.58 | 11.57 | 11.54 | 12.22 | 12.20 | 12.17 | −0.63 | 0.045 |
+| `1453218_at` (Lce1c) | 4.36 | 7.42 | 4.81 | 16.14 | 16.28 | 16.11 | −10.65 | 0.27 |
 
 **Predict.** Which of these two rows describes the larger biological change? Which one passes the adjustment?
 
 <details>
 <summary>Compare size with significance</summary>
 
-`1417364_at` passes with a difference of +0.26, a ratio of about 1.2. Its six values are so tightly grouped that even a small shift is detectable. `1453218_at` differs by −10.65, a ratio of more than a thousand, and does not pass, because one KO value (7.42) is far from the other two.
+`1427447_a_at` passes with a difference of −0.63, a ratio of about 0.65. Its six values are so tightly grouped that even a small shift is detectable. `1453218_at` differs by −10.65, a ratio of more than a thousand, and does not pass, because one KO value (7.42) is far from the other two.
 
-Of the 253 probe sets that pass, 94 differ by less than one log₂ unit (less than a doubling). In the other direction, 6,623 probe sets differ by at least one unit, and only 159 of them pass. A list built on P values alone and a list built on fold change alone would therefore be very different lists. Report both numbers for every feature, and state any threshold on the effect size before looking at the results.
+In total, 6,623 probe sets differ by at least one log₂ unit (a doubling), and only 8 of them pass. A list built on adjusted P values alone and a list built on fold change alone would therefore be very different lists. Report both numbers for every feature.
 
-The largest effects fit the biology. Probe sets for late cornified envelope genes (Lce1 family), loricrin and involucrin are lower in knockout skin, while keratins 6 and 16 and S100a8 and S100a9, which mark proliferating and stressed epidermis, are higher.
+Nine probe sets are too few to show which processes change. To describe patterns, define a wider list of **candidates** with a rule stated before looking at the results. The notebook uses raw P below 0.05 and a change of at least 2-fold, which gives 1,463 probe sets (707 higher and 756 lower in KO). The paper used a similar rule. A candidate list does not control the false discovery rate. It is a description of the data, not a list of confirmed genes.
 
 </details>
 
@@ -133,12 +133,12 @@ The largest effects fit the biology. Probe sets for late cornified envelope gene
 
 ## 6. Ask what three replicates can support
 
-**The choice of test changes the list.** Repeat the screen with Welch's t test, which does not assume equal variances and is the default of `t.test` in R.
+**The choice of test changes the list.** Repeat the screen with the classical t test, which assumes equal variances in the two groups (`var.equal = TRUE` in R).
 
 <details>
 <summary>Compare the two tests</summary>
 
-Welch's test gives **9** probe sets after BH adjustment, against 253 for the equal-variance test. With three values per group, a variance estimate rests on two degrees of freedom and is very unstable. Welch's test adjusts its degrees of freedom to the two estimated variances, which often leaves between two and four, and the resulting P values are larger. Neither test is wrong. The comparison shows that a discovery count from six samples depends heavily on the model. Methods that borrow information about variance across probe sets, such as limma, were designed for this situation.
+The equal-variance test gives **253** probe sets after BH adjustment, against 9 for Welch's test. With three values per group, a variance estimate rests on two degrees of freedom and is very unstable. The classical test pools the two variances and always has four degrees of freedom. Welch's test reduces its degrees of freedom when the two estimated variances differ, and the resulting P values are larger. Welch's test is the safer default, because six values cannot check the assumption of equal variance. The comparison shows that a discovery count from six samples depends heavily on the model. Methods that borrow information about variance across probe sets, such as limma, were designed for this situation.
 
 </details>
 
@@ -162,7 +162,7 @@ A comparison of KO with WT on these probe sets gives large mean differences (−
 
 **Pairing.** The original analysis paired each knockout embryo with a littermate. The deposit does not say which WT sample belongs with which KO sample, and matching by number (KO1 with WT1) is a guess. The analysis above treats the samples as two independent groups.
 
-**What you can conclude.** Knockout skin shows lower signals for late differentiation genes and higher signals for genes of proliferating epidermis, in agreement with the phenotype. The list of individual probe sets is unstable: it changes from 253 to 9 with the choice of test. Report the model, the adjustment, the effect sizes and the individual values, and treat the list as a set of candidates.
+**What you can conclude.** Knockout skin shows lower signals for late differentiation genes and higher signals for genes of proliferating epidermis, in agreement with the phenotype. The list of individual probe sets is unstable: it changes from 9 to 253 with the choice of test. Report the model, the adjustment, the effect sizes and the individual values, and treat any list as a set of candidates.
 
 ## 7. Read the biology
 
@@ -173,7 +173,7 @@ A list of probe sets is not yet a result. Ask whether related genes change toget
 <details>
 <summary>Check the gene families and the paper</summary>
 
-Genes of the outermost layers are lost. Nine probe sets of the late cornified envelope family (Lce1) are lower in knockout skin by 7 to 11 log₂ units, and loricrin and filaggrin are lower as well. Genes of activated, dividing epidermis are gained: keratins 6a, 6b and 16 and S100a8 and S100a9 are higher by about 6 log₂ units.
+Genes of the outermost layers are lost. Eleven candidate probe sets of the late cornified envelope family (Lce1) are lower in knockout skin by 7 to 11 log₂ units, and loricrin and filaggrin are lower as well. Genes of activated, dividing epidermis are gained: keratins 6a, 6b and 16 and S100a8 and S100a9 are higher by about 6 log₂ units.
 
 Table 1 of the paper lists fold changes for selected genes. The direction agrees for every one, and most sizes are close:
 
@@ -188,7 +188,7 @@ Table 1 of the paper lists fold changes for selected genes. The direction agrees
 | S100a9 | 85.1 | 79.3 |
 | Keratin 6b | 156.1 | 123.4 |
 
-The paper used a different model and paired each knockout with a littermate, so exact agreement is not expected. The evidence for the overall pattern is strong, because many related genes change together in the expected direction. The evidence for any single gene is weaker.
+The paper used a different model and paired each knockout with a littermate, so exact agreement is not expected. Most of these probe sets do not pass the BH adjustment one by one. The evidence for the overall pattern is strong, because many related genes change together in the expected direction. The evidence for any single gene is weaker.
 
 </details>
 
@@ -196,4 +196,4 @@ The paper used a different model and paired each knockout with a littermate, so 
 
 ## Run the analysis
 
-The [R notebook](notebooks/irf6_analysis.ipynb) carries out every step of this page in order, with the figures: scale check, sample clustering and PCA, the tests, a volcano plot, a heatmap and the comparison with the paper. The [biological checks](validation/README.md) report the same model.
+The [R notebook](notebooks/irf6_analysis_r.ipynb) and the [Python notebook](notebooks/irf6_analysis_python.ipynb) carry out every step of this page in order, with the figures: scale check, sample clustering and PCA, the tests, a volcano plot, the candidate list, a heatmap and the comparison with the paper. The [biological checks](validation/README.md) report the same model.
