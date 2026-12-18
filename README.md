@@ -38,20 +38,14 @@ Each row describes one study, and the study name links to its record. A **profil
 
 ## Read the data
 
-The measurements pass through three stages, and the collection keeps all of them.
+Each study has two editions with identical sample and feature IDs. Both come from the public deposit, which is a GEO series or the golubEsets package.
 
-```mermaid
-flowchart TD
-    G["Public deposit<br/>GEO series or golubEsets"] --> S
-    G -. "earlier export, kept for provenance" .-> R["Archived matrix<br/>datasets/&lt;study&gt;/&lt;study&gt;.tsv"]
-    S["Supplied edition<br/>curated/&lt;study&gt;.zip<br/>deposited scale, control probes removed"] --> Q{"Already on a<br/>log2-based scale?"}
-    Q -- "yes: 7 studies, values unchanged" --> A["Analysis edition<br/>analysis/&lt;study&gt;_analysis.zip"]
-    Q -- "no: 5 studies<br/>log2(x), log2(x + 1) or x / ln(2)" --> A
-    S --> C["Choose Supplied to apply<br/>your own transformation"]
-    A --> N["Choose Analysis for the<br/>notebooks and worked examples"]
-```
+| Edition | File | Values | Choose it when |
+|---|---|---|---|
+| [Analysis](analysis/README.md) | `analysis/<study>_analysis.zip` | Log₂-based scale. Seven studies are unchanged from the supplied edition. Five are transformed with log₂(x), log₂(x + 1) or x / ln(2). | You follow the notebooks or the worked examples. |
+| [Supplied](curated/README.md) | `curated/<study>.zip` | Scale of the public deposit, with control probes removed. | You apply your own transformation. |
 
-The [analysis edition](analysis/README.md) uses log₂-based values wherever a logarithm is meaningful. Two studies are exceptions: the yeast series keeps its signed log₂ ratios, and the leukemia study keeps standardized scores. The [supplied edition](curated/README.md) preserves the scale of the public deposit. Both editions are tab-separated text, and the [data dictionary](curated/data_dictionary.md) defines every file and column. The archived matrices under [datasets](datasets/README.md) are earlier exports that remain available for provenance only.
+The analysis edition uses log₂-based values wherever a logarithm is meaningful. Two studies are exceptions: the yeast series keeps its signed log₂ ratios, and the leukemia study keeps standardized scores. Both editions are tab-separated text, and the [data dictionary](curated/data_dictionary.md) defines every file and column.
 
 > [!WARNING]
 > Check the units before you interpret a difference. The analysis files need no further logarithm. Values from different studies cannot be pooled, because the platforms and processing methods differ. The COVID-19 archive contains transformed TPM values, which are unsuitable as input for count-based models such as DESeq2 or edgeR.
