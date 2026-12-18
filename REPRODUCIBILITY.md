@@ -54,3 +54,7 @@ The output includes intermediate R objects for the source comparison and compati
 Add `--strict` to the full command to compare the finished ZIP files and catalog byte for byte. The default rebuild also checks each uncompressed table and document. Compression libraries, serialization and numerical implementations can vary by platform. A byte mismatch requires investigation even if the numeric checks pass.
 
 The 18 December 2026 verification used R 4.5.2, Python 3.11.15, NumPy 2.4.6, pandas 3.0.3 and zlib 1.3.2 on macOS. All 12 archives and the catalog matched in strict mode using the 21 verified cached inputs. Across 12,401,176 measurements the largest observed absolute R versus Python difference was 3.56 × 10⁻¹⁵ or less. Sample IDs, feature IDs and metadata agreed. The archive digest protects the actual distributed bytes.
+
+## Reproduce the analysis matrices
+
+From the repository root, run `python3 scripts/check_analysis.py` with the same dependencies. It runs both [examples](curated/README.md) on every archive. It checks labels, transformations, units and agreement to absolute tolerance 1e-13. Save the Git revision of the helpers with your analysis. The supplied ZIP files remain unchanged.

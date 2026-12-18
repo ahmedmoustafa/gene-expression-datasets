@@ -4,11 +4,13 @@ Expression matrices, sample metadata and feature annotations from **12 published
 
 [Python and R examples](curated/README.md) · [Data dictionary](curated/DICTIONARY.md) · [JSON catalog](curated/catalog.json) · [Citations and reuse](REUSE.md) · [Reproduce the release](REPRODUCIBILITY.md)
 
+**Start an analysis** · The [Python and R examples](curated/README.md) return the supplied matrix and a separate analysis matrix. The same call works for every study. Ten studies use log₂-based values after preparation. Yeast retains signed ratios and leukemia retains standardized scores. [See the rules and interpretation](curated/README.md#analysis-scales).
+
 ## Study catalog
 
 Select a study title for its design, source, processing history and limitations. Download a ZIP for the complete dataset. No account, repository clone or specific programming language is required.
 
-| Study | Organism | Profiles | Features | Scale | Download |
+| Study | Organism | Profiles | Features | Supplied scale | Download |
 |---|---|---:|---:|---|---|
 | [African ape fibroblasts](datasets/african_apes/README.md) | Human, bonobo and gorilla | 38 | 12,558 | linear | [ZIP · 0.7 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/african_apes.zip) |
 | [BRCA1 and BRCA2 carrier status](datasets/breast_cancer/README.md) | Human | 26 | 22,215 | log2 | [ZIP · 3.4 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/breast_cancer.zip) |

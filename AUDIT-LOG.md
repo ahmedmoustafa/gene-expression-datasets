@@ -1,5 +1,9 @@
 # Expression dataset audit and decision log
 
+## 2026-12-18 · Common analysis workflow
+
+The [scale rules](curated/README.md#analysis-scales) preserve all distributed matrices and digests. Three positive intensity matrices allow a direct logarithm. Three zeros among the aging measurements motivate a fixed offset of one for that study, including subsets. Six matrices already have log₂-based units. The two remaining studies have meaningful negative values and distinct interpretations. Keeping both representations makes each choice inspectable and avoids double transformation. The [cross-language test](scripts/check_analysis.py) checks identities, labels, reversible transformations and agreement to absolute tolerance 1e-13.
+
 ## 2026-12-18 · Portable release 2026-12-18.2
 
 [Previous release](https://github.com/ahmedmoustafa/gene-expression-datasets/tree/b3c7cb6edea590f0741fdadf08a1f3dc579e581a) · [New inventory](curated/catalog.json) · [Verification](REPRODUCIBILITY.md)
