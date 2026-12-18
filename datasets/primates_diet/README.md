@@ -10,7 +10,7 @@ Tested whether expression differences observed between humans and chimpanzees co
 
 | | |
 |---|---|
-| Organism | Mouse (NMR1, female, 8 weeks old) |
+| Organism | Mouse (NMR-1, female, 8 weeks old) |
 | Tissue | Liver |
 | Conditions | 4 diets (chimpanzee, fast-food, human-cafeteria, pellet) × 2 processing batches × 3 replicates |
 | Samples | 24 |
@@ -23,7 +23,9 @@ Tested whether expression differences observed between humans and chimpanzees co
 
 ## Notes
 
-The digit before the period indicates processing batch and the final digit identifies a replicate within that combination. All four diets occur in both batches. Include batch in the analysis and check within-batch agreement. The measured tissue is mouse liver. Albumin, Apoa1 and transthyretin probe sets are among the most abundant rows, and neuronal and glial markers are at background. The brain profiles from the same experiment are in [GSE6285](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6285). Most intensities are low: three quarters are 20 or below. State a low-intensity rule before testing. The values were not compared row by row with the GSE6297 series matrix.
+The digit before the period indicates processing batch and the final digit identifies a replicate within that combination. All four diets occur in both batches. Include batch in the analysis and check within-batch agreement. The measured tissue is mouse liver. Albumin, Apoa1 and transthyretin probe sets are among the most abundant rows, and neuronal and glial markers are at background. The brain profiles from the same experiment are in [GSE6285](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6285). Most intensities are low: three quarters are 20 or below. State a low-intensity rule before testing. 
+
+The first 20 displayed probe sets in [GSM144707](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM144707) all match ChimpanzeeDiet1.1 after converting GEO log2 RMA values with `ceiling(2^VALUE)`. No other column matches more than two. This spot check supports the liver assignment. It does not establish the transformation or sample mapping for the entire matrix. Analyze the supplied integers as linear intensities. Do not apply the conversion to them.
 
 ## Load
 
