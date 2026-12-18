@@ -12,7 +12,7 @@ platform=c(cell_cycle=59,hdac1=81,leukemia=80,african_apes=8300,primates_diet=12
            huntingtons=570,medulloblastoma=570,irf6=1261)
 scales=c(cell_cycle="signed log ratio",hdac1="linear",leukemia="within-array z score",
          african_apes="linear",primates_diet="log2 RMA",breast_cancer="log2",parkinsons="log2",
-         cognitive_aging="linear",covid19="log2(TPM + 1)",huntingtons="log2",medulloblastoma="log2",irf6="linear")
+         cognitive_aging="linear",covid19="log2(TPM + 1)",huntingtons="log2",medulloblastoma="natural log",irf6="linear")
 readlines=function(file){
  con=gzfile(file.path(src,file),"rt")
  on.exit(close(con))
@@ -53,7 +53,7 @@ golub=function(){
  stopifnot(!anyNA(i),identical(rownames(p),colnames(a)),setequal(rownames(a),rownames(old)),
            identical(as.character(p$ALL.AML[i]),sub("[.].*","",colnames(old))))
  z=scale(log2(pmin(pmax(a[rownames(old),i],100),16000)))
- stopifnot(max(abs(z-old))<1e-10)
+ stopifnot(max(abs(z-old))<1e-10,max(abs(colMeans(z)))<1e-10,max(abs(apply(z,2,sd)-1))<1e-10)
  colnames(z)=colnames(old)
  z
 }

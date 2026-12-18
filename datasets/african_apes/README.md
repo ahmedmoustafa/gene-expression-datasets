@@ -14,6 +14,12 @@ Compare cultured fibroblast expression across three species. Human array probes 
 | Groups | Human (17), Bonobo (10), Gorilla (11) |
 | Scale | linear |
 
+## Normalization
+
+Scaled array intensity (partial). GEO labels human and bonobo signals as scaled. The algorithm and target remain unspecified. Between 27.2% and 48.8% of values per profile equal 100. Ties limit the value of further distribution matching. Median centering changes the Bonobo minus Human mean contrast by −0.0122 log₂ units across features. Treat it as a sensitivity check. Probe sequence differences can still bias species comparisons.
+
+[Sample distributions, PCA and review flags](../../qc/README.md#african_apes) · [Evidence and analysis units](../../qc/normalization.tsv)
+
 ## Curation and interpretation
 
 Retained primary profiles and removed the second copy of two identical profiles (Human3). Restored the full platform before excluding controls. The cause of duplication is unknown. Removed 67 AFFX control probes to separate assay controls from biological features.

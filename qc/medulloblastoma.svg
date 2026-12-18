@@ -2060,7 +2060,7 @@ L 917.28 235.296
    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #17324a" x="46.8" y="27.864" transform="rotate(-0 46.8 27.864)">Medulloblastoma subgroups</text>
   </g>
   <g id="text_41">
-   <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #17324a" x="46.8" y="51.084" transform="rotate(-0 46.8 51.084)">73 profiles   /   54,613 features   /   log2 shifted intensity</text>
+   <text style="font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #17324a" x="46.8" y="51.084" transform="rotate(-0 46.8 51.084)">73 profiles   /   54,613 features   /   log2(signal + 20)</text>
   </g>
   <g id="legend_1">
    <g id="PathCollection_7">

@@ -4,7 +4,7 @@
 
 Primary tumors represent the WNT, SHH, Group 3 and Group 4 subgroups. Expression alone cannot establish mutation status.
 
-| Attribute | Curated release 2026-12-18.2 |
+| Attribute | Curated release 2026-12-18.3 |
 |---|---|
 | Organism | Human |
 | Tissue | Brain tumor (primary medulloblastoma) |
@@ -12,7 +12,13 @@ Primary tumors represent the WNT, SHH, Group 3 and Group 4 subgroups. Expression
 | Platform | [GPL570](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL570) |
 | Expression | 54,613 features × 73 profiles |
 | Groups | G3 (16), G4 (39), SHH (10), WNT (8) |
-| Scale | log2 |
+| Scale | natural log |
+
+## Normalization
+
+MAS5 global scaling, reported target 100 (documented). The sample records specify ln(signal + 20). Divide by ln(2) to express the same data as log₂(signal + 20). A one-unit difference refers to a doubling of shifted signal. The inverse natural log recovers a 0.1 intensity grid far more often than the inverse base-2 log. The reconstructed trimmed mean of the unshifted signal is near 500, so the reported target of 100 remains inconsistent with the deposit. Do not rescale to either target. Review the flagged profiles within subgroup.
+
+[Sample distributions, PCA and review flags](../../qc/README.md#medulloblastoma) · [Evidence and analysis units](../../qc/normalization.tsv)
 
 ## Curation and interpretation
 
@@ -31,7 +37,7 @@ Robinson G et al., 2012. Novel mutations target distinct subgroups of medullobla
 [Archived TSV](https://media.githubusercontent.com/media/ahmedmoustafa/gene-expression-datasets/main/datasets/medulloblastoma/medulloblastoma.tsv) · [Original checksums](../../matrix-manifest.csv)
 
 - **Shape:** 54,675 probe sets × 73 samples
-- **Scale:** $\log_2$ (no transformation needed)
+- **Scale** · natural log of signal + 20, as in the deposited measurements
 
 ### Archived measurements
 

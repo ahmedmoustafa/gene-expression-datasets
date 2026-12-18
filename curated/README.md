@@ -55,13 +55,16 @@ The mouse liver example returns 45,037 rows, 24 profiles and four groups of six.
 
 ## Analysis scales
 
+Review [normalization evidence and profile diagnostics](../qc/README.md) before applying any additional preprocessing.
+
 Keep `x` for checking the source. Use `analysis.values` in Python or `analysis$values` in R for within-study plots, sample quality checks and comparisons. Record the rule and resulting units. Always start from the supplied values, even after filtering. The rule depends on documented processing, never on a guess from the observed range.
 
 | Studies | Preparation | Interpretation |
 |---|---|---|
 | African apes, HDAC1, IRF6 | log₂(x) | All intensities are positive. A one-unit increase represents twice the intensity. |
 | Cognitive aging | log₂(x + 1) | Three zeros require a defined treatment. Adding one preserves zeros after transformation and affects low signals most. Check sensitivity to the offset. |
-| Breast cancer, Huntington’s disease, medulloblastoma, Parkinson’s disease, primate diets | Keep supplied values | Already log₂, including RMA in the diet study. |
+| Breast cancer, Huntington’s disease, Parkinson’s disease, primate diets | Keep supplied values | Already log₂, including RMA in the diet study. |
+| Medulloblastoma | x / ln(2) | Convert ln(signal + 20) to log₂(signal + 20). The offset remains in the result. |
 | COVID-19 | Keep log₂(TPM + 1) | A difference is on the shifted TPM scale. Do not use count-based models on these values. |
 | Yeast cell cycle | Keep signed log ratios | Zero means no change from the reference. Negative values represent decreases. |
 | Acute leukemia | Keep within-array z scores | Differences are in standardized units. Do not report them as log fold changes. |
@@ -78,7 +81,7 @@ Each entry in [catalog.json](catalog.json) gives the archive filename relative t
 
 ## RDS compatibility
 
-The RDS files contain equivalent measurements for existing R workflows. The portable tables are the reference format. RDS version 2026-12-18.1 identifies the object schema. The portable release is 2026-12-18.2. Load a downloaded object with `a = readRDS("primates_diet.rds")` and access `a$expression`, `a$samples` and `a$features`.
+The RDS files contain equivalent measurements for existing R workflows. The portable tables are the reference format. RDS version 2026-12-18.1 identifies the object schema. Collection 2026-12-18.3 updates only the medulloblastoma ZIP and RDS. Other archives retain version 2026-12-18.2. Replace older medulloblastoma files, including any RDS labeled log2. Confirm the [file digests](SHA256SUMS). Load a downloaded object with `a = readRDS("primates_diet.rds")` and access `a$expression`, `a$samples` and `a$features`.
 
 | Study | R object | Sample preview |
 |---|---|---|

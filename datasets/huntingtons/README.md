@@ -14,6 +14,12 @@ Blood profiles from 12 participants with Huntington’s disease and ten controls
 | Groups | Ctrl (10), HD (12) |
 | Scale | log2 |
 
+## Normalization
+
+RMA quantile normalization (documented). The correlation screen identifies profiles in both groups. Review the three listed accessions and compare group estimates with each left out in turn. Use individual accession IDs.
+
+[Sample distributions, PCA and review flags](../../qc/README.md#huntingtons) · [Evidence and analysis units](../../qc/normalization.tsv)
+
 ## Curation and interpretation
 
 Used unique GEO accessions to distinguish samples with repeated condition labels. Removed 62 AFFX control probes to separate assay controls from biological features.

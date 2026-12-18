@@ -8,6 +8,7 @@ Rows represent features. The first field, `id`, matches `features.tsv` in order.
 
 | Scale | Interpretation |
 |---|---|
+| natural log | Medulloblastoma ln(signal + 20). Divide by ln(2) for log₂(signal + 20). |
 | linear | Processed array intensity. Check zeros before applying a logarithm. |
 | log2 or log2 RMA | Log₂ expression. RMA denotes robust multi-array average. Do not take a second logarithm. |
 | signed log ratio | Relative expression across the yeast time series. |
@@ -41,6 +42,10 @@ Only the first three columns are universal. Numeric suffixes do not establish pa
 | ambiguous | boolean | TRUE if the annotation contains the multiple-assignment separator `///`, otherwise FALSE |
 
 A FALSE flag does not guarantee an up-to-date or unique biological mapping. Multiple probes can represent one gene. Retain IDs when joining tables. For enrichment analysis, record the mapping rule and the eligible background. The ape study uses a human platform.
+
+## Normalization and diagnostics
+
+Join [normalization metadata](../qc/normalization.tsv) to the catalog on study and version. The method and evidence fields describe upstream processing. The analysis rule and units describe the helper output. [Study statistics](../qc/studies.tsv) summarize ranges and PCA variance percentages. Join [profile statistics](../qc/samples.tsv) by study and id. Position starts at one. Supplied median uses the stored matrix. Other percentiles, zeros, IQR, median correlation and PC scores use the analysis matrix. An empty review field means no flag under the [screening rule](../qc/README.md).
 
 ## Other files
 

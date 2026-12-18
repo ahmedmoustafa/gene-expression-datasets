@@ -14,6 +14,12 @@ Skin from three knockout and three wild-type embryos was sampled at embryonic da
 | Groups | KO (3), WT (3) |
 | Scale | linear |
 
+## Normalization
+
+MAS5 values with evidence of global scaling (inferred). GEO specifies MAS5. The six full arrays have 2% trimmed means from 1500.007 to 1500.009, consistent with a common target near 1,500. The authors also describe a separate dChip analysis of CEL files. Do not attribute that model to the deposited signals.
+
+[Sample distributions, PCA and review flags](../../qc/README.md#irf6) · [Evidence and analysis units](../../qc/normalization.tsv)
+
 ## Curation and interpretation
 
 Retained all six GEO profiles on the MAS 5.0 intensity scale. Preserved sample order without inferring pairs. Removed 64 AFFX control probes to separate assay controls from biological features.

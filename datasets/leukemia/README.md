@@ -14,6 +14,12 @@ The Golub training set compares acute lymphoblastic leukemia (ALL) and acute mye
 | Groups | ALL (27), AML (11) |
 | Scale | within-array z score |
 
+## Normalization
+
+Clipped log₂ values standardized within each array (reconstructed). The source reconstruction clips intensities to [100, 16000] and computes z scores across 7,129 probes per array before removing 58 controls. Means and sample standard deviations are checked before removal. Retained scores need no further standardization. Assess the influence of ALL.21 in standardized units.
+
+[Sample distributions, PCA and review flags](../../qc/README.md#leukemia) · [Evidence and analysis units](../../qc/normalization.tsv)
+
 ## Curation and interpretation
 
 Matched original sample numbers 1–38. Clipped intensities at 100 and 16,000, took log2 and standardized each array using its sample standard deviation before control removal. Removed 58 AFFX control probes to separate assay controls from biological features.

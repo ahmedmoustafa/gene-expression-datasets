@@ -6,6 +6,8 @@ Expression matrices, sample metadata and feature annotations from **12 published
 
 **Start an analysis** · The [Python and R examples](curated/README.md) return the supplied matrix and a separate analysis matrix. The same call works for every study. Ten studies use log₂-based values after preparation. Yeast retains signed ratios and leukemia retains standardized scores. [See the rules and interpretation](curated/README.md#analysis-scales).
 
+[Normalization and quality control](qc/README.md) covers every study. **Medulloblastoma users** should replace earlier downloads. The supplied values are ln(signal + 20). The [updated readers](curated/README.md#analysis-scales) convert the base for analysis.
+
 ## Study catalog
 
 Select a study title for its design, source, processing history and limitations. Download a ZIP for the complete dataset. No account, repository clone or specific programming language is required.
@@ -21,7 +23,7 @@ Select a study title for its design, source, processing history and limitations.
 | [Huntington’s disease in blood](datasets/huntingtons/README.md) | Human | 22 | 54,613 | log2 | [ZIP · 10.1 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/huntingtons.zip) |
 | [Irf6 knockout in embryonic skin](datasets/irf6/README.md) | Mouse | 6 | 45,037 | linear | [ZIP · 1.3 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/irf6.zip) |
 | [Acute leukemia](datasets/leukemia/README.md) | Human | 38 | 7,071 | within-array z score | [ZIP · 1.5 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/leukemia.zip) |
-| [Medulloblastoma subgroups](datasets/medulloblastoma/README.md) | Human | 73 | 54,613 | log2 | [ZIP · 14.0 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/medulloblastoma.zip) |
+| [Medulloblastoma subgroups](datasets/medulloblastoma/README.md) | Human | 73 | 54,613 | natural log | [ZIP · 14.0 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/medulloblastoma.zip) |
 | [Parkinson’s disease in blood](datasets/parkinsons/README.md) | Human | 59 | 22,215 | log2 | [ZIP · 7.4 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/parkinsons.zip) |
 | [Diet and liver expression](datasets/primates_diet/README.md) | Mouse | 24 | 45,037 | log2 RMA | [ZIP · 9.0 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.zip) |
 
@@ -33,7 +35,7 @@ Extract a ZIP and open its study folder. The first column of `expression.tsv.gz`
 
 ## Provenance and versions
 
-Release **2026-12-18.2** uses the authors’ deposited processed measurements or the historical Golub training data. Study pages identify the source publication and describe each selection or transformation. Cite the original investigators and record the release and [archive checksum](curated/checksums.sha256).
+Collection **2026-12-18.3** (medulloblastoma archive .3, eleven unchanged archives .2) uses the authors’ deposited processed measurements or the historical Golub training data. Study pages identify the source publication and describe each selection or transformation. Cite the original investigators and record the release and [archive checksum](curated/checksums.sha256).
 
 - [Source files and sample mappings](provenance/README.md) document how the profiles were identified.
 - [Curation log](AUDIT-LOG.md) records changes, justifications and unresolved discrepancies.

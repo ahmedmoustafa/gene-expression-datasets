@@ -14,6 +14,12 @@ Blood expression was measured in 40 people with drug-naive sporadic Parkinson’
 | Groups | Ctrl (19), PD (40) |
 | Scale | log2 |
 
+## Normalization
+
+RMA normalization (documented). The authors describe RMA before subsequent filtering. Compare results with and without Ctrl19 and retain the recorded identifiers.
+
+[Sample distributions, PCA and review flags](../../qc/README.md#parkinsons) · [Evidence and analysis units](../../qc/normalization.tsv)
+
 ## Curation and interpretation
 
 Retained all 59 deposited profiles and the original gaps in the sample numbering. Removed 62 AFFX control probes to separate assay controls from biological features.

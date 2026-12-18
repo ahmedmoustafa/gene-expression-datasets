@@ -14,6 +14,12 @@ Independent groups of animals at five ages were profiled in hippocampal CA1. The
 | Groups | M3 (9), M6 (9), M9 (9), M12 (9), M23 (13) |
 | Scale | linear |
 
+## Normalization
+
+MAS5 global scaling to 500 (documented). Three zeros motivate log₂(x + 1). Compare an offset of 0.5 for low signals. Check M6_3 within its age group. Keep the deposited age labels.
+
+[Sample distributions, PCA and review flags](../../qc/README.md#cognitive_aging) · [Evidence and analysis units](../../qc/normalization.tsv)
+
 ## Curation and interpretation
 
 Preserved the M23 group label and three zeros. A logarithmic transformation requires an explicit treatment of zeros. Removed 57 AFFX control probes to separate assay controls from biological features.

@@ -14,6 +14,12 @@ Elutriation series with one profile every 30 minutes from 0 through 6.5 hours. N
 | Groups | elutriation (14) |
 | Scale | signed log ratio |
 
+## Normalization
+
+Normalized two-channel ratio (documented). The sample definition gives a log₂ ratio of normalized channels. Retain negative values and time order. A wide distribution at the first time point may reflect cell-cycle phase. There is only one series, so dropping a time point changes the trajectory.
+
+[Sample distributions, PCA and review flags](../../qc/README.md#cell_cycle) · [Evidence and analysis units](../../qc/normalization.tsv)
+
 ## Curation and interpretation
 
 Retained complete trajectories with unique GPL59 ORF mappings to the archive. Used deposited values for ten discordances. Excluded 1,176 archived rows without a complete one-to-one correspondence.

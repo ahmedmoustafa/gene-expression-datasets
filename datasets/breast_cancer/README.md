@@ -14,6 +14,12 @@ Irradiated lymphocytes from carriers and noncarriers were assayed for expression
 | Groups | Ctrl (9), BRCA1 (9), BRCA2 (8) |
 | Scale | log2 |
 
+## Normalization
+
+RMA quantile normalization (documented). GEO identifies the deposited values as RMA signals. The methods also describe later gene-wise median adjustment. Keep the deposited matrix and check whether Ctrl_6 influences comparisons with controls.
+
+[Sample distributions, PCA and review flags](../../qc/README.md#breast_cancer) · [Evidence and analysis units](../../qc/normalization.tsv)
+
 ## Curation and interpretation
 
 Retained all 26 profiles. The published filter for unchanged probes is incompletely specified. No filter was inferred from reported discovery counts. Removed 62 AFFX control probes to separate assay controls from biological features.
