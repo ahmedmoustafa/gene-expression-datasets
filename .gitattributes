@@ -1,5 +1,6 @@
-*.tsv filter=lfs diff=lfs merge=lfs -text
-provenance/*.tsv -filter diff merge text eol=lf
+datasets/**/*.tsv filter=lfs diff=lfs merge=lfs -text
+*.tsv text eol=lf
+datasets/**/*.tsv -text
 curated/*.zip binary
 curated/*.rds binary
 
