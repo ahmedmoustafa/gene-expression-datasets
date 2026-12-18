@@ -18,6 +18,8 @@ This collection brings together **12 published studies and 481 expression profil
 
 ## Study catalog
 
+For a reproducible download, use the [fixed v1.1.0 archive links](downloads-v1.1.0.md). The links below follow the current branch.
+
 Each row describes one study, and the study name links to its record. A **profile** is one column of the expression matrix, which holds the measurements of one sample. A **feature** is one row, such as a probe set or a gene. The scale column shows the supplied edition.
 
 | Study | Organism | Profiles | Features | Supplied scale | ZIP downloads |
@@ -52,7 +54,7 @@ The analysis edition uses log₂-based values wherever a logarithm is meaningful
 ## Check the evidence
 
 - The [quality reports](qc/README.md) record the normalization of every study and the distribution statistics of every profile.
-- The [biological checks](validation/README.md) compare the worked study, IRF6, with its original publication. The other eleven studies are supplied without worked results, so that they can be used for exercises and projects.
+- The [biological checks](validation/README.md) compare the worked study, IRF6, with its original publication. Earlier releases include results for other studies. Record any prior results you consult.
 - The [source records](provenance/README.md) connect every archive to its public deposit, with checksums and sample mappings.
 - The [audit log](docs/audit_log.md) records each curation decision and each correction.
 

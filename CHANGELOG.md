@@ -1,5 +1,9 @@
 # Change history
 
+## Documentation update after v1.1.0
+
+Corrected the IRF6 interpretation, clarified comparison-specific variance checks and added permanent download links. All data remain at v1.1.0.
+
 ## v1.1.0 · 18 December 2026
 
 The collection now publishes worked results for one study, IRF6. The other eleven studies have no public solutions, so that they can be used for exercises and projects. The supplied archives are byte-identical to v1.0.0 and v1.0.1. The analysis archives were rebuilt: their measurements are the same, and their digests changed.

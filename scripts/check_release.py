@@ -98,6 +98,9 @@ with tempfile.TemporaryDirectory() as tmp:
     finally:
         os.chdir(root)
     env["plt"].close("all")
+    # Orientation is KO divided by WT, on the geometric mean scale.
+    effect = env["difference"].loc["1453218_at"]
+    np.testing.assert_allclose(2.0**effect, 0.00062296, rtol=1e-4)
     means = env["means"]
     assert abs(means["KO"]-means["WT"]+3.05743235841)<1e-8
     assert (env["p"]<0.05).sum()==5097 and (env["q"]<=0.05).sum()==9 and (env["bonferroni"]<=0.05).sum()==2

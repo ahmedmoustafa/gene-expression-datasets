@@ -6,7 +6,9 @@ This page works through one study, [Irf6 knockout in embryonic skin](datasets/ir
 
 The [R](notebooks/irf6_analysis_r.ipynb) and [Python](notebooks/irf6_analysis_python.ipynb) notebooks run the same steps as code and reproduce every number on this page. You can download [the six profiles](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/irf6_analysis.zip) to follow along.
 
-IRF6 is the only study in the collection with worked results. The other eleven studies are supplied without solutions, so that they can be used for exercises and projects.
+The current collection presents worked results for IRF6. Earlier releases also reported results for other studies.
+
+Before calculating a difference, ask what else might vary between the groups. The sample records do not identify littermate pairs or record sex. Later we use two expression markers to examine a possible imbalance. Interpret the first comparison as a description of these six samples.
 
 **After this example you will be able to**
 
@@ -138,7 +140,7 @@ For each probe set, a two-sample t test compares the three KO values with the th
 <details>
 <summary>Check the raw P values</summary>
 
-Under no effect, 5% of the tests fall below 0.05 by chance: 45,037 × 0.05 is about **2,252** probe sets. The data give **5,097**, which is more than twice the chance expectation. So the knockout does change expression, but a list of 5,097 would contain on the order of two thousand false entries, and nothing in a single raw P value tells you which ones.
+If all 45,037 null hypotheses were true and the null P values were uniform, we would expect about 2,252 results below 0.05 on average (45,037 × 0.05). We observed 5,097. The excess suggests differences between the groups. We do not know how many of the 5,097 are false positives. The comparison alone cannot separate genotype from differences in sample composition.
 
 </details>
 
@@ -146,7 +148,7 @@ Under no effect, 5% of the tests fall below 0.05 by chance: 45,037 × 0.05 is ab
 
 ## 6. Adjust for multiple testing
 
-The Benjamini and Hochberg (BH) adjustment controls the false discovery rate: among the probe sets that pass at 0.05, about 5% are expected to be false. It sorts the raw P values and compares the value at rank *i* with 0.05 × *i* / 45,037.
+The Benjamini and Hochberg (BH) procedure targets the **false discovery rate**. In each repetition of the analysis, divide the number of false discoveries by the number of discoveries. Use zero if there are no discoveries. With valid P values and independence or certain forms of positive dependence, BH at 0.05 keeps the average of this fraction at or below 5%. The fraction in this particular list of nine is unknown. The procedure sorts the raw P values and compares the value at rank *i* with 0.05 × *i* / 45,037.
 
 | Rule | Probe sets that pass |
 |---|---:|
@@ -189,7 +191,7 @@ A P value measures how surprising a difference is, given the spread within the g
 <details>
 <summary>Compare size with significance</summary>
 
-`1427447_a_at` passes with a difference of −0.63, a ratio of about 0.65. Its six values are so tightly grouped that even a small shift is detectable. `1453218_at` differs by −10.65, a ratio of more than a thousand, and does not pass, because one KO value (7.42) is far from the other two.
+`1427447_a_at` passes with a difference of −0.63, a ratio of about 0.65. Its six values are so tightly grouped that even a small shift is detectable. `1453218_at` differs by −10.65, a KO/WT ratio of about 0.000623 (WT/KO ≈ 1,605), and does not pass, because one KO value (7.42) is far from the other two.
 
 In total, 6,623 probe sets differ by at least one log₂ unit (a doubling), and only 8 of them pass. A list built on adjusted P values alone and a list built on fold change alone would therefore be very different lists. Report both numbers for every feature.
 
@@ -223,7 +225,7 @@ Table 1 of the paper lists fold changes for selected genes. The direction agrees
 | S100a9 | 85.1 | 79.3 |
 | Keratin 6b | 156.1 | 123.4 |
 
-The paper used a different model and paired each knockout with a littermate, so exact agreement is not expected. Most of these probe sets do not pass the BH adjustment one by one. The evidence for the overall pattern is strong, because many related genes change together in the expected direction. The evidence for any single gene is weaker.
+The paper used a different model and paired each knockout with a littermate, so exact agreement is not expected. Most of these probe sets do not pass the BH adjustment one by one. Several related genes change in the expected direction. These measurements come from the same embryos, so they provide correlated evidence. The evidence for any single gene is weaker.
 
 </details>
 
@@ -240,7 +242,7 @@ The equal-variance test gives **253** probe sets after BH adjustment, against 9 
 
 </details>
 
-**A rank test cannot help.** With three samples per group there are 20 ways to split six values into two groups of three. The most extreme split has a two-sided probability of 2 in 20, so a Wilcoxon rank-sum test can never give a P value below 0.1, however large the difference. In this study 9,932 probe sets have complete separation between the groups, when about 4,504 are expected by chance.
+**How small can the exact rank-sum P value be?** With three samples per group there are 20 ways to split six values into two groups of three. The most extreme split has a two-sided probability of 2 in 20, so an exact two-sided Wilcoxon rank-sum test without ties can never give a P value below 0.1, however large the difference. In this study 9,932 probe sets have complete separation between the groups, when about 4,504 are expected by chance.
 
 **An unrecorded variable.** The sample table records genotype only. Look at two more probe sets:
 
@@ -252,9 +254,7 @@ The equal-variance test gives **253** probe sets after BH adjustment, against 9 
 <details>
 <summary>Interpret the two rows</summary>
 
-Xist is expressed from the inactive X chromosome in females, and Eif2s3y lies on the Y chromosome. The values indicate that WT2 and WT3 are female and that the other four embryos, including all three knockouts, are male. Sex is therefore partly confounded with genotype: every KO sample is male, and two of three WT samples are female.
-
-A comparison of KO with WT on these probe sets gives large mean differences (−5.01 and +5.60) that have nothing to do with Irf6. Neither passes the adjustment, because WT1 sits with the knockouts. For genes that differ between the sexes in skin, the genotype comparison cannot separate the two explanations. The Lor result does not depend on this: KO minus WT1 alone is −3.16.
+High Xist and low Eif2s3y expression in WT2 and WT3 suggest that these embryos were female and the other four were male. We inferred sex from expression. The sample records do not confirm it. All three knockouts and only one wild type appear to be male. The mean Lor signal in knockouts is 3.16 log₂ units below WT1. This comparison preserves the direction of the difference, but a single reference embryo cannot rule out an effect of sex.
 
 </details>
 
