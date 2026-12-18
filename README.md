@@ -18,7 +18,7 @@ This collection brings together **12 published studies and 481 expression profil
 
 ## Study catalog
 
-For a reproducible download, use the [fixed v1.1.0 archive links](downloads-v1.1.0.md). The links below follow the current branch.
+For a reproducible download, use the [fixed archive links for v1.1.0 and v1.1.1](downloads-v1.1.0.md). The links below follow the current branch.
 
 Each row describes one study, and the study name links to its record. A **profile** is one column of the expression matrix, which holds the measurements of one sample. A **feature** is one row, such as a probe set or a gene. The scale column shows the supplied edition.
 
@@ -60,6 +60,6 @@ The analysis edition uses log₂-based values wherever a logarithm is meaningful
 
 ## Reuse and reproduce
 
-The current release is **collection v1.1.0**. It limits worked results to one study, IRF6, replaces the notebooks and rebuilds the analysis archives with shorter notes. The measurements in the analysis archives are the same as in v1.0.1. The supplied archives are byte-identical to v1.0.0, and each carries its own input revision (2026-12-18.2, or 2026-12-18.3 for medulloblastoma). When you report an analysis, record the collection version, the study code, the edition and the archive checksum, and cite the original investigators together with the collection.
+**Collection v1.1.1** corrects the IRF6 worked example and both notebooks. All 24 ZIP files are byte-identical to v1.1.0. The Analysis archives retain their v1.1.0 build label. The Supplied archives retain their input revisions (2026-12-18.2, or 2026-12-18.3 for medulloblastoma). When you report an analysis, record the collection version, the study code, the edition and the archive checksum, and cite the original investigators together with the collection.
 
 [Citation and reuse](reuse_and_citation.md) · [Reproduce the release](reproducibility.md) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/ahmedmoustafa/gene-expression-datasets/issues)

@@ -1,8 +1,8 @@
 # Reproducing the collection
 
-**Collection v1.1.0** · [Source records](provenance/README.md) · [Study inventory](curated/supplied_catalog.json) · [Decision history](docs/audit_log.md)
+**Collection v1.1.1** · [Source records](provenance/README.md) · [Study inventory](curated/supplied_catalog.json) · [Decision history](docs/audit_log.md)
 
-Record the repository revision with `git rev-parse HEAD` or use GitHub’s copy-commit control. Use the same revision for data, scripts and manifests. The commands below run from the repository root. Choose the check appropriate to your use.
+The documentation patch reuses the v1.1.0 archives. The build script and analysis index retain that archive version so rebuilding does not change provenance labels. Record the repository revision with `git rev-parse HEAD` or use GitHub’s copy-commit control. Use the same revision for data, scripts and manifests. The commands below run from the repository root. Choose the check appropriate to your use.
 
 ## Verify a single download
 

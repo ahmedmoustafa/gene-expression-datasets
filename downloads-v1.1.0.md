@@ -1,4 +1,4 @@
-# Collection v1.1.0 downloads
+# Collection v1.1.0 and v1.1.1 downloads
 
 These links use the release commit. Verify your download using the matching checksum list. The Analysis edition includes the recommended scale transformation. The Supplied edition preserves the source scale.
 
