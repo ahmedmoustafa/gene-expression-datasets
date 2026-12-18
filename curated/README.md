@@ -2,7 +2,7 @@
 
 [Browse the 12 studies](../README.md#study-catalog) · [Field definitions](DICTIONARY.md) · [Machine-readable catalog](catalog.json) · [SHA-256 checksums](checksums.sha256)
 
-Choose one study ZIP and extract it. Each archive contains one folder named for the study. The examples below use [mouse liver expression](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.zip). Run either example from the directory containing the extracted `primates_diet` folder. Change only the folder name for a different study.
+Choose one study ZIP and extract it. Each archive contains one folder named for the study. The examples below use [mouse liver expression](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.zip). Run either example from the directory containing the extracted `primates_diet` folder. Change only the folder name for a different study. Save [analysis.py](../scripts/analysis.py) for Python or [analysis.R](../scripts/analysis.R) for R in your working directory. Python uses pandas and NumPy. R uses base packages. To read just the supplied tables, omit the last three lines of either example.
 
 ## Python
 
@@ -23,6 +23,9 @@ assert x.columns.tolist() == samples["id"].tolist()
 assert x.index.tolist() == features["id"].tolist()
 print(meta["scale"], x.shape)
 print(samples["group"].value_counts())
+from analysis import prepare_expression
+analysis = prepare_expression(x, meta["study"], meta["scale"])
+print(analysis.rule, analysis.scale, analysis.values.shape)
 ```
 
 ## R
@@ -43,9 +46,27 @@ stopifnot(identical(colnames(x), samples$id), identical(rownames(x), features$id
 print(meta$scale)
 print(dim(x))
 print(table(samples$group))
+source("analysis.R")
+analysis = prepare_expression(x, meta$study, meta$scale)
+print(c(analysis$rule, analysis$scale, dim(analysis$values)))
 ```
 
 The mouse liver example returns 45,037 rows, 24 profiles and four groups of six. The values are already on a log₂ scale. The examples read metadata as text to preserve IDs. Convert numerical fields such as age or hours explicitly before analysis.
+
+## Analysis scales
+
+Keep `x` for checking the source. Use `analysis.values` in Python or `analysis$values` in R for within-study plots, sample quality checks and comparisons. Record the rule and resulting units. Always start from the supplied values, even after filtering. The rule depends on documented processing, never on a guess from the observed range.
+
+| Studies | Preparation | Interpretation |
+|---|---|---|
+| African apes, HDAC1, IRF6 | log₂(x) | All intensities are positive. A one-unit increase represents twice the intensity. |
+| Cognitive aging | log₂(x + 1) | Three zeros require a defined treatment. Adding one preserves zeros after transformation and affects low signals most. Check sensitivity to the offset. |
+| Breast cancer, Huntington’s disease, medulloblastoma, Parkinson’s disease, primate diets | Keep supplied values | Already log₂, including RMA in the diet study. |
+| COVID-19 | Keep log₂(TPM + 1) | A difference is on the shifted TPM scale. Do not use count-based models on these values. |
+| Yeast cell cycle | Keep signed log ratios | Zero means no change from the reference. Negative values represent decreases. |
+| Acute leukemia | Keep within-array z scores | Differences are in standardized units. Do not report them as log fold changes. |
+
+This step compresses the dynamic range of linear intensities. It does not normalize across platforms or correct batch effects. Analyze each study separately. For example, a change from 4 to 8 becomes 1 on log₂ intensity and about 0.85 with the offset. A row z score for a heatmap is a separate display choice. Keep it separate from effect estimation.
 
 ## Other software
 
