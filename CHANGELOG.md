@@ -1,12 +1,12 @@
 # Change history
 
-## Documentation update after v1.1.0
+## v1.1.1 · 18 December 2026
 
-Corrected the IRF6 interpretation, clarified comparison-specific variance checks and added permanent download links. All data remain at v1.1.0.
+Corrected the IRF6 interpretation, clarified comparison-specific variance checks and added permanent download links. The R and Python notebooks now explain the complete-null expectation, false discovery rate and uncertainty in sex inferred from expression. The worked example gives the KO/WT ratio in the correct direction. Both archive editions and their SHA-256 digests are unchanged from v1.1.0.
 
 ## v1.1.0 · 18 December 2026
 
-The collection now publishes worked results for one study, IRF6. The other eleven studies have no public solutions, so that they can be used for exercises and projects. The supplied archives are byte-identical to v1.0.0 and v1.0.1. The analysis archives were rebuilt: their measurements are the same, and their digests changed.
+The collection now publishes worked results for one study, IRF6. Earlier versions include results for the other studies. The supplied archives are byte-identical to v1.0.0 and v1.0.1. The analysis archives were rebuilt: their measurements are the same, and their digests changed.
 
 - **Changed** the worked material to one study. One page, the [IRF6 worked example](irf6_worked_example.md), replaces `first_study.md` and `worked_examples.md`. Two notebooks, `notebooks/irf6_analysis_r.ipynb` and `notebooks/irf6_analysis_python.ipynb`, replace the two exploration notebooks. Each runs the complete IRF6 analysis, from the scale check to a volcano plot, a heatmap and a comparison with the paper. The main test is Welch's t test, the default of `t.test`. The worked example tests every probe set and covers multiple testing, effect size and the limits of three replicates.
 - **Removed** worked results for the other eleven studies, so that they can be used for exercises and projects: the expected results in the study records, the four earlier worked examples, the reference results and influence tables under `validation/`, and the QC figures, PCA scores and review flags under `qc/`.

@@ -2,6 +2,10 @@
 
 Entries appear newest first. To maintain the log, add a dated entry whenever a study, key, checksum or interpretation changes. Record the source, prior and new values, evidence, remaining uncertainty, commit or PR, and validation outcome. Keep historical files available. Only the Huntington’s matrix received a complete row-by-row comparison against a GEO series matrix during this review. Structural validation of other studies does not establish their full provenance.
 
+## 18 December 2026 · Collection v1.1.1
+
+This patch records the interpretation changes in PR 23. Archive build labels and digests stay at their previous values. No study inputs, measurements or processing changed. Validation of 874b634 passed in [run 50368827696](https://github.com/ahmedmoustafa/gene-expression-datasets/actions/runs/50368827696). The new catalog checks require agreement among the citation, release notes and home page.
+
 ## 18 December 2026 · Interpretation and comparison eligibility
 
 The worked example and both notebooks now distinguish the complete-null expectation from unknown false positives, explain BH across repetitions, and treat sex as inferred. The unrounded Lce1c difference (−10.64857) gives KO/WT ≈ 0.000623. The QC table flags possible zero standard errors for specific comparisons. Applying every flag globally could discard informative rows. Added fixed download links and checks for the ratio and all 24 URLs. No matrix, original release or notebook calculation changed. Local R checks reproduced 5,097 nominal, nine BH and two Bonferroni discoveries. The validation workflow tests both notebook languages.
