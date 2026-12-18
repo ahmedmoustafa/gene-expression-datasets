@@ -1,0 +1,12 @@
+dataset,rows,columns,controls,duplicates,output_rows,output_columns
+hdac1,12488,6,66,0,12422,6
+leukemia,7129,38,58,0,7071,38
+breast_cancer,22277,26,62,0,22215,26
+primates_diet,43014,24,62,0,42952,24
+cognitive_aging,15923,49,57,0,15866,49
+medulloblastoma,54675,73,62,0,54613,73
+parkinsons,22277,59,62,0,22215,59
+african_apes,12252,39,62,1,12190,38
+covid19,18318,126,0,0,18318,126
+cell_cycle,6006,14,0,0,6006,14
+huntingtons,54675,22,62,0,54613,22

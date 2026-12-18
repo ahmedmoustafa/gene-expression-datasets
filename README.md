@@ -4,6 +4,22 @@
 
 A collection of published gene expression datasets, mostly from [microarray](https://en.wikipedia.org/wiki/DNA_microarray) and [RNA-seq](https://en.wikipedia.org/wiki/RNA-Seq) studies, packaged for teaching and reproducible analysis.
 
+## Prepare an analysis matrix
+
+After matching the sample key, supply a numeric matrix with unique feature and sample IDs in the original column order. This optional base R step preserves the input, sets aside AFFX controls and retains one copy of each exact expression profile. Review each flagged profile before using the result. See the [decision log and expected dimensions](AUDIT-LOG.md#2026-12-18--optional-analysis-matrices).
+
+```r
+source("scripts/analysis_view.R")
+view = analysis_view(x)
+view$controls
+view$repeated
+analysis_matrix = view$expression
+# For a sample table with a unique id column
+stopifnot(!anyDuplicated(samples$id), setequal(samples$id, colnames(x)))
+analysis_samples = samples[match(view$retained, samples$id), , drop=FALSE]
+stopifnot(identical(analysis_samples$id, colnames(analysis_matrix)))
+```
+
 ## Layout
 
 Each dataset lives in `datasets/{name}/` and contains:

@@ -50,3 +50,28 @@ The GPL1261 annotation extract confirms 1425260_at (Alb), 1419232_a_at (Apoa1) a
 [GSE9990](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9990) initially describes 15 animals aged 25 months. Its exclusion note identifies E2 and E12 and calls the remaining 13 animals 23 months old. The corresponding M23 suffixes 2 and 12 are absent. Use M23 as a categorical label. For a numeric trend, compare the results using 23 and 25 months.
 
 The [MM2S analysis of GSE37418](https://pmc.ncbi.nlm.nih.gov/articles/PMC4827218/) reports eight WNT, ten SHH, 16 Group 3 and 39 Group 4 profiles, plus three outliers outside these groups. The four counts match the 73 supplied samples. Group counts alone cannot verify individual accession identities.
+
+## 2026-12-18 · Optional analysis matrices
+
+The [base R helper](scripts/analysis_view.R) creates a separate matrix in memory. All canonical TSV files, identifiers, keys and checksums from [15323f3](https://github.com/ahmedmoustafa/gene-expression-datasets/tree/15323f3e2581c83428406b2496d3eff701ec8bd5) remain intact. Keep the original for quality checks.
+
+- Exclude rows whose identifiers start with AFFX, ignoring case. These control probes measure assay performance and should not enter a biological testing family.
+- Compare columns across all original rows before removing controls. In the original order, retain the first copy of each exact profile. Only Human3 matched a preceding profile, Human2, across all 12,252 rows. The remaining human count is 17. This is a sensitivity choice. Matching measurements alone do not establish why the duplicate arose.
+- Do not impute missing metadata, renumber Parkinson’s samples, replace zeros, infer yeast sampling times, normalize or filter weak signals automatically. Those decisions depend on the model. The COVID-19 matrix keeps all 126 profiles. A model requiring recorded age and male or female sex uses 124. Repeated group headers in the Huntington’s matrix require the accession key before preparing a view.
+- Validation in R 4.5.2 checked the eleven matrices below against the input checksums. Each retained value and identifier matched direct indexing of the original matrix. IRF6 retains its independent classroom workflow. These are matrix sizes before any comparison, model-specific exclusions or variance checks.
+
+| Dataset | Input rows | Input columns | Controls | Duplicate columns | Output rows | Output columns |
+|---|---:|---:|---:|---:|---:|---:|
+| hdac1 | 12488 | 6 | 66 | 0 | 12422 | 6 |
+| leukemia | 7129 | 38 | 58 | 0 | 7071 | 38 |
+| breast_cancer | 22277 | 26 | 62 | 0 | 22215 | 26 |
+| primates_diet | 43014 | 24 | 62 | 0 | 42952 | 24 |
+| cognitive_aging | 15923 | 49 | 57 | 0 | 15866 | 49 |
+| medulloblastoma | 54675 | 73 | 62 | 0 | 54613 | 73 |
+| parkinsons | 22277 | 59 | 62 | 0 | 22215 | 59 |
+| african_apes | 12252 | 39 | 62 | 1 | 12190 | 38 |
+| covid19 | 18318 | 126 | 0 | 0 | 18318 | 126 |
+| cell_cycle | 6006 | 14 | 0 | 0 | 6006 | 14 |
+| huntingtons | 54675 | 22 | 62 | 0 | 54613 | 22 |
+
+Run `Rscript --vanilla scripts/check_analysis_views.R` from a checkout containing the full data objects. See [matrix checks](MATRIX-CHECKS.md) for input validation.
