@@ -1,6 +1,6 @@
 # Teaching guide
 
-[First study](first_study.md) · [Worked example](worked_examples.md) · [Notebooks](notebooks/README.md) · [Glossary](glossary.md) · [Study catalog](README.md#study-catalog)
+[First study](first_study.md) · [Worked example](worked_examples.md) · [Notebook](notebooks/irf6_analysis.ipynb) · [Glossary](glossary.md) · [Study catalog](README.md#study-catalog)
 
 This guide is for instructors. It maps each study to a learning objective and a starter feature, so that an exercise can be chosen by what students should learn and not by the disease or organism.
 
@@ -42,7 +42,7 @@ Levels follow the design. **Level 1** studies compare two groups. **Level 2** st
 | 3 | [COVID-19](datasets/covid19/README.md) `covid19` | Compare groups within levels of a covariate | `DEFA4`, COVID minus NONCOVID | 90 min |
 | 3 | [Yeast cell cycle](datasets/cell_cycle/README.md) `cell_cycle` | Describe a time series without replicates | `YPR119W` (CLB2), values in time order | 75 min |
 
-Worked results are published for IRF6 only. The [first study](first_study.md) solves the starter comparison by hand, and the [worked example](worked_examples.md) extends it to the whole array. A common error in that study is to pair samples by their numbers without a pairing key. The other eleven studies have no published solution, expected result or sample diagnostics, so they can be assigned as exercises or projects.
+Worked results are published for IRF6 only. The [first study](first_study.md) solves the starter comparison by hand, the [worked example](worked_examples.md) extends it to the whole array, and the [notebook](notebooks/irf6_analysis.ipynb) runs the complete analysis in R. A common error in that study is to pair samples by their numbers without a pairing key. The other eleven studies have no published solution, expected result or sample diagnostics, so they can be assigned as exercises or projects.
 
 ## Prerequisites
 

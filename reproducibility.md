@@ -64,7 +64,7 @@ From the repository root, run `python3 scripts/check_analysis.py` with the same 
 
 The supplied edition retains input revision 2026-12-18.3. Only the medulloblastoma ZIP has version 2026-12-18.3. The other eleven ZIPs remain at 2026-12-18.2. Use the current checksums for both ZIP and RDS files. All supplied expression tables are identical to the [previous revision](https://github.com/ahmedmoustafa/gene-expression-datasets/tree/2597d191d3236c79a7219f369afbc3dda39d8782).
 
-Run these commands in the release environment after the source rebuild above. Matplotlib is used to regenerate the plots and run the Python notebook. The optional output directory keeps the published reports intact.
+Run these commands in the release environment after the source rebuild above. Matplotlib is used to regenerate the plots. The optional output directory keeps the published reports intact.
 
 ```sh
 python -m pip install matplotlib==3.11.0
@@ -92,4 +92,4 @@ Rscript --vanilla scripts/check_covid.R ../expression-source-cache
 
 Use fresh output directories. Compare the regenerated checksums in ../prepared-check with [the analysis digest list](analysis/analysis_checksums.sha256). The v1.0.1 analysis archives were built on Linux with Python 3.13.18, NumPy 2.5.3, pandas 3.0.5 and zlib-ng 1.3.1, so a build with another compression library can produce different bytes from identical tables. Compression and last-bit arithmetic can vary by platform. For each prepared matrix the release test checks that every label matches and every measurement agrees with independent R and Python preparation to absolute tolerance 1e-13. The seven identity transformations retain the original compressed matrix. The five transformed matrices use 13 digits after the decimal point.
 
-The [workflow](.github/workflows/validate.yml) runs the notebook code cells in order using Python and Rscript locally on the runner. It runs both notebooks on IRF6 and compares the starter result and the variance of the first two principal components between R and Python. It reads all 12 analysis archives directly and checks every value. It also recomputes the IRF6 tests from the release. The source-level COVID-19 label check is separate because it uses the original downloads. A successful run verifies the specified calculations. It cannot establish the validity of every claim in the papers.
+The [workflow](.github/workflows/validate.yml) runs the notebook code cells in order using Python and Rscript locally on the runner. It runs the IRF6 notebook and checks its main results. It reads all 12 analysis archives directly and checks every value. It also recomputes the IRF6 tests from the release. The source-level COVID-19 label check is separate because it uses the original downloads. A successful run verifies the specified calculations. It cannot establish the validity of every claim in the papers.

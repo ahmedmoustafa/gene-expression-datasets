@@ -1,9 +1,8 @@
-"""Check the analysis archives, the published matrix values and the two IRF6 notebooks."""
+"""Check the analysis archives, the published matrix values and the IRF6 notebook."""
 import csv
 import hashlib
 import io
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -13,11 +12,10 @@ import numpy as np
 import pandas as pd
 from analysis import prepare_expression
 
-os.environ["MPLBACKEND"] = "Agg"
 if not __debug__:
     raise RuntimeError("Do not use -O")
-def code(name):
-    path = Path("notebooks") / ("explore_"+name+".ipynb")
+def code():
+    path = Path("notebooks/irf6_analysis.ipynb")
     doc = json.loads(path.read_text(encoding="utf8"))
     try:
         import nbformat
@@ -27,7 +25,7 @@ def code(name):
         nbformat.validate(nbformat.from_dict(doc))
     return "\n".join("".join(c["source"]) for c in doc["cells"] if c["cell_type"]=="code")
 
-python, r = code("python"),code("r")
+notebook = code()
 base = Path("analysis")
 catalog = json.loads(Path("curated/supplied_catalog.json").read_text(encoding="utf8"))
 index = list(csv.DictReader((base/"analysis_index.tsv").read_text().splitlines(),delimiter="\t"))
@@ -75,23 +73,17 @@ stopifnot(identical(dimnames(x),dimnames(target$values)),target$scale==meta$unit
     subprocess.run(["Rscript","--vanilla","-"],text=True,input=script,check=True)
     print(k,"verified",flush=True)
 
-# The notebooks read irf6_analysis.zip from their own folder. Run both in a
-# temporary folder and compare the starter result and the PCA between languages.
-root = Path.cwd()
+# The notebook reads irf6_analysis.zip from its own folder. Run it in a temporary
+# folder and check the results that the text of the notebook reports.
+checks = '''
+stopifnot(abs(means["KO"]-means["WT"]+3.05743235841)<1e-8,
+          sum(p<0.05)==6557, sum(q<=0.05)==253, sum(bonferroni<=0.05)==5,
+          nrow(significant)==253, sum(significant$difference>0)==133,
+          sum(p.adjust(p_welch,method="BH")<=0.05)==9,
+          identical(pct[1:2],c(27.0,21.0)))
+'''
 with tempfile.TemporaryDirectory() as tmp:
     shutil.copy(base/"irf6_analysis.zip",tmp)
-    os.chdir(tmp)
-    try:
-        env,alt = {},{}
-        exec(python,env)
-        exec(python.replace("1448745_s_at","1420183_at"),alt)
-    finally:
-        os.chdir(root)
-    env["plt"].close("all")
-    assert abs(env["delta"]+3.05743235841)<1e-8 and abs(alt["delta"]+2.62987269684)<1e-8
-    res = subprocess.run(["Rscript","--vanilla","-"],text=True,cwd=tmp,stdout=subprocess.PIPE,check=True,
-                         input="pdf(NULL)\n"+r+'\ncat("CHECK",sprintf("%.10f",c(pct,delta)),"\\n")\n')
-    values = np.array(res.stdout.split("CHECK ")[-1].split(),dtype=float)
-    np.testing.assert_allclose(values[:2],env["pct"],atol=1e-7,rtol=0)
-    assert abs(values[2]+3.05743235841)<1e-8
-print("notebooks verified",flush=True)
+    subprocess.run(["Rscript","--vanilla","-"],text=True,cwd=tmp,check=True,stdout=subprocess.DEVNULL,
+                   input="pdf(NULL)\n"+notebook+checks)
+print("notebook verified",flush=True)

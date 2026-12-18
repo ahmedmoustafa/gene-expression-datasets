@@ -1,6 +1,6 @@
 # First study: does the loricrin signal change when Irf6 is absent?
 
-[Study catalog](README.md#study-catalog) · [Download the six profiles](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/irf6_analysis.zip) · [Python notebook](notebooks/explore_python.ipynb) · [R notebook](notebooks/explore_r.ipynb) · [Glossary](glossary.md)
+[Study catalog](README.md#study-catalog) · [Download the six profiles](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/irf6_analysis.zip) · [R notebook](notebooks/irf6_analysis.ipynb) · [Glossary](glossary.md)
 
 You can complete this example with a calculator. No software is required, and it takes about 20 minutes.
 
@@ -79,14 +79,14 @@ The three probe sets were measured in the same six samples. They are repeated me
 
 </details>
 
-**Run the notebook.** Open either [notebook](notebooks/README.md) with the archive in the same folder. It repeats this calculation, plots the six values and shows how the samples relate to each other.
+**Run the notebook.** Open the [notebook](notebooks/irf6_analysis.ipynb) with the archive in the same folder. It repeats this calculation, plots the six values and continues with the whole array.
 
 > [!TIP]
 > **What you can conclude.** In these samples, Lor probe signals are lower in the knockout group, which agrees with the loss of loricrin that the paper reports. The experiment alone does not show that IRF6 acts directly on Lor: a tissue that fails to differentiate contains fewer loricrin-producing cells, whatever regulates the gene. The original analysis paired each knockout embryo with a littermate. The deposit does not identify the pairs, so the six samples are treated here as two independent groups. This row was chosen as an illustration. A search across all 45,037 probe sets needs a statistical test for each one and an adjustment for multiple testing.
 
 ## 4. Continue with the whole array
 
-The [worked example](worked_examples.md) stays with the same six samples and takes the next steps: it checks the scale and the samples, tests every probe set, adjusts for multiple testing and asks what three replicates per group can support.
+The [worked example](worked_examples.md) stays with the same six samples and takes the next steps: it checks the scale and the samples, tests every probe set, adjusts for multiple testing, reads the biology and asks what three replicates per group can support.
 
 The same five steps apply to every study in the collection: understand the design, predict, verify the tables, compute with all values visible, and challenge the result. The design changes what "compute" means. The other eleven studies are supplied without worked results, so that they can be used for exercises and projects. Each [study record](README.md#study-catalog) names a starter feature and a comparison.
 

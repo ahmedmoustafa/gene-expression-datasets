@@ -2,20 +2,20 @@
 
 This collection brings together **12 published studies and 481 expression profiles** for teaching and for method evaluation: 11 microarray studies and one RNA sequencing study, covering five organisms. Each study is distributed as a ZIP archive that contains the measurements, a sample table, a feature table and a record of the source. Every archive has the same layout, so one piece of code reads all twelve.
 
-[First study](first_study.md) · [Study catalog](#study-catalog) · [Worked example](worked_examples.md) · [Notebooks](notebooks/README.md) · [Teaching guide](teaching_guide.md) · [Glossary](glossary.md) · [Citation and reuse](reuse_and_citation.md)
+[First study](first_study.md) · [Study catalog](#study-catalog) · [Worked example](worked_examples.md) · [Notebook](notebooks/irf6_analysis.ipynb) · [Teaching guide](teaching_guide.md) · [Glossary](glossary.md) · [Citation and reuse](reuse_and_citation.md)
 
 ## Where to begin
 
 | Your goal | Start here |
 |---|---|
 | Read an expression matrix for the first time | [Compare six mouse skin samples](first_study.md). The example needs no software and takes about 20 minutes. |
-| Explore the first study in R or Python | Download the IRF6 **Analysis** archive and open it in the [R](notebooks/explore_r.ipynb) or [Python](notebooks/explore_python.ipynb) notebook. |
-| Go from one probe set to the whole array | Follow the [worked example](worked_examples.md), which tests every probe set of the first study and adjusts for multiple testing. |
+| Run a complete analysis in R | Download the IRF6 **Analysis** archive and open the [notebook](notebooks/irf6_analysis.ipynb). It goes from the data files to a biological conclusion. |
+| Understand each step of the analysis | Follow the [worked example](worked_examples.md), which discusses the same analysis as a set of questions. |
 | Teach with real data | Choose an exercise by learning objective in the [teaching guide](teaching_guide.md). |
 | Change the preprocessing or review a publication | Download a **Supplied** archive, which keeps the scale of the public deposit. |
 
 > [!IMPORTANT]
-> Each study has two archives with identical sample and feature IDs. **Analysis** (`<study>_analysis.zip`) is ready for plots and models. **Supplied** (`<study>.zip`) keeps the deposited scale. A course or notebook expects one of the two, so check its instructions before you download. The public notebooks read the Analysis archive.
+> Each study has two archives with identical sample and feature IDs. **Analysis** (`<study>_analysis.zip`) is ready for plots and models. **Supplied** (`<study>.zip`) keeps the deposited scale. A course or notebook expects one of the two, so check its instructions before you download. The public notebook reads the IRF6 Analysis archive.
 
 ## Study catalog
 
@@ -42,7 +42,7 @@ Each study has two editions with identical sample and feature IDs. Both come fro
 
 | Edition | File | Values | Choose it when |
 |---|---|---|---|
-| [Analysis](analysis/README.md) | `analysis/<study>_analysis.zip` | Log₂-based scale. Seven studies are unchanged from the supplied edition. Five are transformed with log₂(x), log₂(x + 1) or x / ln(2). | You follow the notebooks or the worked example. |
+| [Analysis](analysis/README.md) | `analysis/<study>_analysis.zip` | Log₂-based scale. Seven studies are unchanged from the supplied edition. Five are transformed with log₂(x), log₂(x + 1) or x / ln(2). | You follow the notebook or the worked example. |
 | [Supplied](curated/README.md) | `curated/<study>.zip` | Scale of the public deposit, with control probes removed. | You apply your own transformation. |
 
 The analysis edition uses log₂-based values wherever a logarithm is meaningful. Two studies are exceptions: the yeast series keeps its signed log₂ ratios, and the leukemia study keeps standardized scores. Both editions are tab-separated text, and the [data dictionary](curated/data_dictionary.md) defines every file and column.
