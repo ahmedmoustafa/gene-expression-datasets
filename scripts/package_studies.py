@@ -120,8 +120,8 @@ def build(row):
     return dict(m,archive=archive.name,sha256=digest(archive),bytes=archive.stat().st_size)
 
 dest.mkdir(parents=True,exist_ok=True)
-with open("curated/inventory.csv",encoding="utf8") as src:
+with open("curated/supplied_inventory.csv",encoding="utf8") as src:
     catalog = [build(r) for r in sorted(csv.DictReader(src),key=lambda r:r["study"])]
 assert set(studies)=={m["study"] for m in catalog}
-text(dest/"catalog.json",json.dumps(catalog,ensure_ascii=False,indent=2)+"\n")
-text(dest/"checksums.sha256","".join(f"{m['sha256']}  {m['archive']}\n" for m in catalog))
+text(dest/"supplied_catalog.json",json.dumps(catalog,ensure_ascii=False,indent=2)+"\n")
+text(dest/"supplied_checksums.sha256","".join(f"{m['sha256']}  {m['archive']}\n" for m in catalog))

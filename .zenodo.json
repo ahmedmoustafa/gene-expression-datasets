@@ -1,9 +1,9 @@
 {
   "title": "Curated Gene Expression Datasets",
   "creators": [{"name": "Moustafa, Ahmed"}],
-  "version": "1.0.0",
+  "version": "1.0.1",
   "upload_type": "dataset",
-  "description": "Twelve published gene expression studies with 481 profiles, sample and feature tables, normalization records, quality reports, analysis matrices, R and Python notebooks and reproducible checks. CC0 applies to original contributions within the contributor's rights. Retain upstream attribution and consult the source terms in REUSE.md.",
+  "description": "Twelve published gene expression studies with 481 profiles, sample and feature tables, normalization records, quality reports, analysis matrices, R and Python notebooks and reproducible checks. CC0 applies to original contributions within the contributor's rights. Retain upstream attribution and consult the source terms in reuse_and_citation.md.",
   "keywords": ["gene expression", "transcriptomics", "microarray", "RNA sequencing", "bioinformatics education"],
   "license": "cc-zero",
   "access_right": "open"

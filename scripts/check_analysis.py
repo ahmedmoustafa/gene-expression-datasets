@@ -12,7 +12,7 @@ guide = (root / "curated/README.md").read_text(encoding="utf-8")
 python, r = [guide.split("```" + lang + "\n")[1].split("```")[0] for lang in ("python", "r")]
 if not __debug__:
     raise RuntimeError("Run without -O")
-for entry in json.loads((root / "curated/catalog.json").read_text()):
+for entry in json.loads((root / "curated/supplied_catalog.json").read_text()):
     k = entry["study"]
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp) / k

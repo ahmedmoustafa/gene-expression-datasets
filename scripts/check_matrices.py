@@ -12,7 +12,7 @@ folder = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 def data(name, filename):
     return (folder or base / 'datasets' / name) / filename
 
-with (base / 'matrix-manifest.csv').open() as stream:
+with (base / 'provenance/archived_matrix_manifest.csv').open() as stream:
     for record in csv.DictReader(stream):
         name = record['dataset']
         path = data(name, name + '.tsv')
@@ -39,13 +39,13 @@ with (base / 'matrix-manifest.csv').open() as stream:
             if name == 'cognitive_aging':
                 assert zeros == 3
             if name == 'huntingtons':
-                key = data(name,'huntingtons.samples.csv')
+                key = data(name,'huntingtons_sample_key.csv')
                 with key.open() as h:
                     samples = list(csv.DictReader(h))
                 assert [s['condition'] for s in samples] == header
                 assert [s['accession'] for s in samples] == [f'GSM{i}' for i in range(217766,217788)]
             if name in ('medulloblastoma','covid19'):
-                f, sep, field = ('medulloblastoma.samples.tsv','\t','Sample') if name == 'medulloblastoma' else ('covid19.meta.csv',',','sample')
+                f, sep, field = ('medulloblastoma_sample_sheet.tsv','\t','Sample') if name == 'medulloblastoma' else ('covid19_metadata.csv',',','sample')
                 with data(name,f).open(encoding='utf-8-sig') as h:
                     metadata = list(csv.DictReader(h, delimiter=sep))
                 assert sorted(s[field] for s in metadata) == sorted(header)

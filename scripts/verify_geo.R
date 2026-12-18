@@ -4,7 +4,7 @@ stopifnot(length(args)==2)
 src=args[1]
 out=args[2]
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
-plan=read.delim("provenance/geo-samples.tsv",stringsAsFactors=FALSE)
+plan=read.delim("provenance/geo_samples.tsv",stringsAsFactors=FALSE)
 field=function(lines,key){
   s=grep(paste0("^!Sample_",key,"\t"),lines,value=TRUE)[1]
   gsub('"','',strsplit(s,"\t")[[1]][-1])
@@ -23,13 +23,13 @@ for(k in unique(plan$dataset)){
  dir=file.path("datasets",k)
  x=as.matrix(read.delim(file.path(dir,paste0(k,".tsv")),row.names=1,check.names=FALSE))
  if(k=="huntingtons"){
-   key=read.csv(file.path(dir,"huntingtons.samples.csv"))
+   key=read.csv(file.path(dir,"huntingtons_sample_key.csv"))
    stopifnot(identical(key$condition,colnames(x)))
    colnames(x)=key$accession
  }
  stopifnot(identical(colnames(x),m$sample))
  if(k=="covid19"){
-   key=read.csv(file.path(dir,"covid19.meta.csv"))
+   key=read.csv(file.path(dir,"covid19_metadata.csv"))
    key=key[match(m$sample,key$sample),]
    stopifnot(identical(key$accession,m$accession),identical(key$sample_id,title[idx]))
    mat=as.matrix(read.delim(file.path(src,"GSE157103_genes.tpm.tsv.gz"),row.names=1,check.names=FALSE))
@@ -63,7 +63,7 @@ for(k in unique(plan$dataset)){
    rownames(y)=orf[keep]
    exact=rowSums(x[rownames(y),]!=y)==0
    stopifnot(length(exact)==4830,sum(exact)==4820,exact["YPR119W"])
-   writeLines(names(exact)[!exact],file.path(out,"yeast-discordant.txt"))
+   writeLines(names(exact)[!exact],file.path(out,"cell_cycle_discordant_features.txt"))
    status="unique complete ORFs only"
  }else{
    stopifnot(all(rownames(x)%in%rownames(y)),!anyDuplicated(rownames(y)),all(is.finite(y)))
@@ -80,4 +80,4 @@ for(k in unique(plan$dataset)){
    compared_rows=length(exact),exact_rows=sum(exact),compared_samples=ncol(x),rule=status)
  print(report[[k]])
 }
-write.csv(do.call(rbind,report),file.path(out,"geo-comparison.csv"),row.names=FALSE)
+write.csv(do.call(rbind,report),file.path(out,"geo_comparison.csv"),row.names=FALSE)

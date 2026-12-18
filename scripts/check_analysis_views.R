@@ -1,6 +1,6 @@
 # From the repository root, after validating the input hashes.
 source("scripts/analysis_view.R")
-expected = read.csv("analysis-views.csv", stringsAsFactors=FALSE)
+expected = read.csv("provenance/archived_analysis_views.csv", stringsAsFactors=FALSE)
 stopifnot(nrow(expected)==11, !anyDuplicated(expected$dataset))
 for(i in seq_len(nrow(expected))){
   r=expected[i,]
@@ -11,7 +11,7 @@ for(i in seq_len(nrow(expected))){
   rownames(x)=d[[1]]
   colnames(x)=names(d)[-1]
   if(k=="huntingtons"){
-    key=read.csv("datasets/huntingtons/huntingtons.samples.csv")
+    key=read.csv("datasets/huntingtons/huntingtons_sample_key.csv")
     stopifnot(identical(key$column_index,seq_len(ncol(x))),identical(key$condition,colnames(x)))
     colnames(x)=key$accession
   }

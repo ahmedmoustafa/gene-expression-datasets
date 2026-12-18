@@ -2,7 +2,7 @@
 args=commandArgs(TRUE)
 stopifnot(length(args)>=1)
 dest=if(length(args)>1)args[2] else "validation"
-q=read.delim("qc/samples.tsv")
+q=read.delim("qc/qc_samples.tsv")
 result=list()
 for(k in c("huntingtons","medulloblastoma")){
   a=readRDS(file.path("curated",paste0(k,".rds")))
@@ -43,4 +43,4 @@ for(k in c("huntingtons","medulloblastoma")){
   result[[k]]=data.frame(study=k,n=nrow(y),adjusted_hits=sum(p.adjust(pf(f,n,df,lower.tail=FALSE),"BH")<=.05),
     pc1_partial_r2=partial[1],pc2_partial_r2=partial[2])
 }
-write.table(do.call(rbind,result),file.path(dest,"covariates.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
+write.table(do.call(rbind,result),file.path(dest,"validation_covariates.tsv"),sep="\t",quote=FALSE,row.names=FALSE)

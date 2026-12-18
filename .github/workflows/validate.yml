@@ -17,6 +17,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Confirm that the checkout is clean under Git LFS rules
+        run: |
+          git lfs install --local
+          git lfs fsck --pointers
+          git status --porcelain
+          test -z "$(git status --porcelain)"
       - name: Install dependencies
         run: |
           sudo apt-get update -qq
@@ -28,6 +34,7 @@ jobs:
           python scripts/reproduce.py
           python scripts/check_analysis.py
           python scripts/check_release.py
+          python scripts/check_testable.py
       - name: Recompute biological checks
         run: |
           Rscript --vanilla scripts/validate_biology.R "$RUNNER_TEMP/biology"

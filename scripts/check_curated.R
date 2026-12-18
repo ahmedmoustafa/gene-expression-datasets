@@ -1,7 +1,7 @@
 # Run in the dataset repository. Optionally compare a fresh rebuild.
 args=commandArgs(TRUE)
 stopifnot(length(args)<=1)
-inventory=read.csv("curated/inventory.csv")
+inventory=read.csv("curated/supplied_inventory.csv")
 stopifnot(nrow(inventory)==12,!anyDuplicated(inventory$study))
 for(j in seq_len(nrow(inventory))){
  r=inventory[j,]
@@ -19,7 +19,7 @@ for(j in seq_len(nrow(inventory))){
    sum(is.na(f$symbol))==r$no_symbol,sum(f$ambiguous)==r$ambiguous)
  if(length(args))stopifnot(isTRUE(all.equal(a,readRDS(file.path(args[1],name)),tolerance=1e-12)))
  if(k=="african_apes")stopifnot("Human2" %in% d$id,!"Human3" %in% d$id)
- if(k=="cell_cycle")stopifnot(all(d$hours==(0:13)/2),all(readLines("provenance/yeast-discordant.txt") %in% f$id))
+ if(k=="cell_cycle")stopifnot(all(d$hours==(0:13)/2),all(readLines("provenance/cell_cycle_discordant_features.txt") %in% f$id))
  if(k=="covid19")stopifnot(sum(!is.na(d$age)&d$sex %in% c("male","female"))==124)
  print(k)
 }

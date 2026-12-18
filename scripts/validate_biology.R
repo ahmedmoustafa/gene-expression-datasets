@@ -1,6 +1,6 @@
 # Run from the repository root with base R. Only released data are used.
 source("scripts/analysis.R")
-qc = read.delim("qc/samples.tsv",colClasses="character",quote="")
+qc = read.delim("qc/qc_samples.tsv",colClasses="character",quote="")
 out = commandArgs(TRUE)
 dest = if(length(out)) out[1] else "validation"
 dir.create(dest,recursive=TRUE,showWarnings=FALSE)
@@ -8,7 +8,7 @@ options(digits=10)
 results = markers = diagnostics = omissions = list()
 targets = list(african_apes=c("Bonobo","Human","GPC3","TGFBI","PHYH"),
  breast_cancer=c("Ctrl","BRCA2","NFAT5","MRPS6","MID1IP1","YTHDF3","ELF1","STAT5A","IFI44L","RPL32"),
- hdac1=c("KO","WT","Peg3","Cdkn1a"),irf6=c("KO","WT","Lor"),
+ hdac1=c("KO","WT","Peg3","Cdkn1a"),irf6=c("KO","WT","Lor"),huntingtons=c("HD","Ctrl","IER3"),
  cognitive_aging=c("M23","M3","Apoe"),leukemia=c("AML","ALL","CD33","MPO"),
  covid19=c("COVID","NONCOVID","PRTN3","LCN2","CD24","BPI","CTSG","DEFA1","DEFA4","MMP8","MPO"),
  medulloblastoma=c("SHH","WNT","GLI1"),parkinsons=c("PD","Ctrl","CBX5","TCF3","DOCK10","MAN1C1"))
@@ -99,8 +99,21 @@ for (k in unique(qc$study)) {
       residual = qr.resid(qr(design[,-2,drop=FALSE]),as.numeric(g$group==target[1]))
       ref = z[j,ix,drop=FALSE] %*% residual/sum(residual^2)
       stopifnot(max(abs(ref-effect))<1e-10)
+      # Test the stated two-group contrast itself for every feature, then adjust
+      # within that contrast. The omnibus q value answers a different question
+      # whenever a study has more than two groups.
+      all_fit = lm.fit(design,t(z[,ix,drop=FALSE]))
+      df_contrast = nrow(design)-ncol(design)
+      sigma2 = colSums(all_fit$residuals^2)/df_contrast
+      se = sqrt(sigma2*solve(crossprod(design))[2,2])
+      usable = sigma2>1e-18/df_contrast & is.finite(se)
+      p_contrast = rep(NA_real_,nrow(z))
+      p_contrast[usable] = 2*pt(-abs(all_fit$coefficients[2,usable]/se[usable]),df_contrast)
+      contrast_q = p.adjust(p_contrast,"BH")
+      stopifnot(max(abs(all_fit$coefficients[2,j]-effect))<1e-10)
       markers[[length(markers)+1]] = data.frame(study=k,omit=drop,contrast=paste(target[1:2],collapse="-"),
         n=sum(ix),symbol=a$features$symbol[j],id=rownames(y)[j],effect=as.numeric(effect),
+        contrast_q=contrast_q[j],
         overall_q=unname(fit1$q[rownames(y)[j]]))
     }
   }
@@ -119,7 +132,7 @@ for (k in unique(qc$study)) {
 
   }
 }
-save_table = function(x,name) write.table(do.call(rbind,x),file.path(dest,paste0(name,".tsv")),sep="\t",quote=FALSE,row.names=FALSE,na="NA")
+save_table = function(x,name) write.table(do.call(rbind,x),file.path(dest,paste0("validation_",name,".tsv")),sep="\t",quote=FALSE,row.names=FALSE,na="NA")
 stopifnot(length(results)==11,sum(nzchar(qc$review))==22)
 save_table(results,"groups")
 save_table(markers,"markers")

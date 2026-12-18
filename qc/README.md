@@ -1,6 +1,6 @@
 # Normalization and quality control
 
-[Study catalog](../README.md) · [Normalization metadata](normalization.tsv) · [Study statistics](studies.tsv) · [Sample statistics and PCA scores](samples.tsv) · [Reproduce the audit](../REPRODUCIBILITY.md#normalization-audit)
+[Study catalog](../README.md) · [Normalization metadata](qc_normalization.tsv) · [Study statistics](qc_studies.tsv) · [Sample statistics and PCA scores](qc_samples.tsv) · [Reproduce the audit](../reproducibility.md#normalization-audit)
 
 The 12 studies contain 481 processed profiles. Analyze each study separately. **Keep the supplied normalization.** The evidence supports changing the log base for one study and retaining the existing scale rules for the others. No sample was discarded or additional between-sample normalization applied in this review.
 
@@ -23,11 +23,23 @@ The 12 studies contain 481 processed profiles. Analyze each study separately. **
 
 **Evidence.** Documented methods come from the GEO processing or sample records. Partial means scaling is recorded but the procedure is unspecified. Inferred identifies a pattern in deposited values. Reconstructed means the stored data can be reproduced from the source with a known transformation. These categories describe provenance, not performance.
 
-**Plots.** Each box spans the 25th to 75th percentiles. The white line is the median and whiskers are the 5th and 95th percentiles. Columns follow the sample table. The shaded density range covers all profiles with the median density in teal, using 100 equal-width bins over the study range. Principal component analysis (PCA) centers each feature across samples without dividing by its standard deviation. Colors denote groups. Triangles and rings identify profiles to review. Use the sample table to match column positions and scores to IDs.
+**Plots.** Panel A shows one box per sample, in the order of the sample table, with the analysis units on the vertical axis. Each box spans the 25th to 75th percentiles, the white line is the median, and the whiskers end at the 5th and 95th percentiles. Panel B summarizes the density curves of all samples: the shaded band covers the range across samples and the line is their median, using 100 bins of equal width over the range of the study. Panel C is a principal component analysis (PCA) in which each feature is centered across samples and not rescaled. Color shows the group. When a study records a second design factor, the marker shape shows it: batch in the diet study and ICU status in the COVID-19 study. A triangle in panel A and a ring in panel C mark a profile to review, and the profile is named in panel C when a study has at most four of them. The [sample table](qc_samples.tsv) gives the position, statistics and scores of every profile.
 
 **Screen.** Within each study, compare the profile median, interquartile range (IQR) and median Pearson correlation with other profiles against the corresponding across-profile medians. Mark an absolute deviation above 3.5 times the scaled median absolute deviation (1.4826 × MAD), using only the low tail for correlation. Skip metrics with scaled MAD at or below 1e-10. This exploratory screen flagged 22 profiles across nine studies. Group size, composition, time and batch can all produce flags. Small groups can also mask problems. Inspect technical records and repeat the relevant comparison before excluding any sample. Similar distributions alone cannot establish normalization.
 
 **Source checks.** Trimmed means use the full mapped profiles including controls, removing 2% from each tail. For GSE37418, 95.63% of exponentiated entries lie within 0.001 intensity units of a multiple of 0.1, compared with 1.81% for base 2. Subtracting 20 gives trimmed means near 500. This diagnostic corroborates the recorded base without establishing a scaling target. [Rebuild inputs](../provenance/README.md) and [independent checks](../scripts/check_normalization.R) document the comparison.
+
+## Features that a two-sample test cannot evaluate
+
+A t test needs variation in at least one of the two groups it compares. When a feature has exactly the same value in every sample of both groups, the test stops with an error ("data are essentially constant" in R) or returns a missing value. [qc_untestable_features.tsv](qc_untestable_features.tsv) lists every such feature, so that an analysis can exclude them by ID before testing.
+
+| Study | Features listed | Cause | Comparisons affected |
+|---|---:|---|---|
+| African ape fibroblasts | 368 of 12,558 | The deposited intensities have a floor of 100, and these probe sets sit at the floor in every sample of two or three species. | Any comparison of two species, most often Human with Gorilla (341) |
+| COVID-19 and intensive care | 987 of 18,318 | The gene has zero TPM in every sample of two or more of the four cells formed by COVID-19 status and ICU status. | Comparisons within one ICU level or within one disease group. The comparison of all COVID-19 with all other patients is unaffected. |
+| The other ten studies | 0 | | None |
+
+The listed features carry no information for the affected comparison, so removing them does not discard evidence. It does change the number of tests, and with it the BH adjustment, so report the number removed. To exclude them in R, read the table and keep `x[!rownames(x) %in% listed$id[listed$study == study], ]`. A subset that you define yourself, such as one sex or one age range, can create further constant features. Check for them with the same rule. The [release checks](../reproducibility.md#release-checks) regenerate this table and fail if any study gains such a feature.
 
 ## african_apes
 
@@ -39,7 +51,7 @@ GEO labels human and bonobo signals as scaled. The algorithm and target remain u
 
 **Review** · None
 
-![African ape fibroblasts distributions, density and PCA](african_apes.svg)
+![African ape fibroblasts distributions, density and PCA](african_apes_qc.svg)
 
 ## breast_cancer
 
@@ -51,7 +63,7 @@ GEO identifies the deposited values as RMA signals. The methods also describe la
 
 **Review** · Ctrl_6 (median)
 
-![BRCA1 and BRCA2 carrier status distributions, density and PCA](breast_cancer.svg)
+![BRCA1 and BRCA2 carrier status distributions, density and PCA](breast_cancer_qc.svg)
 
 ## cell_cycle
 
@@ -63,7 +75,7 @@ The sample definition gives a log₂ ratio of normalized channels. Retain negati
 
 **Review** · T0.0 (IQR)
 
-![Yeast cell cycle distributions, density and PCA](cell_cycle.svg)
+![Yeast cell cycle distributions, density and PCA](cell_cycle_qc.svg)
 
 ## cognitive_aging
 
@@ -75,7 +87,7 @@ Three zeros motivate log₂(x + 1). Compare an offset of 0.5 for low signals. Ch
 
 **Review** · M6_3 (correlation)
 
-![Hippocampal aging distributions, density and PCA](cognitive_aging.svg)
+![Hippocampal aging distributions, density and PCA](cognitive_aging_qc.svg)
 
 ## covid19
 
@@ -83,11 +95,11 @@ Three zeros motivate log₂(x + 1). Compare an offset of 0.5 for low signals. Ch
 
 RSEM transcripts per million (documented). Supplied scale **log2(TPM + 1)**. Analysis rule **unchanged**. Resulting units **log2(TPM + 1)**.
 
-TPM accounts for transcript length and library composition through relative abundance. Zero fractions range from 14.4% to 24.8%. Check severity, cell composition and covariates before interpreting differences. Use counts and an appropriate count workflow for count-based inference. Do not quantile normalize the TPM matrix.
+TPM scales each transcript by its length and each library to a total of one million. It does not correct for differences in RNA composition between samples. Zero fractions range from 14.4% to 24.8%. Check severity, cell composition and covariates before interpreting differences. Use counts and an appropriate count workflow for count-based inference. Do not quantile normalize the TPM matrix.
 
 **Review** · C49 (correlation), C50 (IQR, correlation), C58 (correlation), C68 (correlation), C96 (correlation), NC6 (correlation), NC22 (correlation), NC25 (correlation), NC26 (IQR, correlation)
 
-![COVID-19 and intensive care distributions, density and PCA](covid19.svg)
+![COVID-19 and intensive care distributions, density and PCA](covid19_qc.svg)
 
 ## hdac1
 
@@ -99,7 +111,7 @@ All retained intensities are positive. The full profiles have trimmed means clos
 
 **Review** · None
 
-![HDAC1 knockout in embryonic stem cells distributions, density and PCA](hdac1.svg)
+![HDAC1 knockout in embryonic stem cells distributions, density and PCA](hdac1_qc.svg)
 
 ## huntingtons
 
@@ -111,7 +123,7 @@ The correlation screen identifies profiles in both groups. Review the three list
 
 **Review** · GSM217774 (median, correlation), GSM217776 (median, correlation), GSM217783 (correlation)
 
-![Huntington’s disease in blood distributions, density and PCA](huntingtons.svg)
+![Huntington’s disease in blood distributions, density and PCA](huntingtons_qc.svg)
 
 ## irf6
 
@@ -123,7 +135,7 @@ GEO specifies MAS5. The six full arrays have 2% trimmed means from 1500.007 to 1
 
 **Review** · None
 
-![Irf6 knockout in embryonic skin distributions, density and PCA](irf6.svg)
+![Irf6 knockout in embryonic skin distributions, density and PCA](irf6_qc.svg)
 
 ## leukemia
 
@@ -135,7 +147,7 @@ The source reconstruction clips intensities to [100, 16000] and computes z score
 
 **Review** · ALL.21 (correlation)
 
-![Acute leukemia distributions, density and PCA](leukemia.svg)
+![Acute leukemia distributions, density and PCA](leukemia_qc.svg)
 
 ## medulloblastoma
 
@@ -147,7 +159,7 @@ The sample records specify ln(signal + 20). Divide by ln(2) to express the same 
 
 **Review** · G4_1 (IQR), G4_33 (IQR), WNT_1 (correlation)
 
-![Medulloblastoma subgroups distributions, density and PCA](medulloblastoma.svg)
+![Medulloblastoma subgroups distributions, density and PCA](medulloblastoma_qc.svg)
 
 ## parkinsons
 
@@ -159,7 +171,7 @@ The authors describe RMA before subsequent filtering. Compare results with and w
 
 **Review** · Ctrl19 (correlation)
 
-![Parkinson’s disease in blood distributions, density and PCA](parkinsons.svg)
+![Parkinson’s disease in blood distributions, density and PCA](parkinsons_qc.svg)
 
 ## primates_diet
 
@@ -167,8 +179,8 @@ The authors describe RMA before subsequent filtering. Compare results with and w
 
 RMA quantile normalization (documented). Supplied scale **log2 RMA**. Analysis rule **unchanged**. Resulting units **log2 RMA**.
 
-Batch explains 77.1% of variation in PC1 scores in a one-factor model. This percentage applies to PC1 alone. Both flagged profiles are in batch 2. Include batch in the design and check effect directions within each batch. Repeating quantile normalization cannot substitute for modeling batch.
+In a model that contains batch alone, batch explains 77.1% of the variation in the PC1 scores. The percentage applies to PC1 only. (After adjustment for diet, the share is 78.3%, as the biological checks report.) The squares and circles in panel C show the two batches. Both flagged profiles are in batch 2. Include batch in the design and check effect directions within each batch. Repeating quantile normalization cannot substitute for modeling batch.
 
 **Review** · ChimpanzeeDiet2.1 (correlation), HumanCafeDiet2.3 (correlation)
 
-![Diet and liver expression distributions, density and PCA](primates_diet.svg)
+![Diet and liver expression distributions, density and PCA](primates_diet_qc.svg)

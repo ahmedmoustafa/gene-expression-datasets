@@ -7,7 +7,7 @@ root = Path(__file__).resolve().parents[1]
 def read(path):
     return (root/path).read_text(encoding="utf-8")
 
-catalog = json.loads(read("curated/catalog.json"))
+catalog = json.loads(read("curated/supplied_catalog.json"))
 home = read("README.md")
 docs = [*root.glob("*.md"), *root.glob("*/*.md"), *root.glob("datasets/*/README.md")]
 for doc in docs:
@@ -30,7 +30,7 @@ print(len(docs),"documents and",len(catalog),"study entries checked")
 
 import csv
 def records(name):
-    return list(csv.DictReader(read(f"qc/{name}.tsv").splitlines(),delimiter="\t"))
+    return list(csv.DictReader(read(f"qc/qc_{name}.tsv").splitlines(),delimiter="\t"))
 
 for table in ("normalization","studies"):
     data = records(table)
@@ -48,7 +48,7 @@ for m,r,n in zip(catalog,records("studies"),records("normalization")):
     if (len(rows)!=m["samples"] or len({s["id"] for s in rows})!=len(rows)
         or sum(bool(s["review"]) for s in rows)!=int(r["review"])
         or n["analysis_rule"]!=r["rule"] or n["analysis_units"]!=r["units"]
-        or not (root/"qc"/(k+".svg")).is_file()):
+        or not (root/"qc"/(k+"_qc.svg")).is_file()):
         raise ValueError(k)
 print(len(profiles),"profile records checked")
 
@@ -80,9 +80,9 @@ for book in (root/"notebooks").glob("*.ipynb"):
 for entry in catalog:
     k = entry["study"]
     for body in (home,read(f"datasets/{k}/README.md")):
-        for name in (f"/analysis/{k}-analysis.zip)",f"/curated/{k}.zip)"):
+        for name in (f"/analysis/{k}_analysis.zip)",f"/curated/{k}.zip)"):
             if body.count(name)!=1:
                 raise ValueError(name)
-if json.loads(read(".zenodo.json"))["version"]!="1.0.0" or 'version: "1.0.0"' not in read("CITATION.cff"):
+if json.loads(read(".zenodo.json"))["version"]!="1.0.1" or 'version: "1.0.1"' not in read("CITATION.cff"):
     raise ValueError("Collection version mismatch")
 print("Both download editions, local anchors and citation versions checked")

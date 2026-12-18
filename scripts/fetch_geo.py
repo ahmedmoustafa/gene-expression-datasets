@@ -18,9 +18,9 @@ if len(sys.argv) != 2:
     sys.exit("Usage: python3 scripts/fetch_geo.py CACHE")
 cache = Path(sys.argv[1])
 cache.mkdir(parents=True, exist_ok=True)
-with open("provenance/geo-files.tsv") as manifest:
+with open("provenance/geo_files.tsv") as manifest:
     entries = list(csv.reader(manifest, delimiter="\t"))[1:]
-with open("provenance/curation-inputs.csv") as manifest:
+with open("provenance/curation_inputs.csv") as manifest:
     for name, expected, url in entries + list(csv.reader(manifest))[1:]:
         if Path(name).name != name or not url.startswith(("https://ftp.ncbi.nlm.nih.gov/geo/", "https://bioconductor.org/packages/3.24/data/experiment/src/contrib/")):
             sys.exit("Invalid manifest entry")

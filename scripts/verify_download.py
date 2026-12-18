@@ -5,7 +5,7 @@ import sys
 from zipfile import ZipFile
 
 if len(sys.argv)!=3:
-    sys.exit("Usage: python3 verify_download.py STUDY.zip checksums.sha256")
+    sys.exit("Usage: python3 verify_download.py ARCHIVE.zip CHECKSUM_LIST")
 archive,manifest=map(Path,sys.argv[1:])
 expected={name:h for h,name in (line.split() for line in manifest.read_text().splitlines())}
 if hashlib.sha256(archive.read_bytes()).hexdigest()!=expected.get(archive.name):

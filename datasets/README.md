@@ -17,4 +17,4 @@
 | [Parkinson’s disease in blood](parkinsons/README.md) | [TSV](https://media.githubusercontent.com/media/ahmedmoustafa/gene-expression-datasets/main/datasets/parkinsons/parkinsons.tsv) | [GSE72267](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72267) |
 | [Diet and liver expression](primates_diet/README.md) | [TSV](https://media.githubusercontent.com/media/ahmedmoustafa/gene-expression-datasets/main/datasets/primates_diet/primates_diet.tsv) | [GSE6297](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6297) |
 
-[Archive checksums](../matrix-manifest.csv) · [Validation](../MATRIX-CHECKS.md) · [Sample crosswalk](../provenance/geo-samples.tsv)
+[Archive checksums](../provenance/archived_matrix_manifest.csv) · [Validation](../docs/archived_matrix_checks.md) · [Sample crosswalk](../provenance/geo_samples.tsv)

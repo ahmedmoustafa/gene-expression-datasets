@@ -5,7 +5,7 @@ type: dataset
 authors:
   - family-names: Moustafa
     given-names: Ahmed
-version: "1.0.0"
+version: "1.0.1"
 date-released: 2026-12-18
 repository-code: "https://github.com/ahmedmoustafa/gene-expression-datasets"
 url: "https://github.com/ahmedmoustafa/gene-expression-datasets"

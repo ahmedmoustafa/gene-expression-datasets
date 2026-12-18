@@ -14,7 +14,7 @@ if not __debug__:
     sys.exit("Validation requires Python without -O")
 base = Path(sys.argv[1] if len(sys.argv)>1 else "curated").resolve()
 print("pandas",pd.__version__,"NumPy",np.__version__,flush=True)
-catalog = json.loads((base/"catalog.json").read_text(encoding="utf8"))
+catalog = json.loads((base/"supplied_catalog.json").read_text(encoding="utf8"))
 assert len(catalog)==len(set(m["study"] for m in catalog))==12
 for m in catalog:
     k = m["study"]

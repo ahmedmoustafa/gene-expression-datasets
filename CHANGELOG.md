@@ -1,5 +1,17 @@
 # Change history
 
+## v1.0.1 · 18 December 2026
+
+A documentation, teaching and naming release that follows an [independent audit](docs/audit_log.md). The supplied archives are byte-identical to v1.0.0, so analyses that pin their digests are unaffected.
+
+- **Renamed files.** All files use lowercase snake case with self-describing names. Analysis archives changed from `<study>-analysis.zip` to `<study>_analysis.zip`, and their internal folder changed with them. Update download links and replace earlier analysis archives. Other renamed files include `first_study.md`, `teaching_guide.md`, `reuse_and_citation.md`, `reproducibility.md`, `docs/audit_log.md`, `curated/data_dictionary.md`, `curated/supplied_checksums.sha256`, `curated/supplied_catalog.json`, `analysis/analysis_checksums.sha256`, and the tables in `qc/` and `validation/`, which now begin with `qc_` and `validation_`.
+- **Removed** twelve publisher PDF files. Study records link to the articles.
+- **Added** a study description and a starter feature to every study record, four [worked examples](worked_examples.md), a [glossary](glossary.md), learning objectives, and notebooks with saved outputs and individual-value plots.
+- **Added** `contrast_q` to the [marker table](validation/validation_markers.tsv). Use it beside an effect. `overall_q` remains for the test across all groups.
+- **Added** a [list of features that a two-sample test cannot evaluate](qc/qc_untestable_features.tsv): 368 in the ape study and 987 in the COVID-19 study.
+- **Corrected** the description of TPM, the number of Peg3 probe sets, the Huntington’s disease citation and the Git LFS rule that left clones modified.
+- **Changed** QC figures: labeled axes, named flagged profiles, and marker shapes for batch and ICU status.
+
 ## v1.0.0 · 18 December 2026
 
 First versioned collection of 12 studies and 481 profiles. Each study has a [supplied archive](curated/README.md) and a [prepared analysis archive](analysis/README.md). Existing filenames and supplied measurements remain unchanged. Separate archives let users choose the scale without overwriting earlier inputs.
@@ -17,4 +29,4 @@ First versioned collection of 12 studies and 481 profiles. Each study has a [sup
 | 2026-12-18.2 | Portable ZIP archives, full-precision tables and matching sample and feature records |
 | 2026-12-18.1 | R object schema for compatibility with earlier users |
 
-[Decision log](AUDIT-LOG.md) · [Source comparison](provenance/README.md)
+[Decision log](docs/audit_log.md) · [Source comparison](provenance/README.md)
