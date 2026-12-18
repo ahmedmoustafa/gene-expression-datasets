@@ -9,10 +9,10 @@ source("scripts/analysis_view.R")
 map=read.delim("provenance/geo-samples.tsv")
 platform=c(cell_cycle=59,hdac1=81,leukemia=80,african_apes=8300,primates_diet=1261,
            breast_cancer=571,parkinsons=571,cognitive_aging=341,covid19=24676,
-           huntingtons=570,medulloblastoma=570)
+           huntingtons=570,medulloblastoma=570,irf6=1261)
 scales=c(cell_cycle="signed log ratio",hdac1="linear",leukemia="within-array z score",
          african_apes="linear",primates_diet="log2 RMA",breast_cancer="log2",parkinsons="log2",
-         cognitive_aging="linear",covid19="log2(TPM + 1)",huntingtons="log2",medulloblastoma="log2")
+         cognitive_aging="linear",covid19="log2(TPM + 1)",huntingtons="log2",medulloblastoma="log2",irf6="linear")
 readlines=function(file){
  con=gzfile(file.path(src,file),"rt")
  on.exit(close(con))

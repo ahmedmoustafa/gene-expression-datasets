@@ -37,3 +37,10 @@ vignettes/*.pdf
 
 # R Environment Variables
 .Renviron
+
+# Local builds and Python environments
+.venv/
+__pycache__/
+*.py[cod]
+/build/
+/geo-cache/

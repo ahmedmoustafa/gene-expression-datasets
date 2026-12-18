@@ -2,7 +2,7 @@
 args=commandArgs(TRUE)
 stopifnot(length(args)<=1)
 inventory=read.csv("curated/inventory.csv")
-stopifnot(nrow(inventory)==11,!anyDuplicated(inventory$study))
+stopifnot(nrow(inventory)==12,!anyDuplicated(inventory$study))
 for(j in seq_len(nrow(inventory))){
  r=inventory[j,]
  k=r$study

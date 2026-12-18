@@ -1,0 +1,56 @@
+# Reproducing the collection
+
+**Release 2026-12-18.2** · [Source records](provenance/README.md) · [Study inventory](curated/catalog.json) · [Decision history](AUDIT-LOG.md)
+
+Record the repository revision with `git rev-parse HEAD` or use GitHub’s copy-commit control. Use the same revision for data, scripts and manifests. The commands below run from the repository root. Choose the check appropriate to your use.
+
+## Verify a single download
+
+Download the [checksum list](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/checksums.sha256) and [verification script](scripts/verify_download.py) alongside the ZIP. The example uses only the Python standard library and does not extract files.
+
+```sh
+python3 verify_download.py primates_diet.zip checksums.sha256
+```
+
+Alternatively, compare `shasum -a 256 primates_diet.zip` or `Get-FileHash primates_diet.zip -Algorithm SHA256` with the corresponding published digest. The checksum list inside the archive covers its six data and documentation files.
+
+## Verify the release
+
+For equivalent imports in R and Python, use base R and a Python environment with NumPy and pandas. The tested versions are in [requirements.txt](scripts/requirements.txt). A fresh environment avoids changing other projects.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r scripts/requirements.txt
+python scripts/check_catalog.py
+python scripts/reproduce.py
+```
+
+On Windows, activate the environment using `.venv\Scripts\Activate.ps1` in PowerShell. Ensure `Rscript` is on PATH. This check reads the committed ZIP and RDS files locally. It verifies SHA-256 digests, archive members, dimensions, row and column order, annotation and metadata fields, finite values and every measurement. Python uses round-trip decimal conversion. The R comparison allows an absolute difference below 1e-14 to account for decimal parsing.
+
+## Rebuild from the source records
+
+The reconstruction starts from deposited processed data and curated sample mappings. It does not process CEL files or align sequence reads. Git LFS is needed for archived matrices. The portable ZIP downloads themselves require no Git software.
+
+```sh
+git lfs pull
+python scripts/reproduce.py --cache ../expression-source-cache --out ../expression-rebuild
+```
+
+Use a new output path each time. The source cache is reusable. On first use, the script retrieves the [16 GEO inputs](provenance/geo-files.tsv) and [five additional inputs](provenance/curation-inputs.csv). An altered input stops the build. Investigate its provenance before revising a hash. If a source is unavailable, supply the exact checksummed file in the cache.
+
+| Stage | Evidence |
+|---|---|
+| Verify the archive and source inputs | [Original hashes](matrix-manifest.csv), [checks](scripts/check_matrices.py) and [retrieval](scripts/fetch_geo.py) |
+| Match deposited profiles | [Sample map](provenance/geo-samples.tsv), [comparison rules](scripts/verify_geo.R) and [expected results](provenance/geo-comparison.csv) |
+| Curate | [Study rules](scripts/curate.R), [control and duplicate handling](scripts/analysis_view.R) and [checks](scripts/check_curated.R) |
+| Export | [TSV export](scripts/export_tables.R), [decimal formatting](scripts/matrices.py) and [study descriptions](scripts/studies.json) |
+| Distribute | [Packaging](scripts/package_studies.py), [Python checks](scripts/check_portable.py) and [R checks](scripts/check_portable.R) |
+
+The output includes intermediate R objects for the source comparison and compatibility, staged tables and distributable archives. Only the TSV files, metadata and documentation belong in the ZIP. A missing Biobase installation can produce a namespace warning while reading the historical Golub object. The script reads its stored arrays and labels and checks every reconstructed value against the archived matrix.
+
+## Reproducing exact bytes
+
+Add `--strict` to the full command to compare the finished ZIP files and catalog byte for byte. The default rebuild also checks each uncompressed table and document. Compression libraries, serialization and numerical implementations can vary by platform. A byte mismatch requires investigation even if the numeric checks pass.
+
+The 18 December 2026 verification used R 4.5.2, Python 3.11.15, NumPy 2.4.6, pandas 3.0.3 and zlib 1.3.2 on macOS. All 12 archives and the catalog matched in strict mode using the 21 verified cached inputs. Across 12,401,176 measurements the largest observed absolute R versus Python difference was 3.56 × 10⁻¹⁵ or less. Sample IDs, feature IDs and metadata agreed. The archive digest protects the actual distributed bytes.
