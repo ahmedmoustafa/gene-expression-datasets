@@ -1,6 +1,10 @@
 # Acute leukemia
 
-[ZIP · 1.5 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/leukemia.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
+**Which features distinguish the two leukemia groups in these training profiles?**
+
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/leukemia-analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/leukemia.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+
+Study code `leukemia` · Analysis units **within-array z score** · [Scale and file definitions](../../curated/DICTIONARY.md)
 
 The Golub training set compares acute lymphoblastic leukemia (ALL) and acute myeloid leukemia (AML). The independent test cohort is separate.
 

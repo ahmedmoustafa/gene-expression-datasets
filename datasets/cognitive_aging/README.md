@@ -1,6 +1,10 @@
 # Hippocampal aging
 
-[ZIP · 1.9 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cognitive_aging.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
+**Is an age-related change gradual across all five groups?**
+
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/cognitive_aging-analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cognitive_aging.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+
+Study code `cognitive_aging` · Analysis units **log2(intensity + 1)** · [Scale and file definitions](../../curated/DICTIONARY.md)
 
 Independent groups of animals at five ages were profiled in hippocampal CA1. The source reports the oldest group as both 23 and 25 months.
 

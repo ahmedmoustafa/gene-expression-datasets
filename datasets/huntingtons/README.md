@@ -1,6 +1,10 @@
 # Huntington’s disease in blood
 
-[ZIP · 10.1 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/huntingtons.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
+**What can a small blood study tell us about previously proposed markers?**
+
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/huntingtons-analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/huntingtons.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+
+Study code `huntingtons` · Analysis units **log2** · [Scale and file definitions](../../curated/DICTIONARY.md)
 
 Blood profiles from 12 participants with Huntington’s disease and ten controls allow evaluation of previously proposed markers.
 

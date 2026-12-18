@@ -1,5 +1,15 @@
 # Expression dataset audit and decision log
 
+## 2026-12-18 · Collection v1.0.0
+
+[Review and verification record](REVIEW.md) · [Version history](CHANGELOG.md) · [Biological evidence](validation/README.md)
+
+- Added separate analysis archives so a reader can start from one portable matrix while retaining all supplied files and original IDs. Five transformed matrices are written to 13 decimal places. This keeps the largest ZIP within the distribution limit. Every error was below 1e-13. The other seven matrix files are identical to the supplied ones.
+- Rebuilt the landing page around study selection, first use, teaching, evidence and citation. Every study starts with a question and offers both editions. Added a no-install calculation and equivalent notebook activities with feedback. The review found that a fixed check on the first probe blocked exploration of another probe. Scoped the check to the selected example and tested the second exercise.
+- Measured individual influence for all 22 QC flags. Kept every profile. Reported exploratory agreements, null results and limits of inference. Included batch-adjusted diet comparisons, severity and demographic checks and the effect of missing data. An early audit script used the alphabetical COVID group coefficient instead of the requested contrast. A separate numeric indicator and independent residual calculation corrected this before publication. GEO status, ICU strata and TPM were checked directly. Neither the source nor the input matrix changed.
+- Added read-only CI. The initial branch run referenced a release check before its file was committed. After adding the scripts, the automated run passed. Source-dependent checks remain reproducible separately from the verified cache.
+- Added collection version metadata, citation guidance, an upstream rights review and a Zenodo template. No external deposit or DOI is claimed. Version 1.0.0 identifies the collection. Earlier dates identify the supplied inputs.
+
 ## 2026-12-18 · Normalization audit and collection revision 2026-12-18.3
 
 [Prior revision](https://github.com/ahmedmoustafa/gene-expression-datasets/tree/2597d191d3236c79a7219f369afbc3dda39d8782) · [Evidence and decisions for all 12 studies](qc/README.md) · [Reproduction](REPRODUCIBILITY.md#normalization-audit)

@@ -49,12 +49,12 @@ for m,entry in zip(catalog,index):
             data = pd.read_csv(f,compression="gzip",quoting=3,sep="\t",na_filter=False,
                                dtype={"id":str},float_precision="round_trip").set_index("id")
     env = {}
-    exec(python.replace('study = "primates_diet"',f'study = "{k}"'),env)
+    exec(python.replace('study = "hdac1"',f'study = "{k}"'),env)
     expected = prepare_expression(data,k,m["scale"])
     assert expected.scale==env["meta"].units and expected.rule==env["meta"].rule
     np.testing.assert_allclose(env["x"],expected.values,atol=1e-13,rtol=0)
     env["plt"].close("all")
-    script = 'pdf(NULL)\nsource("scripts/analysis.R")\n'+r.replace('study = "primates_diet"',f'study = "{k}"')
+    script = 'pdf(NULL)\nsource("scripts/analysis.R")\n'+r.replace('study = "hdac1"',f'study = "{k}"')
     script += '''
 source_data = readRDS(file.path("curated",paste0(study,".rds")))
 target = prepare_expression(source_data$expression,study,source_data$scale)
@@ -64,4 +64,9 @@ cat("PCA",sprintf("%.10f",pct),"\\n")
 '''
     res = subprocess.run(["Rscript","--vanilla","-"],text=True,input=script,stdout=subprocess.PIPE,check=True)
     np.testing.assert_allclose(np.array(res.stdout.split("PCA ")[-1].split(),dtype=float),env["pct"],atol=1e-7,rtol=0)
+    if k=="hdac1":
+        alt = {}
+        exec(python.replace("101451_at","96765_at").replace("1.46986133545","0.994191701766"),alt)
+        assert abs(alt["delta"]-0.994191701766)<1e-8
+        subprocess.run(["Rscript","--vanilla","-"],input=script.replace("101451_at","96765_at").replace("1.46986133545","0.994191701766"),text=True,check=True,stdout=subprocess.PIPE)
     print(k,"verified",flush=True)

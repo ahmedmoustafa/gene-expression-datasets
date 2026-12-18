@@ -1,6 +1,10 @@
 # African ape fibroblasts
 
-[ZIP · 0.7 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/african_apes.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
+**Could probe binding explain part of an apparent species difference?**
+
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/african_apes-analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/african_apes.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+
+Study code `african_apes` · Analysis units **log2 intensity** · [Scale and file definitions](../../curated/DICTIONARY.md)
 
 Compare cultured fibroblast expression across three species. Human array probes can introduce species-dependent binding bias.
 

@@ -1,4 +1,6 @@
-# Data access
+# Supplied measurements
+
+For prepared matrices, use the [analysis edition](../analysis/README.md). The instructions below apply to the supplied ZIPs.
 
 [Browse the 12 studies](../README.md#study-catalog) · [Field definitions](DICTIONARY.md) · [Machine-readable catalog](catalog.json) · [SHA-256 checksums](checksums.sha256)
 

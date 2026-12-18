@@ -1,6 +1,10 @@
 # Yeast cell cycle
 
-[ZIP · 0.2 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cell_cycle.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
+**When does a selected transcript reach its highest observed value?**
+
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/cell_cycle-analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cell_cycle.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+
+Study code `cell_cycle` · Analysis units **signed log ratio** · [Scale and file definitions](../../curated/DICTIONARY.md)
 
 Elutriation series with one profile every 30 minutes from 0 through 6.5 hours. No within-time replication is available.
 

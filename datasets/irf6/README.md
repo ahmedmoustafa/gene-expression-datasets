@@ -1,6 +1,10 @@
 # Irf6 knockout in embryonic skin
 
-[ZIP · 1.3 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/irf6.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
+**Do skin differentiation markers change together after the knockout?**
+
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/irf6-analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/irf6.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+
+Study code `irf6` · Analysis units **log2 intensity** · [Scale and file definitions](../../curated/DICTIONARY.md)
 
 Skin from three knockout and three wild-type embryos was sampled at embryonic day 17.5. A verified pairing key is unavailable.
 

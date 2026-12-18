@@ -17,3 +17,15 @@ The repository carries a [CC0 1.0 dedication](LICENSE) for rights held by the co
 - Publications and other third-party materials have their own terms. A link or an archived copy does not confer permission to redistribute an article or figure.
 
 The profiles are suitable for research and method evaluation. They do not constitute clinical validation. Avoid attempts to identify participants.
+
+## Collection v1.0.0
+
+Suggested citation for the collection: Moustafa A. Curated Gene Expression Datasets. Version 1.0.0. 2026. [Repository](https://github.com/ahmedmoustafa/gene-expression-datasets). Add the specific study record, archive edition, digest and original paper. The [citation file](CITATION.cff) identifies the collection. No DOI is asserted.
+
+### Source and rights review
+
+The [study inventory](curated/catalog.json) gives the article, source URL and attribution for each archive. The eleven GEO series were checked against the NCBI policy and the cached series metadata. The series headers contained no explicit reuse restriction identified by the review. This check cannot resolve all third-party rights. Preserve the paper and accession references, and review any conditions at the linked records for the intended reuse. Do not redistribute publication figures as part of the collection.
+
+For leukemia, the [recorded source archive](provenance/curation-inputs.csv) identifies Todd Golub as the package author and lists LGPL in DESCRIPTION. The package describes uncertainty about the provenance of some covariates. Only the training expression values, identifiers and diagnostic groups needed for the analysis were selected. No additional clinical covariates were inferred. See the [Bioconductor record](https://bioconductor.org/packages/release/data/experiment/html/golubEsets.html) and the [GNU license texts](https://www.gnu.org/licenses/). The package license and the rights in an underlying deposit are distinct.
+
+The Zenodo record template describes the collection as a dataset. Before registration, check that the deposited files include the intended data, including any Git LFS objects, and that the license description preserves upstream terms. Cite a DOI only after a public record has been verified.
