@@ -12,3 +12,7 @@ For an issue, include the study ID, release, affected sample or feature ID, sour
 6. Run the [reproduction checks](REPRODUCIBILITY.md) in a new directory. Include the commands, versions, results and remaining limitations in the pull request. Explain any changed measurements relative to the preceding revision.
 
 The repository [license](LICENSE) applies to original contributions within the contributor’s rights. Preserve upstream conditions and notices. See [citation and reuse](REUSE.md).
+
+## Release review
+
+Keep the supplied and prepared editions separate. For each study, state a question, identify the unit of observation, describe preprocessing and record which published findings can be tested. Report conflicting evidence. Update both manifests, the quality reports, examples, version history and audit log as applicable. Run the [release checks](REPRODUCIBILITY.md#version-100-checks) and review the rendered catalog, notebook links and study pages. Archive digests are specific to one release.

@@ -1,6 +1,10 @@
 # Diet and liver expression
 
-[ZIP · 9.0 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
+**Does a dietary difference persist in each processing batch?**
+
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/primates_diet-analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+
+Study code `primates_diet` · Analysis units **log2 RMA** · [Scale and file definitions](../../curated/DICTIONARY.md)
 
 Four dietary groups each contain three animals in each of two batches. The organism is mouse and the tissue is liver.
 

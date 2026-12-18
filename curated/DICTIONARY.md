@@ -2,6 +2,10 @@
 
 The ZIP contains one folder named after the study. TSV files use UTF-8, a header row, tab separators and LF line endings. Fields are unquoted. Empty metadata cells represent unavailable values. A zero is an observed number. Treat identifiers as text, including purely numeric accessions. All curated expression values are finite.
 
+## Two editions
+
+The supplied ZIP uses `expression.tsv.gz`. The [analysis ZIP](../analysis/README.md) uses `analysis.tsv.gz` with the same labels. Its `units.tsv` records the input scale and transformation. The `provenance.json` record includes source metadata and normalization evidence. The files below describe the supplied edition.
+
 ## expression.tsv.gz
 
 Rows represent features. The first field, `id`, matches `features.tsv` in order. Each remaining field contains measurements for the sample named in the header. Those names match the `id` column of `samples.tsv` in order. Parse values as double precision with a decimal point. Preserve signs. The study record specifies the scale.

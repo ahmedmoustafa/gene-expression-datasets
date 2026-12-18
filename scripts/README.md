@@ -9,3 +9,5 @@ The R scripts reconstruct study profiles and check the optional RDS representati
 `check_analysis_views.R` and the root `analysis-views.csv` describe an earlier optional subset of eleven archived matrices. They do not define the current release. Use the [current inventory](../curated/inventory.csv) for all twelve studies.
 
 [Normalization audit](../REPRODUCIBILITY.md#normalization-audit) explains how to regenerate the figures and tables with `normalization.py` and independently check the results with `check_normalization.R`. Use `analysis.py` or `analysis.R` for the common preparation step.
+
+[Release checks](../REPRODUCIBILITY.md#version-100-checks) cover the analysis builder, notebook tests and biological checks. The two R scripts that use the GEO cache verify COVID-19 labels and investigate additional demographic covariates. They publish aggregate results only.

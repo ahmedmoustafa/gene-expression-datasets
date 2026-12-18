@@ -1,0 +1,34 @@
+name: Validate expression collection
+on:
+  pull_request:
+  push:
+    branches: [main, 'release/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base-core
+          python -m pip install -r scripts/requirements.txt matplotlib nbformat
+      - name: Check archives, documentation and both readers
+        run: |
+          python scripts/check_catalog.py
+          python scripts/reproduce.py
+          python scripts/check_analysis.py
+          python scripts/check_release.py
+      - name: Recompute biological checks
+        run: |
+          Rscript --vanilla scripts/validate_biology.R "$RUNNER_TEMP/biology"
+          python scripts/compare_validation.py "$RUNNER_TEMP/biology"

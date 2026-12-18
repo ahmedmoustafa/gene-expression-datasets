@@ -1,6 +1,10 @@
 # COVID-19 and intensive care
 
-[ZIP · 9.2 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/covid19.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
+**How does the comparison change after accounting for intensive care status?**
+
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/covid19-analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/covid19.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+
+Study code `covid19` · Analysis units **log2(TPM + 1)** · [Scale and file definitions](../../curated/DICTIONARY.md)
 
 Hospitalized patients are grouped by COVID-19 status. ICU status is observational. Age and sex are incompletely recorded.
 

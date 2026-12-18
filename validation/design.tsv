@@ -1,0 +1,13 @@
+study	check	omit	metric	value	secondary	value2
+cell_cycle	YPR119W		peak_hour	5	span	3.608
+cell_cycle	YPR119W	T0.0	peak_hour	5	span	2.937
+cell_cycle	YIL100W		peak_hour	6	span	7.309
+cell_cycle	YIL100W	T0.0	peak_hour	6	span	7.309
+covid19	pc1		partial_R2_nuisance_given_group	0.152504589699278	unadjusted_hits	8350
+covid19	pc2		partial_R2_nuisance_given_group	0.288640668658692	unadjusted_hits	8350
+primates_diet	human_chimp		pooled_hits	44	same_sign_in_batches	44
+primates_diet	human_chimp	ChimpanzeeDiet2.1	pooled_hits	13	same_sign_in_batches	13
+primates_diet	human_chimp	HumanCafeDiet2.3	pooled_hits	123	same_sign_in_batches	123
+primates_diet	human_chimp	ALL_FLAGS	pooled_hits	21	same_sign_in_batches	21
+primates_diet	pc1		partial_R2_nuisance_given_group	0.783407969616012	unadjusted_hits	320
+primates_diet	pc2		partial_R2_nuisance_given_group	0.174257780529876	unadjusted_hits	320

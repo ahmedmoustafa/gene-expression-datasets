@@ -1,6 +1,10 @@
 # Parkinson’s disease in blood
 
-[ZIP · 7.4 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/parkinsons.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
+**Do independent probes for the same blood marker agree?**
+
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/parkinsons-analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/parkinsons.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+
+Study code `parkinsons` · Analysis units **log2** · [Scale and file definitions](../../curated/DICTIONARY.md)
 
 Blood expression was measured in 40 people with drug-naive sporadic Parkinson’s disease and 19 controls.
 

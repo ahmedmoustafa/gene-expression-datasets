@@ -51,3 +51,38 @@ for m,r,n in zip(catalog,records("studies"),records("normalization")):
         or not (root/"qc"/(k+".svg")).is_file()):
         raise ValueError(k)
 print(len(profiles),"profile records checked")
+
+# Verify both direct downloads, anchors and every notebook Markdown link.
+from urllib.parse import unquote
+def check_targets(doc,body):
+    for url in re.findall(r"\]\(([^)]+)\)",body):
+        target,_,anchor = url.partition("#")
+        prefix = "https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/"
+        if target.startswith(prefix):
+            path = root/target[len(prefix):]
+        elif target.startswith(("http://","https://")):
+            continue
+        else:
+            path = doc.parent/unquote(target) if target else doc
+        if not path.exists():
+            raise ValueError(f"{doc}: {url}")
+        if anchor and path.suffix==".md":
+            headings = re.findall(r"^#+ (.+)$",read(path),re.MULTILINE)
+            slugs = {re.sub(r"[^\w -]","",h.lower()).replace(" ","-") for h in headings}
+            if unquote(anchor) not in slugs:
+                raise ValueError(f"{doc}: {url}")
+for doc in docs:
+    check_targets(doc,read(doc))
+for book in (root/"notebooks").glob("*.ipynb"):
+    for cell in json.loads(read(book))["cells"]:
+        if cell["cell_type"]=="markdown":
+            check_targets(book,"".join(cell["source"]))
+for entry in catalog:
+    k = entry["study"]
+    for body in (home,read(f"datasets/{k}/README.md")):
+        for name in (f"/analysis/{k}-analysis.zip)",f"/curated/{k}.zip)"):
+            if body.count(name)!=1:
+                raise ValueError(name)
+if json.loads(read(".zenodo.json"))["version"]!="1.0.0" or 'version: "1.0.0"' not in read("CITATION.cff"):
+    raise ValueError("Collection version mismatch")
+print("Both download editions, local anchors and citation versions checked")

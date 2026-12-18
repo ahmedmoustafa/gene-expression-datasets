@@ -1,6 +1,10 @@
 # BRCA1 and BRCA2 carrier status
 
-[ZIP · 3.4 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/breast_cancer.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
+**How do irradiated lymphocytes from BRCA2 carriers compare with those from noncarriers?**
+
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/breast_cancer-analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/breast_cancer.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+
+Study code `breast_cancer` · Analysis units **log2** · [Scale and file definitions](../../curated/DICTIONARY.md)
 
 Irradiated lymphocytes from carriers and noncarriers were assayed for expression differences. These measurements describe a blood-derived response to irradiation.
 

@@ -1,6 +1,10 @@
 # HDAC1 knockout in embryonic stem cells
 
-[ZIP · 0.3 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/hdac1.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
+**Do different Peg3 probes agree about the effect of the knockout?**
+
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/hdac1-analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/hdac1.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+
+Study code `hdac1` · Analysis units **log2 intensity** · [Scale and file definitions](../../curated/DICTIONARY.md)
 
 Three knockout and three wild-type embryonic stem cell profiles support a comparison of Hdac1 genotypes.
 
