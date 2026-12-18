@@ -58,6 +58,6 @@ The analysis edition uses log₂-based values wherever a logarithm is meaningful
 
 ## Reuse and reproduce
 
-The current release is **collection v1.0.1**. It changes documentation, notebooks, file names and the analysis archives. The supplied archives are byte-identical to v1.0.0, and each carries its own input revision (2026-12-18.2, or 2026-12-18.3 for medulloblastoma). When you report an analysis, record the collection version, the study code, the edition and the archive checksum, and cite the original investigators together with the collection.
+The current release is **collection v1.1.0**. It limits worked results to one study, IRF6, replaces the notebooks and rebuilds the analysis archives with shorter notes. The measurements in the analysis archives are the same as in v1.0.1. The supplied archives are byte-identical to v1.0.0, and each carries its own input revision (2026-12-18.2, or 2026-12-18.3 for medulloblastoma). When you report an analysis, record the collection version, the study code, the edition and the archive checksum, and cite the original investigators together with the collection.
 
 [Citation and reuse](reuse_and_citation.md) · [Reproduce the release](reproducibility.md) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/ahmedmoustafa/gene-expression-datasets/issues)

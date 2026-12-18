@@ -2,17 +2,18 @@
 
 Entries appear newest first. To maintain the log, add a dated entry whenever a study, key, checksum or interpretation changes. Record the source, prior and new values, evidence, remaining uncertainty, commit or PR, and validation outcome. Keep historical files available. Only the Huntington’s matrix received a complete row-by-row comparison against a GEO series matrix during this review. Structural validation of other studies does not establish their full provenance.
 
-## 2026-12-18 · After v1.0.1: worked results limited to IRF6
+## 2026-12-18 · Collection v1.1.0: worked results limited to IRF6
 
 [Version history](../CHANGELOG.md)
 
-The collection serves a course in which IRF6 is taught in class and the other studies are assigned as projects. Published solutions for the project studies defeat that use. We therefore limited worked results to IRF6. No supplied archive, analysis archive, RDS file, sample table or measurement changed.
+The collection serves a course in which IRF6 is taught in class and the other studies are assigned as projects. Published solutions for the project studies defeat that use. We therefore limited worked results to IRF6. No supplied archive, RDS file, sample table or measurement changed. The analysis archives were rebuilt with the same measurements.
 
 - **Teaching.** The first study and the worked examples were rewritten for IRF6 and merged into one page, `irf6_worked_example.md` (Lor by hand, then all 45,037 probe sets). The four earlier worked examples and the expected results in eleven study records were removed. Two notebooks, `notebooks/irf6_analysis_r.ipynb` and `notebooks/irf6_analysis_python.ipynb`, replace the two exploration notebooks. Each runs the complete IRF6 analysis with the same steps and the same numbers. The material aims to be complete as a gene expression analysis, not as a general tool: it has no branches for other studies or designs. `check_release.py` reads the twelve analysis archives directly and runs both notebooks.
 - **Validation.** `validate_biology.R` computes IRF6 only, with Welch's t test: 5,097 raw, 9 BH and 2 Bonferroni discoveries, and the Lor and Irf6 probe sets. The equal-variance test gives 253 BH discoveries and is reported for comparison. The influence, design, COVID-19 and covariate tables and `check_covariates.R` were removed. `check_covid.R` keeps its audit of labels and the TPM transformation and writes no table.
 - **Quality reports.** `normalization.py` still computes every study but publishes PCA scores, review flags and a figure for IRF6 only. `check_catalog.py` fails if these appear for another study. Distribution statistics for all 481 profiles remain.
 - **Observation.** Xist and Y-linked probe sets indicate that WT2 and WT3 are female and the other four IRF6 embryos are male. The sample table does not record sex. The worked example reports this as a partial confound.
-- **Deferred.** `qc/qc_normalization.tsv` and the README inside each analysis archive still contain analysis advice for several studies, including the batch share in the diet study and the names of flagged profiles. Changing them alters analysis archive digests, so they wait for the next release.
+- **Analysis archives.** `qc/qc_normalization.tsv` and the README inside each analysis archive carried analysis advice for several studies, including the batch share in the diet study and the names of unusual profiles. The notes were shortened to the wording of the study records, and the twelve analysis archives were rebuilt under collection 1.1.0. A rebuild before the change reproduced the v1.0.1 archives byte for byte, so the only differences are the notes and the version field. The measurements, sample tables and feature tables are unchanged. The supplied archives were not touched.
+- **Remaining.** Earlier revisions and the v1.0.0 and v1.0.1 tags are unchanged.
 
 ## 2026-12-18 · Collection v1.0.1: teaching materials, file names and independent audit
 

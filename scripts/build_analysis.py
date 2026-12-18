@@ -1,4 +1,4 @@
-"""Generate portable analysis packages for v1.0.1. No network or R required."""
+"""Generate portable analysis packages for v1.1.0. No network or R required."""
 from pathlib import Path
 import csv, gzip, hashlib, io, json, sys, zipfile
 import numpy as np
@@ -33,13 +33,13 @@ for m in json.loads((base/"supplied_catalog.json").read_text(encoding="utf8")):
                 a.values.to_csv(f,sep="\t",index_label="id",float_format="%.13f",quoting=3,lineterminator="\n")
             data = buf.getvalue()
         files = {"analysis.tsv.gz":data,"samples.tsv":read("samples.tsv"),"features.tsv":read("features.tsv")}
-    info = dict(study=k,collection="1.0.1",input_version=m["version"],input_sha256=m["sha256"],
+    info = dict(study=k,collection="1.1.0",input_version=m["version"],input_sha256=m["sha256"],
                 input_scale=m["scale"],rule=a.rule,units=a.scale,source=m["source"],paper=m["paper_url"])
     files["units.tsv"] = ("\t".join(info)+"\n"+"\t".join(info.values())+"\n").encode()
     files["provenance.json"] = (json.dumps(dict(input=m,normalization=qc[k],analysis=info),indent=2,ensure_ascii=False)+"\n").encode()
     files["README.md"] = (f"""# {m['title']}
 
-Analysis edition v1.0.1 · {m['rows']:,} features × {m['samples']} profiles
+Analysis edition v1.1.0 · {m['rows']:,} features × {m['samples']} profiles
 
 Use analysis.tsv.gz directly in **{a.scale}** units. Source scale: {m['scale']}. Transformation: {a.rule}. Do not repeat it. Use the matched IDs in samples.tsv and features.tsv. Keep each study separate.
 

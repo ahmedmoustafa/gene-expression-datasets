@@ -89,6 +89,6 @@ for entry in catalog:
         for name in (f"/analysis/{k}_analysis.zip)",f"/curated/{k}.zip)"):
             if body.count(name)!=1:
                 raise ValueError(name)
-if json.loads(read(".zenodo.json"))["version"]!="1.0.1" or 'version: "1.0.1"' not in read("CITATION.cff"):
+if json.loads(read(".zenodo.json"))["version"]!="1.1.0" or 'version: "1.1.0"' not in read("CITATION.cff"):
     raise ValueError("Collection version mismatch")
 print("Both download editions, local anchors and citation versions checked")
