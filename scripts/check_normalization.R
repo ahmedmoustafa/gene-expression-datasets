@@ -13,7 +13,7 @@ m = geo("medulloblastoma")
 grid = function(y) mean(abs(y*10-round(y*10)) < .01)
 cat("GSE37418 inverse log grid fractions",grid(exp(m)),grid(2^m),"\n")
 stopifnot(grid(exp(m))>.95,grid(2^m)<.03)
-q = read.delim("qc/samples.tsv",check.names=FALSE)
+q = read.delim("qc/qc_samples.tsv",check.names=FALSE)
 stopifnot(nrow(q)==481,!anyDuplicated(q[c("study","id")]))
 for (k in unique(q$study)) {
   a = readRDS(file.path("curated",paste0(k,".rds")))

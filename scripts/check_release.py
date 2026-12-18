@@ -14,7 +14,7 @@ os.environ["MPLBACKEND"] = "Agg"
 if not __debug__:
     raise RuntimeError("Do not use -O")
 def code(name):
-    path = Path("notebooks") / ("explore-"+name+".ipynb")
+    path = Path("notebooks") / ("explore_"+name+".ipynb")
     doc = json.loads(path.read_text(encoding="utf8"))
     try:
         import nbformat
@@ -26,16 +26,16 @@ def code(name):
 
 python, r = code("python"),code("r")
 base = Path("analysis")
-catalog = json.loads(Path("curated/catalog.json").read_text(encoding="utf8"))
-index = list(csv.DictReader((base/"index.tsv").read_text().splitlines(),delimiter="\t"))
+catalog = json.loads(Path("curated/supplied_catalog.json").read_text(encoding="utf8"))
+index = list(csv.DictReader((base/"analysis_index.tsv").read_text().splitlines(),delimiter="\t"))
 assert len(index)==len(catalog)==12
-assert (base/"checksums.sha256").read_text()=="".join(f"{m['sha256']}  {m['archive']}\n" for m in index)
+assert (base/"analysis_checksums.sha256").read_text()=="".join(f"{m['sha256']}  {m['archive']}\n" for m in index)
 for m,entry in zip(catalog,index):
     k = m["study"]
     assert k==entry["study"] and entry["input_sha256"]==m["sha256"]
     path = base / entry["archive"]
     assert hashlib.sha256(path.read_bytes()).hexdigest()==entry["sha256"]
-    folder = k+"-analysis/"
+    folder = k+"_analysis/"
     with zipfile.ZipFile(path) as z,zipfile.ZipFile(Path("curated")/m["archive"]) as src:
         sums = z.read(folder+"checksums.sha256").decode().splitlines()
         assert len(sums)==6 and len(z.namelist())==7

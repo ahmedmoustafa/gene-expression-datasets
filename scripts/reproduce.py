@@ -38,8 +38,8 @@ def compare(p,q):
 release=root/"curated"
 print(platform.platform(),sys.version,zlib.ZLIB_RUNTIME_VERSION,flush=True)
 subprocess.run(["Rscript","--version"],check=True)
-verify(release,"SHA256SUMS")
-verify(release,"checksums.sha256")
+verify(release,"rds_checksums.sha256")
+verify(release,"supplied_checksums.sha256")
 run("check_curated.R")
 run("check_portable.py")
 if args.out:
@@ -49,17 +49,17 @@ if args.out:
     run("check_matrices.py")
     run("fetch_geo.py",cache)
     run("verify_geo.R",cache,geo)
-    for name in ("geo-comparison.csv","yeast-discordant.txt"):
+    for name in ("geo_comparison.csv","cell_cycle_discordant_features.txt"):
         compare(root/"provenance"/name,geo/name)
     run("curate.R",cache,geo,work)
     run("check_curated.R",work)
-    for name in ("inventory.csv","yeast-excluded.txt","yeast-comparison.csv"):
+    for name in ("supplied_inventory.csv","cell_cycle_excluded_features.txt","cell_cycle_source_comparison.csv"):
         compare(release/name,work/name)
     run("export_tables.R",work,tables)
     run("matrices.py",tables)
     run("package_studies.py",tables,archives)
     run("check_portable.py",archives)
-    for m in json.loads((release/"catalog.json").read_text(encoding="utf8")):
+    for m in json.loads((release/"supplied_catalog.json").read_text(encoding="utf8")):
         name=m["archive"]
         with zipfile.ZipFile(release/name) as a, zipfile.ZipFile(archives/name) as b:
             if a.namelist()!=b.namelist():
@@ -75,6 +75,6 @@ if args.out:
         if args.strict:
             compare(release/name,archives/name)
     if args.strict:
-        compare(release/"catalog.json",archives/"catalog.json")
+        compare(release/"supplied_catalog.json",archives/"supplied_catalog.json")
     print("Reconstruction passed",flush=True)
 print("Release checks passed",flush=True)

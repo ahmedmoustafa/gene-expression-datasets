@@ -74,21 +74,38 @@ def audit(m):
                         iqr_min=iqr.min(),iqr_max=iqr.max(),r_min=rho.min(),r_max=rho.max(),
                         pc1_pct=pct[0],pc2_pct=pct[1],review=sum(bool(v) for v in reasons)))
     fig,(b,h,p) = plt.subplots(1,3,figsize=(13,4.3),gridspec_kw={"width_ratios":[1.25,1,1]})
-    fig.subplots_adjust(left=.052,right=.98,top=.75,bottom=.24,wspace=.3)
+    fig.subplots_adjust(left=.062,right=.98,top=.75,bottom=.24,wspace=.3)
     fig.text(.05,.91,m["title"],weight="bold",fontsize=16)
     fig.text(.05,.835,f"{n} profiles   /   {len(x):,} features   /   {a.scale}",fontsize=11)
     colors = dict(zip(d.group.unique(),palette))
+    # A second recorded design factor, when present, sets the marker shape in the
+    # PCA panel so that batch or severity is visible beside the group color.
+    factor = next((name for name in ("batch","severity") if name in d.columns),None)
+    levels = sorted(d[factor].unique()) if factor else [None]
+    shapes = dict(zip(levels,("o","s","^","D")))
     for group,col in colors.items():
         idx = (d.group==group).to_numpy()
         pos = order[idx]
         b.vlines(pos,q[0,idx],q[4,idx],colors=col,lw=.7)
         b.bar(pos,iqr[idx],bottom=q[1,idx],width=.77,color=col,alpha=.85)
         b.hlines(med[idx],pos-.39,pos+.39,colors="white",lw=1)
-        p.scatter(*pc[idx].T,s=33,color=col,alpha=.85,label=group,edgecolor="white",lw=.45)
+        for level in levels:
+            sub = idx if factor is None else idx & (d[factor]==level).to_numpy()
+            p.scatter(*pc[sub].T,s=33,color=col,alpha=.85,marker=shapes[level],edgecolor="white",lw=.45,
+                      label=group if level==levels[0] else None)
     mark = np.array([bool(r) for r in reasons])
     b.scatter(order[mark],q[4,mark],marker="v",s=22,color="#171324",zorder=5)
     p.scatter(*pc[mark].T,s=74,facecolor="none",edgecolor="#171324",lw=1)
-    b.set(xlim=(.3,n+.7),xlabel="Column in sample table")
+    # Name each flagged profile where few enough are flagged to stay legible.
+    if 0 < mark.sum() <= 4:
+        for i in np.flatnonzero(mark):
+            right = pc[i,0] > np.median(pc[:,0])
+            p.annotate(d.id.iloc[i],pc[i],xytext=(-7 if right else 7,7),textcoords="offset points",
+                       fontsize=8,ha="right" if right else "left")
+    if factor:
+        key = ", ".join(f"{'circle square triangle diamond'.split()[j]} = {factor} {level}" for j,level in enumerate(levels))
+        fig.text(.98,.835,"PCA marker: "+key,fontsize=9,ha="right")
+    b.set(xlim=(.3,n+.7),xlabel="Column in sample table",ylabel=a.scale)
     b.set_xticks(np.unique(np.linspace(1,n,min(n,6)).round().astype(int)))
     edges = np.linspace(y.min(),y.max(),101)
     densities = np.stack([np.histogram(col,edges,density=True)[0] for col in y.T])
@@ -96,7 +113,7 @@ def audit(m):
     centers = (edges[1:]+edges[:-1])/2
     h.fill_between(centers,lo,hi,color="#B8DFE1")
     h.plot(centers,mid,color=palette[0],lw=1.6)
-    h.set(xlabel="Analysis value",ylim=(0,None))
+    h.set(xlabel=a.scale,ylabel="Density",ylim=(0,None))
     p.set(xlabel=f"PC1 ({pct[0]:.1f}%)",ylabel=f"PC2 ({pct[1]:.1f}%)")
     p.margins(.12)
     for ax,title in zip((b,h,p),("A   Sample distributions","B   Density range and median","C   Sample PCA")):
@@ -104,11 +121,11 @@ def audit(m):
         ax.set_axisbelow(True)
         ax.grid(axis="y",color="#e7edf2")
     fig.legend(*p.get_legend_handles_labels(),loc="lower center",frameon=False,ncol=len(colors),fontsize=9)
-    fig.savefig(out/(k+".svg"),metadata={"Date":None})
+    fig.savefig(out/(k+"_qc.svg"),metadata={"Date":None})
     plt.close(fig)
 
 
-for study in json.loads((base/"catalog.json").read_text(encoding="utf8")):
+for study in json.loads((base/"supplied_catalog.json").read_text(encoding="utf8")):
     audit(study)
 for frame,name in [(pd.DataFrame(summary),"studies"),(pd.concat(samples),"samples")]:
-    frame.to_csv(out/(name+".tsv"),sep="\t",index=False,float_format="%.9g",lineterminator="\n")
+    frame.to_csv(out/("qc_"+name+".tsv"),sep="\t",index=False,float_format="%.9g",lineterminator="\n")

@@ -2,7 +2,7 @@
 
 For prepared matrices, use the [analysis edition](../analysis/README.md). The instructions below apply to the supplied ZIPs.
 
-[Browse the 12 studies](../README.md#study-catalog) · [Field definitions](DICTIONARY.md) · [Machine-readable catalog](catalog.json) · [SHA-256 checksums](checksums.sha256)
+[Browse the 12 studies](../README.md#study-catalog) · [Field definitions](data_dictionary.md) · [Machine-readable catalog](supplied_catalog.json) · [SHA-256 checksums](supplied_checksums.sha256)
 
 Choose one study ZIP and extract it. Each archive contains one folder named for the study. The examples below use [mouse liver expression](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.zip). Run either example from the directory containing the extracted `primates_diet` folder. Change only the folder name for a different study. Save [analysis.py](../scripts/analysis.py) for Python or [analysis.R](../scripts/analysis.R) for R in your working directory. Python uses pandas and NumPy. R uses base packages. To read just the supplied tables, omit the last three lines of either example.
 
@@ -75,29 +75,29 @@ This step compresses the dynamic range of linear intensities. It does not normal
 
 ## Other software
 
-Use a gzip reader for the matrix, or decompress it once to obtain a plain TSV. Import all tables as UTF-8 with a header, a tab delimiter and no quote interpretation. Treat row and column IDs as text. Preserve sample order or realign by ID. The [dictionary](DICTIONARY.md) lists field types and missing-value conventions.
+Use a gzip reader for the matrix, or decompress it once to obtain a plain TSV. Import all tables as UTF-8 with a header, a tab delimiter and no quote interpretation. Treat row and column IDs as text. Preserve sample order or realign by ID. The [dictionary](data_dictionary.md) lists field types and missing-value conventions.
 
 ## Programmatic access
 
-Each entry in [catalog.json](catalog.json) gives the archive filename relative to this directory, its size in bytes, SHA-256 digest, dimensions, measurement scale, group sizes, source URL and publication. For a fixed analysis, replace `main` in the raw download URL with the full commit hash. Save the release and digest with the results.
+Each entry in [supplied_catalog.json](supplied_catalog.json) gives the archive filename relative to this directory, its size in bytes, SHA-256 digest, dimensions, measurement scale, group sizes, source URL and publication. For a fixed analysis, replace `main` in the raw download URL with the full commit hash. Save the release and digest with the results.
 
 ## RDS compatibility
 
-The RDS files contain equivalent measurements for existing R workflows. The portable tables are the reference format. RDS version 2026-12-18.1 identifies the object schema. Collection 2026-12-18.3 updates only the medulloblastoma ZIP and RDS. Other archives retain version 2026-12-18.2. Replace older medulloblastoma files, including any RDS labeled log2. Confirm the [file digests](SHA256SUMS). Load a downloaded object with `a = readRDS("primates_diet.rds")` and access `a$expression`, `a$samples` and `a$features`.
+The RDS files contain equivalent measurements for existing R workflows. The portable tables are the reference format. RDS version 2026-12-18.1 identifies the object schema. Collection 2026-12-18.3 updates only the medulloblastoma ZIP and RDS. Other archives retain version 2026-12-18.2. Replace older medulloblastoma files, including any RDS labeled log2. Confirm the [file digests](rds_checksums.sha256). Load a downloaded object with `a = readRDS("primates_diet.rds")` and access `a$expression`, `a$samples` and `a$features`.
 
 | Study | R object | Sample preview |
 |---|---|---|
-| African ape fibroblasts | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/african_apes.rds) | [CSV](african_apes.samples.csv) |
-| BRCA1 and BRCA2 carrier status | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/breast_cancer.rds) | [CSV](breast_cancer.samples.csv) |
-| Yeast cell cycle | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cell_cycle.rds) | [CSV](cell_cycle.samples.csv) |
-| Hippocampal aging | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cognitive_aging.rds) | [CSV](cognitive_aging.samples.csv) |
-| COVID-19 and intensive care | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/covid19.rds) | [CSV](covid19.samples.csv) |
-| HDAC1 knockout in embryonic stem cells | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/hdac1.rds) | [CSV](hdac1.samples.csv) |
-| Huntington’s disease in blood | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/huntingtons.rds) | [CSV](huntingtons.samples.csv) |
-| Irf6 knockout in embryonic skin | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/irf6.rds) | [CSV](irf6.samples.csv) |
-| Acute leukemia | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/leukemia.rds) | [CSV](leukemia.samples.csv) |
-| Medulloblastoma subgroups | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/medulloblastoma.rds) | [CSV](medulloblastoma.samples.csv) |
-| Parkinson’s disease in blood | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/parkinsons.rds) | [CSV](parkinsons.samples.csv) |
-| Diet and liver expression | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.rds) | [CSV](primates_diet.samples.csv) |
+| African ape fibroblasts | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/african_apes.rds) | [CSV](african_apes_samples.csv) |
+| BRCA1 and BRCA2 carrier status | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/breast_cancer.rds) | [CSV](breast_cancer_samples.csv) |
+| Yeast cell cycle | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cell_cycle.rds) | [CSV](cell_cycle_samples.csv) |
+| Hippocampal aging | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cognitive_aging.rds) | [CSV](cognitive_aging_samples.csv) |
+| COVID-19 and intensive care | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/covid19.rds) | [CSV](covid19_samples.csv) |
+| HDAC1 knockout in embryonic stem cells | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/hdac1.rds) | [CSV](hdac1_samples.csv) |
+| Huntington’s disease in blood | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/huntingtons.rds) | [CSV](huntingtons_samples.csv) |
+| Irf6 knockout in embryonic skin | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/irf6.rds) | [CSV](irf6_samples.csv) |
+| Acute leukemia | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/leukemia.rds) | [CSV](leukemia_samples.csv) |
+| Medulloblastoma subgroups | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/medulloblastoma.rds) | [CSV](medulloblastoma_samples.csv) |
+| Parkinson’s disease in blood | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/parkinsons.rds) | [CSV](parkinsons_samples.csv) |
+| Diet and liver expression | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.rds) | [CSV](primates_diet_samples.csv) |
 
-[RDS checksums](SHA256SUMS) · [Annotation coverage](inventory.csv) · [Rebuild instructions](../REPRODUCIBILITY.md)
+[RDS checksums](rds_checksums.sha256) · [Annotation coverage](supplied_inventory.csv) · [Rebuild instructions](../reproducibility.md)
