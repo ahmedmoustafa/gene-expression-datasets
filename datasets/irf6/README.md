@@ -1,67 +1,38 @@
-# IRF6 knockout and cleft lip / palate
+# Irf6 knockout in embryonic skin
 
-**Source:** Ingraham CR et al., 2006. *Abnormal skin, limb and craniofacial morphogenesis in mice deficient for interferon regulatory factor 6 (Irf6)*. Nat Genet. PMID: [17041601](https://pubmed.ncbi.nlm.nih.gov/17041601/) | GEO: [GSE5800](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE5800)
+[ZIP · 1.3 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/irf6.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
 
-## Background
+Skin from three knockout and three wild-type embryos was sampled at embryonic day 17.5. A verified pairing key is unavailable.
 
-Variants in the Interferon Regulatory Factor 6 (*IRF6*) gene cause Van der Woude syndrome, the most common syndromic form of cleft lip and palate. This study profiled gene expression in skin from $Irf6^{-/-}$ knockout and $Irf6^{+/+}$ wild-type mouse embryos at E17.5 to identify candidate IRF6 target genes that may be implicated in the unexplained ~30% of VWS cases.
-
-## Experimental design
-
-| | |
+| Attribute | Curated release 2026-12-18.2 |
 |---|---|
 | Organism | Mouse |
 | Tissue | Skin (E17.5 embryos) |
-| Conditions | WT (3), KO (3) |
-| Samples | 6 |
-| Platform | Affymetrix Mouse Genome 430 2.0 Array ([GPL1261](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL1261)) |
+| Source | [GSE5800](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE5800) |
+| Platform | [GPL1261](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL1261) |
+| Expression | 45,037 features × 6 profiles |
+| Groups | KO (3), WT (3) |
+| Scale | linear |
 
-## File: `irf6.tsv`
+## Curation and interpretation
+
+Retained all six GEO profiles on the MAS 5.0 intensity scale. Preserved sample order without inferring pairs. Removed 64 AFFX control probes to separate assay controls from biological features.
+
+Feature IDs are probe sets. The GEO platform annotation preserves multiple assignments separated by ///. Retain the probe ID when a symbol is ambiguous or missing. 5,190 rows lack a symbol and 1,196 rows contain multiple annotated assignments.
+
+[Sample table](../../curated/irf6.samples.csv) · [Source mapping](../../provenance/README.md) · [Processing log](../../AUDIT-LOG.md)
+
+## Citation
+
+Ingraham CR et al., 2006. Abnormal skin, limb and craniofacial morphogenesis in mice deficient for interferon regulatory factor 6 (Irf6). Nat Genet. [PMID 17041601](https://pubmed.ncbi.nlm.nih.gov/17041601/) · [Reuse guidance](../../REUSE.md)
+
+## Earlier matrix
+
+[Archived TSV](https://media.githubusercontent.com/media/ahmedmoustafa/gene-expression-datasets/main/datasets/irf6/irf6.tsv) · [Original checksums](../../matrix-manifest.csv)
 
 - **Shape:** 45,101 probe sets × 6 samples
 - **Scale:** Linear intensity (inspect before transforming)
 
-## Notes
+### Archived measurements
 
-These are positive, processed array intensities, distinct from raw CEL files. The GEO sample records describe MAS 5.0 processing. For a classroom comparison, check distributions and justify a log2 transformation. The published paired analysis requires a pairing key that the column aliases alone do not provide.
-
-## Load
-
-### Python
-
-```python
-import pandas as pd
-
-URL = ("https://media.githubusercontent.com/media/ahmedmoustafa/"
-       "gene-expression-datasets/main/datasets/irf6/irf6.tsv")
-data = pd.read_table(URL, index_col=0)
-data.shape
-```
-
-### R
-
-```r
-url <- paste0("https://media.githubusercontent.com/media/ahmedmoustafa/",
-              "gene-expression-datasets/main/datasets/irf6/irf6.tsv")
-data <- read.delim(url, row.names = 1, check.names = FALSE)
-dim(data)
-```
-
-## First exploration
-
-Beyond the load, get an immediate sense of the data:
-
-### Python
-
-```python
-data.describe().T[["min", "50%", "max"]].head(8)
-```
-
-### R
-
-```r
-sapply(data[, 1:min(8, ncol(data))],
-       function(x) c(min = min(x), median = median(x), max = max(x)))
-```
-
-Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.
+These are positive, processed array intensities, distinct from raw CEL files. The GEO sample records describe MAS 5.0 processing. Check distributions and justify a log2 transformation. The published paired analysis requires a pairing key that the column aliases alone do not provide.

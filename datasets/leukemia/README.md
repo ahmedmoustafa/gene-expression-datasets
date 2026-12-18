@@ -1,67 +1,38 @@
-# AML vs ALL classification
+# Acute leukemia
 
-**Source:** Golub TR et al., 1999. *Molecular classification of cancer: class discovery and class prediction by gene expression monitoring*. Science. PMID: [10521349](https://pubmed.ncbi.nlm.nih.gov/10521349/)
+[ZIP · 1.5 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/leukemia.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
 
-## Background
+The Golub training set compares acute lymphoblastic leukemia (ALL) and acute myeloid leukemia (AML). The independent test cohort is separate.
 
-The classic study that introduced gene-expression profiling as a tool for cancer classification. Bone marrow samples from 38 patients with acute leukemia (27 acute lymphoblastic leukemia, 11 acute myeloid leukemia) were profiled to ask whether expression patterns could distinguish the two diseases without prior biological knowledge.
-
-## Experimental design
-
-| | |
+| Attribute | Curated release 2026-12-18.2 |
 |---|---|
 | Organism | Human |
 | Tissue | Bone marrow |
-| Conditions | ALL (27), AML (11) |
-| Samples | 38 |
-| Platform | Affymetrix Hu6800 (custom oligonucleotide array) |
+| Source | [golubEsets 1.56.0](https://bioconductor.org/packages/3.24/data/experiment/html/golubEsets.html) |
+| Platform | [GPL80](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL80) |
+| Expression | 7,071 features × 38 profiles |
+| Groups | ALL (27), AML (11) |
+| Scale | within-array z score |
 
-## File: `leukemia.tsv`
+## Curation and interpretation
+
+Matched original sample numbers 1–38. Clipped intensities at 100 and 16,000, took log2 and standardized each array using its sample standard deviation before control removal. Removed 58 AFFX control probes to separate assay controls from biological features.
+
+Feature IDs are probe sets. The GEO platform annotation preserves multiple assignments separated by ///. Retain the probe ID when a symbol is ambiguous or missing. 656 rows lack a symbol and 392 rows contain multiple annotated assignments.
+
+[Sample table](../../curated/leukemia.samples.csv) · [Source mapping](../../provenance/README.md) · [Processing log](../../AUDIT-LOG.md)
+
+## Citation
+
+Golub TR et al., 1999. Molecular classification of cancer: class discovery and class prediction by gene expression monitoring. Science. [PMID 10521349](https://pubmed.ncbi.nlm.nih.gov/10521349/) · [Reuse guidance](../../REUSE.md)
+
+## Earlier matrix
+
+[Archived TSV](https://media.githubusercontent.com/media/ahmedmoustafa/gene-expression-datasets/main/datasets/leukemia/leukemia.tsv) · [Original checksums](../../matrix-manifest.csv)
 
 - **Shape:** 7,129 probe sets × 38 samples
-- **Scale:** Signed expression values, centered across the matrix
+- **Scale:** Signed expression values, standardized within each array
 
-## Notes
+### Archived measurements
 
 The supplied values are signed. The overall mean is approximately zero, but individual row means vary. Avoid another logarithm and report differences on the supplied scale. A difference here does not establish a fold change in the original intensities. The 38 profiles are the training set. An in-sample difference cannot establish predictive accuracy.
-
-## Load
-
-### Python
-
-```python
-import pandas as pd
-
-URL = ("https://media.githubusercontent.com/media/ahmedmoustafa/"
-       "gene-expression-datasets/main/datasets/leukemia/leukemia.tsv")
-data = pd.read_table(URL, index_col=0)
-data.shape
-```
-
-### R
-
-```r
-url <- paste0("https://media.githubusercontent.com/media/ahmedmoustafa/",
-              "gene-expression-datasets/main/datasets/leukemia/leukemia.tsv")
-data <- read.delim(url, row.names = 1, check.names = FALSE)
-dim(data)
-```
-
-## First exploration
-
-Beyond the load, get an immediate sense of the data:
-
-### Python
-
-```python
-data.describe().T[["min", "50%", "max"]].head(8)
-```
-
-### R
-
-```r
-sapply(data[, 1:min(8, ncol(data))],
-       function(x) c(min = min(x), median = median(x), max = max(x)))
-```
-
-Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.

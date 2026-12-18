@@ -1,67 +1,38 @@
-# Sporadic Parkinson's disease blood transcriptomics
+# Parkinson’s disease in blood
 
-**Source:** Calligaris R et al., 2015. *Blood transcriptomics of drug-naive sporadic Parkinson's disease patients*. BMC Genomics. PMID: [26510930](https://pubmed.ncbi.nlm.nih.gov/26510930/) | GEO: [GSE72267](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72267)
+[ZIP · 7.4 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/parkinsons.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
 
-## Background
+Blood expression was measured in 40 people with drug-naive sporadic Parkinson’s disease and 19 controls.
 
-Parkinson's disease (PD) is a progressive neurodegenerative disorder defined clinically by motor symptoms but also accompanied by systemic non-motor manifestations. This study profiled blood from 40 sporadic PD patients (drug-naive, before any pharmacological treatment) and 20 healthy controls to identify peripheral signatures of the disease.
-
-## Experimental design
-
-| | |
+| Attribute | Curated release 2026-12-18.2 |
 |---|---|
 | Organism | Human |
 | Tissue | Whole blood |
-| Conditions | Ctrl (19), PD (40) |
-| Samples | 59 |
-| Platform | Affymetrix Human Genome U133A 2.0 Array ([GPL571](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL571)) |
+| Source | [GSE72267](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72267) |
+| Platform | [GPL571](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL571) |
+| Expression | 22,215 features × 59 profiles |
+| Groups | Ctrl (19), PD (40) |
+| Scale | log2 |
 
-## File: `parkinsons.tsv`
+## Curation and interpretation
+
+Retained all 59 deposited profiles and the original gaps in the sample numbering. Removed 62 AFFX control probes to separate assay controls from biological features.
+
+Feature IDs are probe sets. The GEO platform annotation preserves multiple assignments separated by ///. Retain the probe ID when a symbol is ambiguous or missing. 1,071 rows lack a symbol and 1,223 rows contain multiple annotated assignments.
+
+[Sample table](../../curated/parkinsons.samples.csv) · [Source mapping](../../provenance/README.md) · [Processing log](../../AUDIT-LOG.md)
+
+## Citation
+
+Calligaris R et al., 2015. Blood transcriptomics of drug-naive sporadic Parkinson's disease patients. BMC Genomics. [PMID 26510930](https://pubmed.ncbi.nlm.nih.gov/26510930/) · [Reuse guidance](../../REUSE.md)
+
+## Earlier matrix
+
+[Archived TSV](https://media.githubusercontent.com/media/ahmedmoustafa/gene-expression-datasets/main/datasets/parkinsons/parkinsons.tsv) · [Original checksums](../../matrix-manifest.csv)
 
 - **Shape:** 22,277 probe sets × 59 samples
 - **Scale:** $\log_2$ (no transformation needed)
 
-## Notes
+### Archived measurements
 
 Use the 19 Ctrl and 40 PD columns present in this file. Preserve gaps in the numeric suffixes. A simple contrast describes an association. Verify any demographic covariates against original sample records before fitting an adjusted model.
-
-## Load
-
-### Python
-
-```python
-import pandas as pd
-
-URL = ("https://media.githubusercontent.com/media/ahmedmoustafa/"
-       "gene-expression-datasets/main/datasets/parkinsons/parkinsons.tsv")
-data = pd.read_table(URL, index_col=0)
-data.shape
-```
-
-### R
-
-```r
-url <- paste0("https://media.githubusercontent.com/media/ahmedmoustafa/",
-              "gene-expression-datasets/main/datasets/parkinsons/parkinsons.tsv")
-data <- read.delim(url, row.names = 1, check.names = FALSE)
-dim(data)
-```
-
-## First exploration
-
-Beyond the load, get an immediate sense of the data:
-
-### Python
-
-```python
-data.describe().T[["min", "50%", "max"]].head(8)
-```
-
-### R
-
-```r
-sapply(data[, 1:min(8, ncol(data))],
-       function(x) c(min = min(x), median = median(x), max = max(x)))
-```
-
-Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.

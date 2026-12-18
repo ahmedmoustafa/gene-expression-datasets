@@ -1,49 +1,77 @@
-# Curated expression studies · 2026-12-18.1
+# Data access
 
-Download one RDS file. It contains the measurements, sample table and feature map. No package installation or separate key is required. Each sample table is also available for inspection. The links below follow main. For a fixed release use the commit specified by your course.
+[Browse the 12 studies](../README.md#study-catalog) · [Field definitions](DICTIONARY.md) · [Machine-readable catalog](catalog.json) · [SHA-256 checksums](checksums.sha256)
 
-| Study file | Metadata | Original |
-|---|---|---|
-| [cell_cycle.rds](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cell_cycle.rds) | [Samples](cell_cycle.samples.csv) | [Archived files](../datasets/cell_cycle) |
-| [leukemia.rds](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/leukemia.rds) | [Samples](leukemia.samples.csv) | [Archived files](../datasets/leukemia) |
-| [hdac1.rds](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/hdac1.rds) | [Samples](hdac1.samples.csv) | [Archived files](../datasets/hdac1) |
-| [african_apes.rds](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/african_apes.rds) | [Samples](african_apes.samples.csv) | [Archived files](../datasets/african_apes) |
-| [cognitive_aging.rds](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cognitive_aging.rds) | [Samples](cognitive_aging.samples.csv) | [Archived files](../datasets/cognitive_aging) |
-| [primates_diet.rds](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.rds) | [Samples](primates_diet.samples.csv) | [Archived files](../datasets/primates_diet) |
-| [breast_cancer.rds](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/breast_cancer.rds) | [Samples](breast_cancer.samples.csv) | [Archived files](../datasets/breast_cancer) |
-| [parkinsons.rds](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/parkinsons.rds) | [Samples](parkinsons.samples.csv) | [Archived files](../datasets/parkinsons) |
-| [covid19.rds](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/covid19.rds) | [Samples](covid19.samples.csv) | [Archived files](../datasets/covid19) |
-| [huntingtons.rds](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/huntingtons.rds) | [Samples](huntingtons.samples.csv) | [Archived files](../datasets/huntingtons) |
-| [medulloblastoma.rds](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/medulloblastoma.rds) | [Samples](medulloblastoma.samples.csv) | [Archived files](../datasets/medulloblastoma) |
+Choose one study ZIP and extract it. Each archive contains one folder named for the study. The examples below use [mouse liver expression](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.zip). Run either example from the directory containing the extracted `primates_diet` folder. Change only the folder name for a different study.
+
+## Python
+
+```python
+from pathlib import Path
+import csv
+import json
+import pandas as pd
+
+folder = Path("primates_diet")
+meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
+options = dict(sep="\t", quoting=csv.QUOTE_NONE, keep_default_na=False, na_values=[""])
+samples = pd.read_csv(folder / "samples.tsv", dtype=str, **options)
+features = pd.read_csv(folder / "features.tsv", dtype=str, **options)
+x = pd.read_csv(folder / "expression.tsv.gz", dtype={"id": str},
+                float_precision="round_trip", **options).set_index("id")
+assert x.columns.tolist() == samples["id"].tolist()
+assert x.index.tolist() == features["id"].tolist()
+print(meta["scale"], x.shape)
+print(samples["group"].value_counts())
+```
+
+## R
 
 ```r
-a = readRDS("primates_diet.rds")
-x = a$expression
-samples = a$samples
-features = a$features
+folder = "primates_diet"
+tab = function(name, types="character") {
+  read.delim(file.path(folder, name), check.names=FALSE, quote="",
+             colClasses=types, na.strings="", stringsAsFactors=FALSE)
+}
+meta = tab("study.tsv")
+samples = tab("samples.tsv")
+features = tab("features.tsv")
+d = tab("expression.tsv.gz", c("character", rep("numeric", nrow(samples))))
+x = as.matrix(d[-1])
+rownames(x) = d$id
 stopifnot(identical(colnames(x), samples$id), identical(rownames(x), features$id))
-print(a$scale)
+print(meta$scale)
 print(dim(x))
 print(table(samples$group))
-head(features)
 ```
 
-Use the sample ID as the join key. The accession gives the GEO sample or original Golub sample number. Preserve gaps and case. Group describes the biological grouping. The yeast group describes synchronization, with hours and position specifying time. Batch and replicate describe the liver experiment. Age, sex and severity accompany COVID-19 status. Preserve missing and unknown values until the model is defined.
+The mouse liver example returns 45,037 rows, 24 profiles and four groups of six. The values are already on a log₂ scale. The examples read metadata as text to preserve IDs. Convert numerical fields such as age or hours explicitly before analysis.
 
-Keep the feature ID as the row key. Affymetrix maps use the GEO annotation snapshot named by platform, with symbol and NCBI Gene ID when available. Multiple mappings separated by /// remain intact and are flagged. Missing symbols do not warrant discarding a row. GPL59 supplies yeast ORFs and available gene names. For COVID-19 the deposited row names are used as symbols without a new gene ID assignment. The ape annotations refer to human probes. Sequence mismatch can affect hybridization.
+## Other software
 
-[Inventory and annotation coverage](inventory.csv) · [File checksums](SHA256SUMS) · [Curation decisions](../AUDIT-LOG.md) · [Sources and sample crosswalks](../provenance/README.md)
+Use a gzip reader for the matrix, or decompress it once to obtain a plain TSV. Import all tables as UTF-8 with a header, a tab delimiter and no quote interpretation. Treat row and column IDs as text. Preserve sample order or realign by ID. The [dictionary](DICTIONARY.md) lists field types and missing-value conventions.
 
-## Rebuild independently
+## Programmatic access
 
-Use a checkout with the archived Git LFS objects present. From the repository root, run the following with Python 3 and base R. Use fresh directories for derived files.
+Each entry in [catalog.json](catalog.json) gives the archive filename relative to this directory, its size in bytes, SHA-256 digest, dimensions, measurement scale, group sizes, source URL and publication. For a fixed analysis, replace `main` in the raw download URL with the full commit hash. Save the release and digest with the results.
 
-```sh
-python3 scripts/fetch_geo.py ../geo-cache
-Rscript --vanilla scripts/verify_geo.R ../geo-cache ../geo-results
-Rscript --vanilla scripts/curate.R ../geo-cache ../geo-results ../rebuilt
-Rscript --vanilla scripts/check_curated.R ../rebuilt
-(cd curated && shasum -a 256 -c SHA256SUMS)
-```
+## RDS compatibility
 
-The hashes describe the distributed files. Compression can differ by software version, so the R check compares the actual contents as well. The build used R 4.5.2. Without Biobase, R may warn while loading the historical training object. Only its stored measurements, sample numbers and class labels are used. The code checks the reconstructed matrix against the archive.
+The RDS files contain equivalent measurements for existing R workflows. The portable tables are the reference format. RDS version 2026-12-18.1 identifies the object schema. The portable release is 2026-12-18.2. Load a downloaded object with `a = readRDS("primates_diet.rds")` and access `a$expression`, `a$samples` and `a$features`.
+
+| Study | R object | Sample preview |
+|---|---|---|
+| African ape fibroblasts | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/african_apes.rds) | [CSV](african_apes.samples.csv) |
+| BRCA1 and BRCA2 carrier status | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/breast_cancer.rds) | [CSV](breast_cancer.samples.csv) |
+| Yeast cell cycle | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cell_cycle.rds) | [CSV](cell_cycle.samples.csv) |
+| Hippocampal aging | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cognitive_aging.rds) | [CSV](cognitive_aging.samples.csv) |
+| COVID-19 and intensive care | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/covid19.rds) | [CSV](covid19.samples.csv) |
+| HDAC1 knockout in embryonic stem cells | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/hdac1.rds) | [CSV](hdac1.samples.csv) |
+| Huntington’s disease in blood | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/huntingtons.rds) | [CSV](huntingtons.samples.csv) |
+| Irf6 knockout in embryonic skin | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/irf6.rds) | [CSV](irf6.samples.csv) |
+| Acute leukemia | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/leukemia.rds) | [CSV](leukemia.samples.csv) |
+| Medulloblastoma subgroups | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/medulloblastoma.rds) | [CSV](medulloblastoma.samples.csv) |
+| Parkinson’s disease in blood | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/parkinsons.rds) | [CSV](parkinsons.samples.csv) |
+| Diet and liver expression | [RDS](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.rds) | [CSV](primates_diet.samples.csv) |
+
+[RDS checksums](SHA256SUMS) · [Annotation coverage](inventory.csv) · [Rebuild instructions](../REPRODUCIBILITY.md)

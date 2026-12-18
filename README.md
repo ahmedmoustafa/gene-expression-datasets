@@ -1,72 +1,40 @@
-# Gene Expression Datasets
+# Curated gene expression datasets
 
-![DNA](images/microarray.png)
+Expression matrices, sample metadata and feature annotations from **12 published studies** covering 481 profiles. The collection includes 11 microarray studies and one RNA sequencing study. Each study is distributed independently as tab-separated text in a ZIP archive.
 
-A collection of published gene expression datasets, mostly from [microarray](https://en.wikipedia.org/wiki/DNA_microarray) and [RNA-seq](https://en.wikipedia.org/wiki/RNA-Seq) studies, packaged for teaching and reproducible analysis.
+[Python and R examples](curated/README.md) · [Data dictionary](curated/DICTIONARY.md) · [JSON catalog](curated/catalog.json) · [Citations and reuse](REUSE.md) · [Reproduce the release](REPRODUCIBILITY.md)
 
-## Start here for student projects
+## Study catalog
 
-[Download one curated RDS file per study](curated/README.md). Each file contains the matrix, matching sample records, feature annotations and measurement scale. See the [inventory](curated/inventory.csv) and [curation decisions](AUDIT-LOG.md). IRF6 keeps its separate classroom files for the sample matching exercise.
+Select a study title for its design, source, processing history and limitations. Download a ZIP for the complete dataset. No account, repository clone or specific programming language is required.
 
-## Working with the archived matrices
+| Study | Organism | Profiles | Features | Scale | Download |
+|---|---|---:|---:|---|---|
+| [African ape fibroblasts](datasets/african_apes/README.md) | Human, bonobo and gorilla | 38 | 12,558 | linear | [ZIP · 0.7 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/african_apes.zip) |
+| [BRCA1 and BRCA2 carrier status](datasets/breast_cancer/README.md) | Human | 26 | 22,215 | log2 | [ZIP · 3.4 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/breast_cancer.zip) |
+| [Yeast cell cycle](datasets/cell_cycle/README.md) | Saccharomyces cerevisiae | 14 | 4,830 | signed log ratio | [ZIP · 0.2 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cell_cycle.zip) |
+| [Hippocampal aging](datasets/cognitive_aging/README.md) | Rat | 49 | 15,866 | linear | [ZIP · 1.9 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cognitive_aging.zip) |
+| [COVID-19 and intensive care](datasets/covid19/README.md) | Human | 126 | 18,318 | log2(TPM + 1) | [ZIP · 9.2 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/covid19.zip) |
+| [HDAC1 knockout in embryonic stem cells](datasets/hdac1/README.md) | Mouse | 6 | 12,422 | linear | [ZIP · 0.3 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/hdac1.zip) |
+| [Huntington’s disease in blood](datasets/huntingtons/README.md) | Human | 22 | 54,613 | log2 | [ZIP · 10.1 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/huntingtons.zip) |
+| [Irf6 knockout in embryonic skin](datasets/irf6/README.md) | Mouse | 6 | 45,037 | linear | [ZIP · 1.3 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/irf6.zip) |
+| [Acute leukemia](datasets/leukemia/README.md) | Human | 38 | 7,071 | within-array z score | [ZIP · 1.5 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/leukemia.zip) |
+| [Medulloblastoma subgroups](datasets/medulloblastoma/README.md) | Human | 73 | 54,613 | log2 | [ZIP · 14.0 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/medulloblastoma.zip) |
+| [Parkinson’s disease in blood](datasets/parkinsons/README.md) | Human | 59 | 22,215 | log2 | [ZIP · 7.4 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/parkinsons.zip) |
+| [Diet and liver expression](datasets/primates_diet/README.md) | Mouse | 24 | 45,037 | log2 RMA | [ZIP · 9.0 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.zip) |
 
-After matching the sample key, supply a numeric matrix with unique feature and sample IDs in the original column order. This optional base R step preserves the input, sets aside AFFX controls and retains one copy of each exact expression profile. Review each flagged profile before using the result. See the [decision log and expected dimensions](AUDIT-LOG.md).
+## Using the data
 
-```r
-source("scripts/analysis_view.R")
-view = analysis_view(x)
-view$controls
-view$repeated
-analysis_matrix = view$expression
-# For a sample table with a unique id column
-stopifnot(!anyDuplicated(samples$id), setequal(samples$id, colnames(x)))
-analysis_samples = samples[match(view$retained, samples$id), , drop=FALSE]
-stopifnot(identical(analysis_samples$id, colnames(analysis_matrix)))
-```
+Extract a ZIP and open its study folder. The first column of `expression.tsv.gz` contains feature IDs. The remaining column names match `samples.tsv` in order. Use `features.tsv` to look up annotations. Preserve feature IDs when symbols are ambiguous or absent.
 
-## Layout
+**Check the scale before analysis.** Values may be linear intensities, log-transformed expression, log ratios or standardized scores. The COVID-19 study contains transformed TPM measurements. Count-based RNA sequencing models require a different input. Matching column layouts do not make measurements from different platforms directly comparable.
 
-Each dataset lives in `datasets/{name}/` and contains:
+## Provenance and versions
 
-- `{name}.tsv`: the canonical expression matrix (features as rows, samples as columns)
-- PDF readings where supplied. Use the dataset notes to identify the study associated with each matrix
-- `README.md`: dataset-level documentation, including the source citation, experimental design, sample breakdown, platform, the scale of the matrix (raw intensity, log2, log-ratio), and a one-line `pandas.read_table` snippet for loading
-- Sample sheets / metadata files where applicable (`*.samples.tsv`, `*.meta.csv`)
+Release **2026-12-18.2** uses the authors’ deposited processed measurements or the historical Golub training data. Study pages identify the source publication and describe each selection or transformation. Cite the original investigators and record the release and [archive checksum](curated/checksums.sha256).
 
-## Archived datasets and original scales
+- [Source files and sample mappings](provenance/README.md) document how the profiles were identified.
+- [Curation log](AUDIT-LOG.md) records changes, justifications and unresolved discrepancies.
+- [Archived matrices](datasets/README.md) and [RDS downloads](curated/README.md#rds-compatibility) support earlier analyses.
 
-Sorted approximately by analytical complexity. The first few are clean two-condition studies that drop into a standard differential-expression pipeline; the later ones include multi-condition designs, large cohorts with covariates, time courses, and RNA-seq.
-
-| Dataset | Description | Organism | Samples | Scale | PMID | GEO |
-|---------|-------------|----------|--------:|-------|------|-----|
-| [IRF6](datasets/irf6) | Cleft lip and palate / IRF6 knockout | Mouse | 6 (3+3) | Linear intensity | [17041601](https://pubmed.ncbi.nlm.nih.gov/17041601/) | [GSE5800](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE5800) |
-| [HDAC1](datasets/hdac1) | Histone deacetylase 1 KO in mouse ES cells | Mouse | 6 (3+3) | Linear intensity | [16940178](https://pubmed.ncbi.nlm.nih.gov/16940178/) | [GSE5583](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE5583) |
-| [Huntington's](datasets/huntingtons) | HD blood transcriptomics | Human | 22 (10+12) | log2 | [17724341](https://pubmed.ncbi.nlm.nih.gov/17724341/) | [GSE8762](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE8762) |
-| [Leukemia (Golub)](datasets/leukemia) | AML vs ALL classification | Human | 38 (27+11) | Signed, centered globally | [10521349](https://pubmed.ncbi.nlm.nih.gov/10521349/) |   |
-| [Breast cancer](datasets/breast_cancer) | BRCA1/BRCA2 heterozygosity markers | Human | 26 (9+9+8) | log2 | [23341570](https://pubmed.ncbi.nlm.nih.gov/23341570/) | [GSE39976](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE39976) |
-| [Primates diet](datasets/primates_diet) | Diet effects on mouse liver expression | Mouse | 24 (4 diets × 2 batches × 3) | Linear intensity | [18231591](https://pubmed.ncbi.nlm.nih.gov/18231591/) | [GSE6297](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE6297) |
-| [Parkinson's](datasets/parkinsons) | Drug-naive PD blood transcriptomics | Human | 59 (19+40) | log2 | [26510930](https://pubmed.ncbi.nlm.nih.gov/26510930/) | [GSE72267](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE72267) |
-| [Cognitive aging](datasets/cognitive_aging) | Hippocampal aging time course | Rat | 49 (5 ages) | Linear intensity | [19211887](https://pubmed.ncbi.nlm.nih.gov/19211887/) | [GSE9990](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9990) |
-| [Medulloblastoma](datasets/medulloblastoma) | Pediatric brain tumor subgroups | Human | 73 (4 subgroups) | log2 | [22722829](https://pubmed.ncbi.nlm.nih.gov/22722829/) | [GSE37418](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE37418) |
-| [African apes](datasets/african_apes) | Human and African great ape fibroblasts | Multi-species | 39 (18+10+11) | Linear intensity | [12840040](https://pubmed.ncbi.nlm.nih.gov/12840040/) | [GSE426](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE426) |
-| [COVID-19](datasets/covid19) | COVID-19 severity (RNA-seq, leukocytes) | Human | 126 (2×2 factorial) | log2(TPM+1) | [33096026](https://pubmed.ncbi.nlm.nih.gov/33096026/) | [GSE157103](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157103) |
-| [Cell cycle (Spellman)](datasets/cell_cycle) | Yeast cell cycle time course | Yeast | 14 time points | Log-ratio | [9843569](https://pubmed.ncbi.nlm.nih.gov/9843569/) | [GSE24](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE24) |
-
-## Loading archived files
-
-Every dataset loads with one URL pattern:
-
-```python
-import pandas as pd
-
-DATASET = "irf6"  # or any name from the table above
-URL = (f"https://media.githubusercontent.com/media/ahmedmoustafa/"
-       f"gene-expression-datasets/main/datasets/{DATASET}/{DATASET}.tsv")
-data = pd.read_table(URL, index_col=0)
-```
-
-Check the study record and dataset notes before transforming values. Array rows can represent probe sets or controls. The range alone cannot identify a transformation. See [matrix checks](MATRIX-CHECKS.md) for dimensions, file checksums and a reproducible validation command.
-
-See the [audit and decision log](AUDIT-LOG.md) for study-specific corrections, evidence and open questions.
-
-[Reproduce the NCBI GEO comparisons and build matrices at deposited precision](provenance/README.md).
+[Report a data issue](https://github.com/ahmedmoustafa/gene-expression-datasets/issues) · [Contribute a study](CONTRIBUTING.md)

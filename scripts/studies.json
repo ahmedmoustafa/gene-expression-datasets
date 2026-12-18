@@ -1,0 +1,110 @@
+{
+  "african_apes": {
+    "title": "African ape fibroblasts",
+    "organism": "Human, bonobo and gorilla",
+    "tissue": "Cultured fibroblasts",
+    "design": "Compare cultured fibroblast expression across three species. Human array probes can introduce species-dependent binding bias.",
+    "processing": "Retained primary profiles and removed the second copy of two identical profiles (Human3). Restored the full platform before excluding controls. The cause of duplication is unknown.",
+    "pmid": "12840040",
+    "citation": "Karaman MW et al., 2003. Comparative analysis of gene-expression patterns in human and African great ape cultured fibroblasts. Genome Res."
+  },
+  "breast_cancer": {
+    "title": "BRCA1 and BRCA2 carrier status",
+    "organism": "Human",
+    "tissue": "Irradiated lymphocytes",
+    "design": "Irradiated lymphocytes from carriers and noncarriers were assayed for expression differences. These measurements describe a blood-derived response to irradiation.",
+    "processing": "Retained all 26 profiles. The published filter for unchanged probes is incompletely specified. No filter was inferred from reported discovery counts.",
+    "pmid": "23341570",
+    "citation": "Salmon AY et al., 2013. Determination of molecular markers for BRCA1 and BRCA2 heterozygosity using gene expression profiling. Cancer Prev Res (Phila)."
+  },
+  "cell_cycle": {
+    "title": "Yeast cell cycle",
+    "organism": "Saccharomyces cerevisiae",
+    "tissue": "Whole-cell yeast culture",
+    "design": "Elutriation series with one profile every 30 minutes from 0 through 6.5 hours. No within-time replication is available.",
+    "processing": "Retained complete trajectories with unique GPL59 ORF mappings to the archive. Used deposited values for ten discordances. Excluded 1,176 archived rows without a complete one-to-one correspondence.",
+    "pmid": "9843569",
+    "citation": "Spellman PT et al., 1998. Comprehensive identification of cell cycle-regulated genes of the yeast Saccharomyces cerevisiae by microarray hybridization. Mol Biol Cell."
+  },
+  "cognitive_aging": {
+    "title": "Hippocampal aging",
+    "organism": "Rat",
+    "tissue": "Hippocampus, CA1 region (microdissected)",
+    "design": "Independent groups of animals at five ages were profiled in hippocampal CA1. The source reports the oldest group as both 23 and 25 months.",
+    "processing": "Preserved the M23 group label and three zeros. A logarithmic transformation requires an explicit treatment of zeros.",
+    "pmid": "19211887",
+    "citation": "Kadish I et al., 2009. Hippocampal and cognitive aging across the lifespan: a bioenergetic shift precedes and increased cholesterol trafficking parallels memory impairment. J Neurosci."
+  },
+  "covid19": {
+    "title": "COVID-19 and intensive care",
+    "organism": "Human",
+    "tissue": "Leukocytes (isolated from whole blood)",
+    "design": "Hospitalized patients are grouped by COVID-19 status. ICU status is observational. Age and sex are incompletely recorded.",
+    "processing": "Computed log2(TPM + 1) from the deposited supplement at full precision. Excluded 1,154 all-zero genes. Retained all participants without imputing covariates.",
+    "pmid": "33096026",
+    "citation": "Overmyer KA et al., 2021. Large-Scale Multi-omic Analysis of COVID-19 Severity. Cell Syst."
+  },
+  "hdac1": {
+    "title": "HDAC1 knockout in embryonic stem cells",
+    "organism": "Mouse",
+    "tissue": "Embryonic stem cells",
+    "design": "Three knockout and three wild-type embryonic stem cell profiles support a comparison of Hdac1 genotypes.",
+    "processing": "Preserved all six profiles on the deposited intensity scale.",
+    "pmid": "16940178",
+    "citation": "Zupkovitz G et al., 2006. Negative and positive regulation of gene expression by mouse histone deacetylase 1. Mol Cell Biol."
+  },
+  "huntingtons": {
+    "title": "Huntington’s disease in blood",
+    "organism": "Human",
+    "tissue": "Peripheral blood lymphocytes",
+    "design": "Blood profiles from 12 participants with Huntington’s disease and ten controls allow evaluation of previously proposed markers.",
+    "processing": "Used unique GEO accessions to distinguish samples with repeated condition labels.",
+    "pmid": "17724341",
+    "citation": "Analysis of potential transcriptomic biomarkers for Huntington’s disease in peripheral blood (2007)."
+  },
+  "irf6": {
+    "title": "Irf6 knockout in embryonic skin",
+    "organism": "Mouse",
+    "tissue": "Skin (E17.5 embryos)",
+    "design": "Skin from three knockout and three wild-type embryos was sampled at embryonic day 17.5. A verified pairing key is unavailable.",
+    "processing": "Retained all six GEO profiles on the MAS 5.0 intensity scale. Preserved sample order without inferring pairs.",
+    "pmid": "17041601",
+    "citation": "Ingraham CR et al., 2006. Abnormal skin, limb and craniofacial morphogenesis in mice deficient for interferon regulatory factor 6 (Irf6). Nat Genet."
+  },
+  "leukemia": {
+    "title": "Acute leukemia",
+    "organism": "Human",
+    "tissue": "Bone marrow",
+    "design": "The Golub training set compares acute lymphoblastic leukemia (ALL) and acute myeloid leukemia (AML). The independent test cohort is separate.",
+    "processing": "Matched original sample numbers 1–38. Clipped intensities at 100 and 16,000, took log2 and standardized each array using its sample standard deviation before control removal.",
+    "pmid": "10521349",
+    "citation": "Golub TR et al., 1999. Molecular classification of cancer: class discovery and class prediction by gene expression monitoring. Science."
+  },
+  "medulloblastoma": {
+    "title": "Medulloblastoma subgroups",
+    "organism": "Human",
+    "tissue": "Brain tumor (primary medulloblastoma)",
+    "design": "Primary tumors represent the WNT, SHH, Group 3 and Group 4 subgroups. Expression alone cannot establish mutation status.",
+    "processing": "Retained 73 classified profiles. The three omitted GEO records carry SHH OUTLIER or U labels.",
+    "pmid": "22722829",
+    "citation": "Robinson G et al., 2012. Novel mutations target distinct subgroups of medulloblastoma. Nature."
+  },
+  "parkinsons": {
+    "title": "Parkinson’s disease in blood",
+    "organism": "Human",
+    "tissue": "Whole blood",
+    "design": "Blood expression was measured in 40 people with drug-naive sporadic Parkinson’s disease and 19 controls.",
+    "processing": "Retained all 59 deposited profiles and the original gaps in the sample numbering.",
+    "pmid": "26510930",
+    "citation": "Calligaris R et al., 2015. Blood transcriptomics of drug-naive sporadic Parkinson's disease patients. BMC Genomics."
+  },
+  "primates_diet": {
+    "title": "Diet and liver expression",
+    "organism": "Mouse",
+    "tissue": "Liver",
+    "design": "Four dietary groups each contain three animals in each of two batches. The organism is mouse and the tissue is liver.",
+    "processing": "Used GSE6297 log2 RMA measurements without rounding or further log transformation. Restored the full platform before excluding controls. Retained batch and replicate identifiers.",
+    "pmid": "18231591",
+    "citation": "Somel M et al., 2008. Human and chimpanzee gene expression differences replicated in mice fed different diets. PLoS One."
+  }
+}

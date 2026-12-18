@@ -1,0 +1,80 @@
+"""Validate a release or rebuild it from checked inputs in an empty directory."""
+import argparse
+import gzip
+import hashlib
+import json
+import platform
+from pathlib import Path
+import subprocess
+import sys
+import zipfile
+import zlib
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--cache", type=Path, help="download or reuse checksummed inputs")
+parser.add_argument("--out", type=Path, help="new directory for a full reconstruction")
+parser.add_argument("--strict", action="store_true", help="require byte-identical ZIP archives")
+args = parser.parse_args()
+if bool(args.out) != bool(args.cache) or (args.strict and not args.out):
+    parser.error("Use --cache and --out together for a rebuild. --strict requires a rebuild.")
+if not __debug__:
+    sys.exit("Disable Python optimization for validation")
+
+def run(script,*params):
+    command = ["Rscript","--vanilla"] if script.endswith(".R") else [sys.executable]
+    subprocess.run(command+["scripts/"+script,*map(str,params)],check=True,cwd=root)
+
+def verify(base, manifest):
+    for line in (base/manifest).read_text().splitlines():
+        expected,name=line.split()
+        if hashlib.sha256((base/name).read_bytes()).hexdigest()!=expected:
+            sys.exit("Checksum mismatch: "+name)
+
+def compare(p,q):
+    if p.read_bytes()!=q.read_bytes():
+        sys.exit("Mismatch: "+str(q))
+
+release=root/"curated"
+print(platform.platform(),sys.version,zlib.ZLIB_RUNTIME_VERSION,flush=True)
+subprocess.run(["Rscript","--version"],check=True)
+verify(release,"SHA256SUMS")
+verify(release,"checksums.sha256")
+run("check_curated.R")
+run("check_portable.py")
+if args.out:
+    cache,out=args.cache.resolve(),args.out.resolve()
+    out.mkdir(parents=True,exist_ok=False)
+    work,geo,tables,archives=[out/name for name in ("objects","geo","tables","archives")]
+    run("check_matrices.py")
+    run("fetch_geo.py",cache)
+    run("verify_geo.R",cache,geo)
+    for name in ("geo-comparison.csv","yeast-discordant.txt"):
+        compare(root/"provenance"/name,geo/name)
+    run("curate.R",cache,geo,work)
+    run("check_curated.R",work)
+    for name in ("inventory.csv","yeast-excluded.txt","yeast-comparison.csv"):
+        compare(release/name,work/name)
+    run("export_tables.R",work,tables)
+    run("matrices.py",tables)
+    run("package_studies.py",tables,archives)
+    run("check_portable.py",archives)
+    for m in json.loads((release/"catalog.json").read_text(encoding="utf8")):
+        name=m["archive"]
+        with zipfile.ZipFile(release/name) as a, zipfile.ZipFile(archives/name) as b:
+            if a.namelist()!=b.namelist():
+                sys.exit("Archive members differ: "+name)
+            for member in a.namelist():
+                if member.endswith("checksums.sha256"):
+                    continue  # verified independently for each build
+                left,right=a.read(member),b.read(member)
+                if member.endswith(".gz"):
+                    left,right=gzip.decompress(left),gzip.decompress(right)
+                if left!=right:
+                    sys.exit("Table or documentation mismatch: "+member)
+        if args.strict:
+            compare(release/name,archives/name)
+    if args.strict:
+        compare(release/"catalog.json",archives/"catalog.json")
+    print("Reconstruction passed",flush=True)
+print("Release checks passed",flush=True)

@@ -1,71 +1,38 @@
-# Yeast cell cycle time course
+# Yeast cell cycle
 
-**Source:** Spellman PT et al., 1998. *Comprehensive identification of cell cycle-regulated genes of the yeast Saccharomyces cerevisiae by microarray hybridization*. Mol Biol Cell. PMID: [9843569](https://pubmed.ncbi.nlm.nih.gov/9843569/)
+[ZIP · 0.2 MB](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cell_cycle.zip) · [All studies](../../README.md#study-catalog) · [Import in Python or R](../../curated/README.md) · [Dictionary](../../curated/DICTIONARY.md)
 
-## Background
+Elutriation series with one profile every 30 minutes from 0 through 6.5 hours. No within-time replication is available.
 
-The linked study examined cell cycle regulation in budding yeast. This teaching file contains 14 ordered profiles, T0.0 through T6.5.
-
-## Experimental design
-
-| | |
+| Attribute | Curated release 2026-12-18.2 |
 |---|---|
-| Organism | Saccharomyces cerevisiae (budding yeast) |
+| Organism | Saccharomyces cerevisiae |
 | Tissue | Whole-cell yeast culture |
-| Conditions | Time course: T0.0, T0.5, T1.0, ..., T6.5 (14 time points; no replicates per time point) |
-| Samples | 14 |
-| Platform | Custom yeast cDNA microarray |
+| Source | [GSE24](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE24) |
+| Platform | [GPL59](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL59) |
+| Expression | 4,830 features × 14 profiles |
+| Groups | elutriation (14) |
+| Scale | signed log ratio |
 
-## File: `cell_cycle.tsv`
+## Curation and interpretation
+
+Retained complete trajectories with unique GPL59 ORF mappings to the archive. Used deposited values for ten discordances. Excluded 1,176 archived rows without a complete one-to-one correspondence.
+
+Feature IDs are ORFs. Names come from GPL59. 1,880 rows lack a symbol and 0 rows contain multiple annotated assignments.
+
+[Sample table](../../curated/cell_cycle.samples.csv) · [Source mapping](../../provenance/README.md) · [Processing log](../../AUDIT-LOG.md) · [Discordances](../../curated/yeast-comparison.csv) · [Excluded ORFs](../../curated/yeast-excluded.txt)
+
+## Citation
+
+Spellman PT et al., 1998. Comprehensive identification of cell cycle-regulated genes of the yeast Saccharomyces cerevisiae by microarray hybridization. Mol Biol Cell. [PMID 9843569](https://pubmed.ncbi.nlm.nih.gov/9843569/) · [Reuse guidance](../../REUSE.md)
+
+## Earlier matrix
+
+[Archived TSV](https://media.githubusercontent.com/media/ahmedmoustafa/gene-expression-datasets/main/datasets/cell_cycle/cell_cycle.tsv) · [Original checksums](../../matrix-manifest.csv)
 
 - **Shape:** 6,006 genes × 14 time points
 - **Scale:** Signed log-ratios
 
-## Notes
+### Archived measurements
 
 There is one observation per time label. Preserve the order and analyze trajectories descriptively. Adjacent columns cannot serve as independent replicates.
-
-## Load
-
-### Python
-
-```python
-import pandas as pd
-
-URL = ("https://media.githubusercontent.com/media/ahmedmoustafa/"
-       "gene-expression-datasets/main/datasets/cell_cycle/cell_cycle.tsv")
-data = pd.read_table(URL, index_col=0)
-data.shape
-```
-
-### R
-
-```r
-url <- paste0("https://media.githubusercontent.com/media/ahmedmoustafa/",
-              "gene-expression-datasets/main/datasets/cell_cycle/cell_cycle.tsv")
-data <- read.delim(url, row.names = 1, check.names = FALSE)
-dim(data)
-```
-
-## First exploration
-
-Beyond the load, get an immediate sense of the data:
-
-### Python
-
-```python
-data.describe().T[["min", "50%", "max"]].head(8)
-```
-
-### R
-
-```r
-sapply(data[, 1:min(8, ncol(data))],
-       function(x) c(min = min(x), median = median(x), max = max(x)))
-```
-
-Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.
-
-## [GEO verification](../../provenance/README.md)
-
-The [GSE24](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE24) elutriation samples span 0 to 6.5 hours at 30-minute intervals. Among 4,830 complete, uniquely mapped ORFs, 4,820 agree at every time point. Check the ten discrepancies before interpreting individual trajectories. The other 1,176 teaching rows lack a complete one-to-one comparison.

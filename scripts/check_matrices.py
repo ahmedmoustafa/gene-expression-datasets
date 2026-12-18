@@ -1,10 +1,12 @@
-"""Run after git lfs pull. Verify the canonical matrices using the standard library."""
+"""Run after git lfs pull. Verify the archived matrices using the standard library."""
 from pathlib import Path
 import csv
 import hashlib
 import math
 import sys
 
+if not __debug__:
+    sys.exit("Validation requires Python without -O")
 base = Path(__file__).resolve().parents[1]
 folder = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 def data(name, filename):
@@ -37,7 +39,7 @@ with (base / 'matrix-manifest.csv').open() as stream:
             if name == 'cognitive_aging':
                 assert zeros == 3
             if name == 'huntingtons':
-                key = base / 'datasets/huntingtons/huntingtons.samples.csv'
+                key = data(name,'huntingtons.samples.csv')
                 with key.open() as h:
                     samples = list(csv.DictReader(h))
                 assert [s['condition'] for s in samples] == header
