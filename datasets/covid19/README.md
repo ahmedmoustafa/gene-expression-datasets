@@ -2,10 +2,10 @@
 
 **How does the comparison change after accounting for intensive care status?**
 
-[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/covid19_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/covid19.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/covid19_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/covid19.zip) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`covid19_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`covid19.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`covid19_analysis.zip`) is ready for plots and models. The Supplied archive (`covid19.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `covid19` · Analysis units **log2(TPM + 1)** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,7 +23,7 @@ Overmyer and colleagues measured RNA in blood leukocytes from 126 hospitalized p
 
 **Predict.** DEFA4 is produced by neutrophils. If severe illness of any kind raises neutrophil transcripts, how should the comparison look inside the ICU group?
 
-This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
+This study is supplied without a worked result.
 
 ## Study record
 

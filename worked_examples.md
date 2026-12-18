@@ -217,4 +217,4 @@ sum(p.adjust(pw, "BH") <= 0.05)
 
 ## Where to go next
 
-Enter `irf6` in either [notebook](notebooks/README.md) to plot the samples and any probe set. The [biological checks](validation/README.md) report the Lor comparison with the same model.
+Open either [notebook](notebooks/README.md) to plot the samples and any probe set. The [biological checks](validation/README.md) report the Lor comparison with the same model.

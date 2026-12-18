@@ -30,7 +30,7 @@ The log₂ intensities are 14.00, 13.40 and 13.84 in KO and 16.91, 16.84 and 16.
 
 </details>
 
-Both notebooks open with this feature when you enter the study code `irf6`.
+Both [notebooks](../../notebooks/README.md) open with this feature.
 
 ## Study record
 

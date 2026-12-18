@@ -1,10 +1,13 @@
-"""Check the two notebooks, analysis archives and published matrix values."""
+"""Check the analysis archives, the published matrix values and the two IRF6 notebooks."""
 import csv
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
+import tempfile
 import zipfile
 import numpy as np
 import pandas as pd
@@ -48,26 +51,47 @@ for m,entry in zip(catalog,index):
         with src.open(k+"/expression.tsv.gz") as f:
             data = pd.read_csv(f,compression="gzip",quoting=3,sep="\t",na_filter=False,
                                dtype={"id":str},float_precision="round_trip").set_index("id")
-    env = {}
-    exec(python.replace('study = "irf6"',f'study = "{k}"'),env)
+    with zipfile.ZipFile(path) as z:
+        with z.open(folder+"analysis.tsv.gz") as f:
+            x = pd.read_csv(f,compression="gzip",quoting=3,sep="\t",na_filter=False,
+                            dtype={"id":str},float_precision="round_trip").set_index("id")
+        units = pd.read_csv(io.BytesIO(z.read(folder+"units.tsv")),sep="\t",dtype=str).iloc[0]
     expected = prepare_expression(data,k,m["scale"])
-    assert expected.scale==env["meta"].units and expected.rule==env["meta"].rule
-    np.testing.assert_allclose(env["x"],expected.values,atol=1e-13,rtol=0)
-    env["plt"].close("all")
-    script = 'pdf(NULL)\nsource("scripts/analysis.R")\n'+r.replace('study = "irf6"',f'study = "{k}"')
-    script += '''
+    assert expected.scale==units.units and expected.rule==units.rule
+    assert x.index.equals(expected.values.index) and x.columns.equals(expected.values.columns)
+    np.testing.assert_allclose(x,expected.values,atol=1e-13,rtol=0)
+    script = f'''source("scripts/analysis.R")
+study = "{k}"
+tmp = tempfile()
+unzip(file.path("analysis",paste0(study,"_analysis.zip")),exdir=tmp)
+folder = file.path(tmp,paste0(study,"_analysis"))
+x = as.matrix(read.delim(file.path(folder,"analysis.tsv.gz"),row.names=1,quote="",check.names=FALSE))
+meta = read.delim(file.path(folder,"units.tsv"),quote="",colClasses="character")
 source_data = readRDS(file.path("curated",paste0(study,".rds")))
 target = prepare_expression(source_data$expression,study,source_data$scale)
 stopifnot(identical(dimnames(x),dimnames(target$values)),target$scale==meta$units,
           max(abs(x-target$values))<1e-13)
-cat("PCA",sprintf("%.10f",pct),"\\n")
 '''
-    res = subprocess.run(["Rscript","--vanilla","-"],text=True,input=script,stdout=subprocess.PIPE,check=True)
-    np.testing.assert_allclose(np.array(res.stdout.split("PCA ")[-1].split(),dtype=float),env["pct"],atol=1e-7,rtol=0)
-    if k=="irf6":
-        assert abs(env["delta"]+3.05743235841)<1e-8
-        alt = {}
-        exec(python.replace("1448745_s_at","1420183_at").replace("3.05743235841","2.62987269684"),alt)
-        assert abs(alt["delta"]+2.62987269684)<1e-8
-        subprocess.run(["Rscript","--vanilla","-"],input=script.replace("1448745_s_at","1420183_at").replace("3.05743235841","2.62987269684"),text=True,check=True,stdout=subprocess.PIPE)
+    subprocess.run(["Rscript","--vanilla","-"],text=True,input=script,check=True)
     print(k,"verified",flush=True)
+
+# The notebooks read irf6_analysis.zip from their own folder. Run both in a
+# temporary folder and compare the starter result and the PCA between languages.
+root = Path.cwd()
+with tempfile.TemporaryDirectory() as tmp:
+    shutil.copy(base/"irf6_analysis.zip",tmp)
+    os.chdir(tmp)
+    try:
+        env,alt = {},{}
+        exec(python,env)
+        exec(python.replace("1448745_s_at","1420183_at"),alt)
+    finally:
+        os.chdir(root)
+    env["plt"].close("all")
+    assert abs(env["delta"]+3.05743235841)<1e-8 and abs(alt["delta"]+2.62987269684)<1e-8
+    res = subprocess.run(["Rscript","--vanilla","-"],text=True,cwd=tmp,stdout=subprocess.PIPE,check=True,
+                         input="pdf(NULL)\n"+r+'\ncat("CHECK",sprintf("%.10f",c(pct,delta)),"\\n")\n')
+    values = np.array(res.stdout.split("CHECK ")[-1].split(),dtype=float)
+    np.testing.assert_allclose(values[:2],env["pct"],atol=1e-7,rtol=0)
+    assert abs(values[2]+3.05743235841)<1e-8
+print("notebooks verified",flush=True)
