@@ -65,3 +65,7 @@ sapply(data[, 1:min(8, ncol(data))],
 ```
 
 Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.
+
+## [GEO verification](../../provenance/README.md)
+
+GSM6348 and GSM6349 are identical across all 12,625 deposited rows. Their order follows the deposit because measurements cannot distinguish them. The cause is unknown. Seven additional regrowth or 50% profiles fall outside the teaching comparison. The historical reason for dropping 373 rows is unknown.

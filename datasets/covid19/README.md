@@ -65,3 +65,7 @@ sapply(data[, 1:min(8, ncol(data))],
 ```
 
 Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.
+
+## [GEO verification](../../provenance/README.md)
+
+All 18,318 rows match log2(1 + TPM) rounded to four decimals. The other 1,154 genes are zero throughout the supplied cohort. The verification script preserves them and the full transformed precision for sensitivity checks.
