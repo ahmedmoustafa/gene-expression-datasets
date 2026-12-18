@@ -23,7 +23,7 @@ Hippocampal expression profiles were collected from rats at five ages spanning t
 
 ## Notes
 
-Three entries are zero. A direct logarithm yields nonfinite values. Document an offset or a filtering rule and check how the choice affects estimates. Treat M3, M6, M9, M12 and M23 as separate groups of animals. Preserve the original IDs. The oldest group has 13 profiles. GSE9990 mentions both 25 and 23 months, so state the source of the label when modeling age.
+Three entries are zero. A direct logarithm yields nonfinite values. Document an offset or a filtering rule and check how the choice affects estimates. Treat M3, M6, M9, M12 and M23 as separate groups of animals. Preserve the original IDs. The oldest group has 13 profiles. [GSE9990](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE9990) initially describes 15 animals aged 25 months. Its exclusion note identifies E2 and E12 and calls the remaining 13 animals 23 months old. The corresponding M23 suffixes 2 and 12 are absent. Use M23 as a categorical label. For a numeric trend, compare the results using 23 and 25 months.
 
 ## Load
 

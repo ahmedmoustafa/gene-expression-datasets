@@ -23,7 +23,7 @@ Medulloblastoma is a malignant pediatric brain tumor with four molecular subgrou
 
 ## Notes
 
-Group prefixes are present in the matrix. Match [the sample sheet](medulloblastoma.samples.tsv) by Sample and verify the Condition column against each prefix. The teaching matrix contains 73 of the 76 profiles described in GSE37418. Do not infer the reasons for exclusion from the names alone.
+Group prefixes are present in the matrix. Match [the sample sheet](medulloblastoma.samples.tsv) by Sample and verify the Condition column against each prefix. The teaching matrix contains 73 of the 76 profiles described in GSE37418. The [MM2S analysis of GSE37418](https://pmc.ncbi.nlm.nih.gov/articles/PMC4827218/) reports eight WNT, ten SHH, 16 Group 3 and 39 Group 4 profiles, plus three outliers outside these groups. The four counts match the 73 supplied samples. Group counts alone cannot verify individual accession identities.
 
 ## Load
 
