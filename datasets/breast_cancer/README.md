@@ -5,7 +5,7 @@
 [Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/breast_cancer_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/breast_cancer.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`breast_cancer_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md) and the worked examples. The Supplied archive (`breast_cancer.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`breast_cancer_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`breast_cancer.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `breast_cancer` · Analysis units **log2** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,14 +23,7 @@ Salmon and colleagues collected lymphocytes from women who carry a BRCA1 mutatio
 
 **Predict.** Choose one carrier group before you look at the data. Is YTHDF3 higher or lower in BRCA2 carriers than in controls?
 
-<details>
-<summary>Check what the data show</summary>
-
-The mean is 8.666 in BRCA2 carriers, 7.668 in BRCA1 carriers and 7.510 in controls, so BRCA2 minus Ctrl is **+1.16** log₂ units. The BRCA1 group lies close to the controls for this probe set. Combining the two carrier groups would therefore halve the apparent effect and hide the fact that it is specific to BRCA2 carriers.
-
-</details>
-
-Both notebooks open with this feature when you enter the study code `breast_cancer`.
+This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
 
 ## Study record
 
@@ -46,9 +39,9 @@ Both notebooks open with this feature when you enter the study code `breast_canc
 
 ## Normalization
 
-RMA quantile normalization (documented). GEO identifies the deposited values as RMA signals. The methods also describe later gene-wise median adjustment. Keep the deposited matrix and check whether Ctrl_6 influences comparisons with controls.
+RMA quantile normalization (documented). GEO identifies the deposited values as RMA signals. The methods also describe later gene-wise median adjustment. Keep the deposited matrix.
 
-[Sample distributions, PCA and review flags](../../qc/README.md#breast_cancer) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
+[Normalization record](../../qc/README.md#breast_cancer) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
 
 ## Curation and interpretation
 

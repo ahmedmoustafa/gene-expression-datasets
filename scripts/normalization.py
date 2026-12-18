@@ -21,6 +21,9 @@ plt.rcParams.update({"svg.fonttype":"none","svg.hashsalt":"expression","font.siz
                      "text.color":"#17324a","axes.labelcolor":"#17324a"})
 palette = ["#006D77","#C85416","#4455AD","#A03471","#65810B","#823B16"]
 summary, samples = [], []
+# PCA scores, review flags and figures are published for the worked study only.
+# The other studies are supplied without diagnostics that an exercise would ask for.
+published = {"irf6"}
 
 
 def screen(v, low=False):
@@ -64,15 +67,20 @@ def audit(m):
     pc *= np.sign(pc[np.argmax(abs(pc),axis=0),np.arange(2)])
     pct = 100*vals[::-1][:2]/vals.sum()
     order = np.arange(1,n+1)
+    show = k in published
     rows = pd.DataFrame(dict(study=k,position=order,id=d.id,accession=d.accession,group=d.group,
                              supplied_median=x.median().to_numpy(),zeros=(y==0).sum(axis=0),
                              p05=q[0],q1=q[1],median=med,q3=q[3],p95=q[4],iqr=iqr,
-                             median_r=rho,pc1=pc[:,0],pc2=pc[:,1],review=reasons))
+                             median_r=rho,pc1=pc[:,0] if show else np.nan,pc2=pc[:,1] if show else np.nan,
+                             review=reasons if show else ""))
     samples.append(rows)
     summary.append(dict(study=k,version=m["version"],profiles=n,features=len(x),supplied=m["scale"],
                         rule=a.rule,units=a.scale,median_min=med.min(),median_max=med.max(),
                         iqr_min=iqr.min(),iqr_max=iqr.max(),r_min=rho.min(),r_max=rho.max(),
-                        pc1_pct=pct[0],pc2_pct=pct[1],review=sum(bool(v) for v in reasons)))
+                        pc1_pct=pct[0] if show else np.nan,pc2_pct=pct[1] if show else np.nan,
+                        review=str(sum(bool(v) for v in reasons)) if show else ""))
+    if not show:
+        return
     fig,(b,h,p) = plt.subplots(1,3,figsize=(13,4.3),gridspec_kw={"width_ratios":[1.25,1,1]})
     fig.subplots_adjust(left=.062,right=.98,top=.75,bottom=.24,wspace=.3)
     fig.text(.05,.91,m["title"],weight="bold",fontsize=16)

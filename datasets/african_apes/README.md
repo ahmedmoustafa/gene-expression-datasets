@@ -5,7 +5,7 @@
 [Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/african_apes_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/african_apes.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`african_apes_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md) and the worked examples. The Supplied archive (`african_apes.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`african_apes_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`african_apes.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `african_apes` · Analysis units **log2 intensity** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,14 +23,7 @@ Karaman and colleagues grew skin fibroblasts from humans, bonobos and gorillas i
 
 **Predict.** Is GPC3 higher or lower in bonobo fibroblasts than in human fibroblasts?
 
-<details>
-<summary>Check what the data show</summary>
-
-The mean log₂ intensity is 9.748 in bonobo, 8.503 in gorilla and 6.731 in human samples, so Bonobo minus Human is **+3.02**. Both ape species exceed the human samples, which agrees with the direction reported in the paper. Before interpreting the size, ask whether sequence differences could affect this probe set. They would usually lower the ape signal, so they are unlikely to explain a higher one.
-
-</details>
-
-Both notebooks open with this feature when you enter the study code `african_apes`.
+This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
 
 ## Study record
 
@@ -49,9 +42,9 @@ Both notebooks open with this feature when you enter the study code `african_ape
 
 ## Normalization
 
-Scaled array intensity (partial). GEO labels human and bonobo signals as scaled. The algorithm and target remain unspecified. Between 27.2% and 48.8% of values per profile equal 100. Ties limit the value of further distribution matching. Median centering changes the Bonobo minus Human mean contrast by −0.0122 log₂ units across features. Treat it as a sensitivity check. Probe sequence differences can still bias species comparisons.
+Scaled array intensity (partial). GEO labels human and bonobo signals as scaled. The algorithm and target remain unspecified. Between 27.2% and 48.8% of values per profile equal 100. Ties limit the value of further distribution matching. Probe sequence differences can still bias species comparisons.
 
-[Sample distributions, PCA and review flags](../../qc/README.md#african_apes) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
+[Normalization record](../../qc/README.md#african_apes) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
 
 ## Curation and interpretation
 

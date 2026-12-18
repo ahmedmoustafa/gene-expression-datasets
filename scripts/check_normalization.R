@@ -27,11 +27,6 @@ for (k in unique(q$study)) {
   stopifnot(max(abs(rows$median-apply(y,2,median)))<1e-7,
             max(abs(rows$iqr-apply(y,2,IQR)))<1e-7,
             max(abs(rows$median_r-apply(r,2,median,na.rm=TRUE)))<1e-7)
-  if (k=="african_apes") {
-    offsets = tapply(rows$median,rows$group,mean)
-    cat("Bonobo minus Human shift after median centering",offsets["Human"]-offsets["Bonobo"],"\n")
-    cat("Fraction equal to 100",range(colMeans(x==100)),"\n")
-  }
-  if (k=="primates_diet") cat("PC1 variance explained by batch",summary(lm(rows$pc1~factor(a$samples$batch)))$r.squared,"\n")
+  if (k=="african_apes") cat("Fraction equal to 100",range(colMeans(x==100)),"\n")
   if (k=="covid19") cat("Zero fraction",range(colMeans(x==0)),"\n")
 }

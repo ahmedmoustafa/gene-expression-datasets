@@ -5,7 +5,7 @@
 [Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/leukemia_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/leukemia.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`leukemia_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md) and the worked examples. The Supplied archive (`leukemia.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`leukemia_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`leukemia.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `leukemia` · Analysis units **within-array z score** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,14 +23,7 @@ Golub and colleagues showed that expression profiles of bone marrow samples can 
 
 **Predict.** CD33 is a surface protein of myeloid cells. In which leukemia should it be higher?
 
-<details>
-<summary>Check what the data show</summary>
-
-The mean z score is 0.860 in AML and −0.327 in ALL, so AML minus ALL is **+1.19** standardized units. The direction fits the biology. The [standardized units example](../../worked_examples.md#4-standardized-units-why-a-z-score-difference-is-not-a-fold-change) explains why this difference cannot be converted to a fold change.
-
-</details>
-
-Both notebooks open with this feature when you enter the study code `leukemia`.
+This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
 
 ## Study record
 
@@ -46,9 +39,9 @@ Both notebooks open with this feature when you enter the study code `leukemia`.
 
 ## Normalization
 
-Clipped log₂ values standardized within each array (reconstructed). The source reconstruction clips intensities to [100, 16000] and computes z scores across 7,129 probes per array before removing 58 controls. Means and sample standard deviations are checked before removal. Retained scores need no further standardization. Assess the influence of ALL.21 in standardized units.
+Clipped log₂ values standardized within each array (reconstructed). The source reconstruction clips intensities to [100, 16000] and computes z scores across 7,129 probes per array before removing 58 controls. Means and sample standard deviations are checked before removal. Retained scores need no further standardization.
 
-[Sample distributions, PCA and review flags](../../qc/README.md#leukemia) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
+[Normalization record](../../qc/README.md#leukemia) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
 
 ## Curation and interpretation
 

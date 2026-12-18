@@ -5,7 +5,7 @@
 [Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/cell_cycle_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cell_cycle.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`cell_cycle_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md) and the worked examples. The Supplied archive (`cell_cycle.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`cell_cycle_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`cell_cycle.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `cell_cycle` · Analysis units **signed log ratio** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,14 +23,7 @@ Spellman and colleagues synchronized yeast cultures so that the cells passed thr
 
 **Predict.** CLB2 encodes a mitotic cyclin. Should its values change smoothly over time or jump between neighboring time points?
 
-<details>
-<summary>Check what the data show</summary>
-
-CLB2 rises from −2.49 at hour 0 to 1.12 at hour 5 and then declines. Neighboring time points support each other. The [time series example](../../worked_examples.md#2-time-series-what-can-one-peak-tell-you) contrasts this pattern with a single-point artifact.
-
-</details>
-
-Both notebooks open with this feature when you enter the study code `cell_cycle`.
+This study is supplied without a worked result. Enter the study code and the feature in section 4 of either [notebook](../../notebooks/README.md) to plot the values in time order.
 
 ## Study record
 
@@ -46,9 +39,9 @@ Both notebooks open with this feature when you enter the study code `cell_cycle`
 
 ## Normalization
 
-Normalized two-channel ratio (documented). The sample definition gives a log₂ ratio of normalized channels. Retain negative values and time order. A wide distribution at the first time point may reflect cell-cycle phase. There is only one series, so dropping a time point changes the trajectory.
+Normalized two-channel ratio (documented). The sample definition gives a log₂ ratio of normalized channels. Retain negative values and time order. There is only one series.
 
-[Sample distributions, PCA and review flags](../../qc/README.md#cell_cycle) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
+[Normalization record](../../qc/README.md#cell_cycle) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
 
 ## Curation and interpretation
 

@@ -73,11 +73,11 @@ python scripts/normalization.py ../expression-rebuild/qc
 Rscript --vanilla scripts/check_normalization.R ../expression-rebuild/geo
 ```
 
-Compare the regenerated studies.tsv and samples.tsv to the published [QC files](qc/README.md). The R command independently checks published profile statistics against the RDS data and evaluates full profiles before control removal. It reports intensity grids, trimmed means, the ape centering sensitivity, the TPM zero fraction and the batch association. PCA signs are oriented by the largest absolute score. Small numerical or rendering differences can occur across linear algebra and font libraries. The release check for identical bytes applies to ZIPs and the catalog. The normalization evidence table records a human review of processing records. Regenerating figures cannot establish upstream methods.
+Compare the regenerated studies.tsv and samples.tsv to the published [QC files](qc/README.md). The R command independently checks published profile statistics against the RDS data and evaluates full profiles before control removal. It reports intensity grids, trimmed means, the fraction of ape values at the intensity floor and the TPM zero fraction. The published tables carry PCA scores and review flags for IRF6 only, and one figure, `irf6_qc.svg`. PCA signs are oriented by the largest absolute score. Small numerical or rendering differences can occur across linear algebra and font libraries. The release check for identical bytes applies to ZIPs and the catalog. The normalization evidence table records a human review of processing records. Regenerating figures cannot establish upstream methods.
 
 ## Release checks
 
-Run from the repository root with R and Python on the path. Use the supplied requirements above and install Matplotlib and nbformat in the same Python environment. The release checks read the distributed files. Only the last two source checks need the verified input cache from the full rebuild.
+Run from the repository root with R and Python on the path. Use the supplied requirements above and install Matplotlib and nbformat in the same Python environment. The release checks read the distributed files. Only the COVID-19 source check needs the verified input cache from the full rebuild.
 
 ```sh
 python -m pip install matplotlib nbformat
@@ -86,11 +86,10 @@ python scripts/check_release.py
 python scripts/check_testable.py
 python scripts/build_analysis.py ../prepared-check
 Rscript --vanilla scripts/validate_biology.R ../biology-check
-Rscript --vanilla scripts/check_covid.R ../expression-source-cache ../biology-check
-Rscript --vanilla scripts/check_covariates.R ../expression-source-cache ../biology-check
 python scripts/compare_validation.py ../biology-check
+Rscript --vanilla scripts/check_covid.R ../expression-source-cache
 ```
 
 Use fresh output directories. Compare the regenerated checksums in ../prepared-check with [the analysis digest list](analysis/analysis_checksums.sha256). The v1.0.1 analysis archives were built on Linux with Python 3.13.18, NumPy 2.5.3, pandas 3.0.5 and zlib-ng 1.3.1, so a build with another compression library can produce different bytes from identical tables. Compression and last-bit arithmetic can vary by platform. For each prepared matrix the release test checks that every label matches and every measurement agrees with independent R and Python preparation to absolute tolerance 1e-13. The seven identity transformations retain the original compressed matrix. The five transformed matrices use 13 digits after the decimal point.
 
-The [workflow](.github/workflows/validate.yml) runs the notebook code cells in order using Python and Rscript locally on the runner. It checks the worked example, all 12 studies, sample identities and the variance of the first two principal components. It also recomputes the study tests from the release. The source-level COVID and age/sex checks are separate because they use the original downloads. A successful run verifies the specified calculations. It cannot establish the validity of every claim in the papers.
+The [workflow](.github/workflows/validate.yml) runs the notebook code cells in order using Python and Rscript locally on the runner. It checks the worked example, all 12 studies, sample identities and the variance of the first two principal components. It also recomputes the IRF6 tests from the release. The source-level COVID-19 label check is separate because it uses the original downloads. A successful run verifies the specified calculations. It cannot establish the validity of every claim in the papers.

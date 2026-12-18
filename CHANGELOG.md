@@ -1,5 +1,15 @@
 # Change history
 
+## Unreleased
+
+Changes to documentation and checks after v1.0.1. No archive, RDS file, sample table or measurement changed, and the collection version stays at 1.0.1.
+
+- **Changed** the worked material to one study. The [first study](first_study.md) and the [worked example](worked_examples.md) now use IRF6, and both notebooks open with it. The worked example tests every probe set and covers multiple testing, effect size and the limits of three replicates.
+- **Removed** worked results for the other eleven studies, so that they can be used for exercises and projects: the expected results in the study records, the four earlier worked examples, the reference results and influence tables under `validation/`, and the QC figures, PCA scores and review flags under `qc/`.
+- **Changed** `validation_groups.tsv` and `validation_markers.tsv`, which now hold IRF6 only. The marker table gained `p` and lost `omit` and `overall_q`.
+- **Changed** the landing page: a short table replaces the diagram of editions.
+- **Not changed:** the notes inside the analysis archives and `qc/qc_normalization.tsv`, which still carry analysis advice for several studies. Removing it changes archive digests and waits for the next release.
+
 ## v1.0.1 · 18 December 2026
 
 A documentation, teaching and naming release that follows an [independent audit](docs/audit_log.md). The supplied archives are byte-identical to v1.0.0, so analyses that pin their digests are unaffected.

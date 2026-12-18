@@ -2,9 +2,9 @@
 
 [Python notebook](explore_python.ipynb) · [R notebook](explore_r.ipynb) · [Analysis downloads](../analysis/README.md)
 
-Download the notebook and one ZIP ending in `_analysis.zip` to the same directory. Leave the ZIP compressed. Open the notebook in Jupyter, select the matching kernel, set the study code in the first code cell and run all cells. Each study opens with a starter feature and a comparison taken from its study record. For example, keep `hdac1` for the six stem cell profiles of the [first study](../first_study.md), or use `primates_diet` for the [batch example](../worked_examples.md). The notebook does not download or upload data.
+Download the notebook and one ZIP ending in `_analysis.zip` to the same directory. Leave the ZIP compressed. Open the notebook in Jupyter, select the matching kernel, set the study code in the first code cell and run all cells. Keep `irf6` for the six skin profiles of the [first study](../first_study.md) and the [worked example](../worked_examples.md). The default study opens with its starter feature. For another study, set the feature and the two groups in section 4. The notebook does not download or upload data.
 
-Python uses pandas, NumPy and Matplotlib. R uses base R with an IRkernel notebook kernel. Both notebooks check that the identifiers agree, compare the sample distributions, plot a sample PCA and show every value of one feature by group. The saved outputs show the default study, so the results can be read on GitHub without running anything. The [study checks](../validation/README.md) describe inferential models and their limitations. For analyses requiring a different offset or transformation, start from the [supplied values](../curated/README.md).
+Python uses pandas, NumPy and Matplotlib. R uses base R with an IRkernel notebook kernel. Both notebooks check that the identifiers agree, compare the sample distributions, plot a sample PCA and show every value of one feature by group. The saved outputs show the default study, so the results can be read on GitHub without running anything. The [biological checks](../validation/README.md) describe the inferential model for the default study and its limitations. For analyses requiring a different offset or transformation, start from the [supplied values](../curated/README.md).
 
 ## Set up a local environment
 

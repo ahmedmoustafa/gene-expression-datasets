@@ -46,10 +46,16 @@ for m,r,n in zip(catalog,records("studies"),records("normalization")):
     k = m["study"]
     rows = [s for s in profiles if s["study"]==k]
     if (len(rows)!=m["samples"] or len({s["id"] for s in rows})!=len(rows)
-        or sum(bool(s["review"]) for s in rows)!=int(r["review"])
-        or n["analysis_rule"]!=r["rule"] or n["analysis_units"]!=r["units"]
-        or not (root/"qc"/(k+"_qc.svg")).is_file()):
+        or n["analysis_rule"]!=r["rule"] or n["analysis_units"]!=r["units"]):
         raise ValueError(k)
+    # PCA scores, review flags and figures are published for the worked study only.
+    figure = (root/"qc"/(k+"_qc.svg")).is_file()
+    if k=="irf6":
+        complete = figure and all(s["pc1"] and s["pc2"] for s in rows) and r["pc1_pct"] and r["pc2_pct"]
+        if not complete or sum(bool(s["review"]) for s in rows)!=int(r["review"]):
+            raise ValueError(k)
+    elif figure or r["review"] or r["pc1_pct"] or r["pc2_pct"] or any(s["pc1"] or s["pc2"] or s["review"] for s in rows):
+        raise ValueError("Diagnostics are published for irf6 only: "+k)
 print(len(profiles),"profile records checked")
 
 # Verify both direct downloads, anchors and every notebook Markdown link.

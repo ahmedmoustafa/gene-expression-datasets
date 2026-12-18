@@ -12,4 +12,4 @@ The R scripts reconstruct study profiles and check the optional RDS representati
 
 [Normalization audit](../reproducibility.md#normalization-audit) explains how to regenerate the figures and tables with `normalization.py` and independently check the results with `check_normalization.R`. Use `analysis.py` or `analysis.R` for the common preparation step.
 
-[Release checks](../reproducibility.md#release-checks) cover the analysis builder, notebook tests and biological checks. The two R scripts that use the GEO cache verify COVID-19 labels and investigate additional demographic covariates. They publish aggregate results only.
+[Release checks](../reproducibility.md#release-checks) cover the analysis builder, notebook tests and biological checks. `validate_biology.R` computes the published checks for IRF6, the one study with worked results. `check_covid.R` uses the GEO cache to verify the COVID-19 labels and the TPM transformation, and it publishes nothing.
