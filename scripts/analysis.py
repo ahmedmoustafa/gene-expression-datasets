@@ -15,6 +15,10 @@ def prepare_expression(x: pd.DataFrame, study: str, scale: str) -> Analysis:
     """Apply once to supplied values. Preserve labels and the original matrix."""
     if not np.isfinite(x.to_numpy()).all():
         raise ValueError("Expected finite measurements")
+    if study == "medulloblastoma":
+        if scale != "natural log":
+            raise ValueError("Replace obsolete medulloblastoma data with release 2026-12-18.3")
+        return Analysis(x / np.log(2), "log2(signal + 20)", "x / ln(2)")
     if scale == "linear":
         if study == "cognitive_aging":
             if (x < 0).any().any():

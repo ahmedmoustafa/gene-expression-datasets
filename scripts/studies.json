@@ -85,7 +85,7 @@
     "organism": "Human",
     "tissue": "Brain tumor (primary medulloblastoma)",
     "design": "Primary tumors represent the WNT, SHH, Group 3 and Group 4 subgroups. Expression alone cannot establish mutation status.",
-    "processing": "Retained 73 classified profiles. The three omitted GEO records carry SHH OUTLIER or U labels.",
+    "processing": "GEO specifies MAS 5.0 global scaling and a natural-log start transformation. Values are preserved. Divide by ln(2) to change log base for analysis. GSM918607 and GSM918628 define the supplied value as ln(signal + 20). The analysis uses log2(signal + 20). Interpret differences on this shifted scale. Retained 73 classified profiles. The three omitted GEO records carry SHH OUTLIER or U labels.",
     "pmid": "22722829",
     "citation": "Robinson G et al., 2012. Novel mutations target distinct subgroups of medulloblastoma. Nature."
   },

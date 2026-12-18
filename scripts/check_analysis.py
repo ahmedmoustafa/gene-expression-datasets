@@ -22,10 +22,12 @@ for entry in json.loads((root / "curated/catalog.json").read_text()):
         exec(python.replace('"primates_diet"', json.dumps(folder.as_posix())), env)
         x, y = env["x"], env["analysis"]
         assert y.values.index.equals(x.index) and y.values.columns.equals(x.columns)
-        expected = {"cognitive_aging": "log2(x + 1)", "irf6": "log2(x)",
+        expected = {"medulloblastoma": "x / ln(2)", "cognitive_aging": "log2(x + 1)", "irf6": "log2(x)",
                     "hdac1": "log2(x)", "african_apes": "log2(x)"}.get(k, "unchanged")
         assert y.rule == expected
-        if expected == "unchanged":
+        if k == "medulloblastoma":
+            np.testing.assert_allclose(y.values * np.log(2), x, atol=1e-13, rtol=0)
+        elif expected == "unchanged":
             assert y.values.equals(x)
         else:
             np.testing.assert_allclose(np.exp2(y.values), x + int(k == "cognitive_aging"), atol=1e-12, rtol=1e-13)

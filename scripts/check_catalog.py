@@ -27,3 +27,27 @@ for entry in catalog:
     if home.count("/curated/"+k+".zip)")!=1:
         raise ValueError(f"Expected one ZIP link for {k}")
 print(len(docs),"documents and",len(catalog),"study entries checked")
+
+import csv
+def records(name):
+    return list(csv.DictReader(read(f"qc/{name}.tsv").splitlines(),delimiter="\t"))
+
+for table in ("normalization","studies"):
+    data = records(table)
+    if [r["study"] for r in data] != [m["study"] for m in catalog]:
+        raise ValueError(table)
+    for m,r in zip(catalog,data):
+        if r["version"]!=m["version"] or r.get("supplied_scale",r.get("supplied"))!=m["scale"]:
+            raise ValueError(m["study"])
+profiles = records("samples")
+if len(profiles)!=sum(m["samples"] for m in catalog):
+    raise ValueError("Wrong profile count")
+for m,r,n in zip(catalog,records("studies"),records("normalization")):
+    k = m["study"]
+    rows = [s for s in profiles if s["study"]==k]
+    if (len(rows)!=m["samples"] or len({s["id"] for s in rows})!=len(rows)
+        or sum(bool(s["review"]) for s in rows)!=int(r["review"])
+        or n["analysis_rule"]!=r["rule"] or n["analysis_units"]!=r["units"]
+        or not (root/"qc"/(k+".svg")).is_file()):
+        raise ValueError(k)
+print(len(profiles),"profile records checked")

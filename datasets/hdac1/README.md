@@ -14,6 +14,12 @@ Three knockout and three wild-type embryonic stem cell profiles support a compar
 | Groups | WT (3), KO (3) |
 | Scale | linear |
 
+## Normalization
+
+MAS5 global scaling to 500 (documented). All retained intensities are positive. The full profiles have trimmed means close to 500. With three arrays per condition, inspect individual profiles and repeat contrasts leaving one out.
+
+[Sample distributions, PCA and review flags](../../qc/README.md#hdac1) · [Evidence and analysis units](../../qc/normalization.tsv)
+
 ## Curation and interpretation
 
 Preserved all six profiles on the deposited intensity scale. Removed 66 AFFX control probes to separate assay controls from biological features.

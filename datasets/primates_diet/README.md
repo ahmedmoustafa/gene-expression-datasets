@@ -14,6 +14,12 @@ Four dietary groups each contain three animals in each of two batches. The organ
 | Groups | ChimpanzeeDiet (6), FastFoodDiet (6), HumanCafeDiet (6), PelletDiet (6) |
 | Scale | log2 RMA |
 
+## Normalization
+
+RMA quantile normalization (documented). Batch explains 77.1% of variation in PC1 scores in a one-factor model. This percentage applies to PC1 alone. Both flagged profiles are in batch 2. Include batch in the design and check effect directions within each batch. Repeating quantile normalization cannot substitute for modeling batch.
+
+[Sample distributions, PCA and review flags](../../qc/README.md#primates_diet) · [Evidence and analysis units](../../qc/normalization.tsv)
+
 ## Curation and interpretation
 
 Used GSE6297 log2 RMA measurements without rounding or further log transformation. Restored the full platform before excluding controls. Retained batch and replicate identifiers. Removed 64 AFFX control probes to separate assay controls from biological features.

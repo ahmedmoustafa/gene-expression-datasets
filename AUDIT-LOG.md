@@ -1,5 +1,15 @@
 # Expression dataset audit and decision log
 
+## 2026-12-18 · Normalization audit and collection revision 2026-12-18.3
+
+[Prior revision](https://github.com/ahmedmoustafa/gene-expression-datasets/tree/2597d191d3236c79a7219f369afbc3dda39d8782) · [Evidence and decisions for all 12 studies](qc/README.md) · [Reproduction](REPRODUCIBILITY.md#normalization-audit)
+
+- Corrected a log-base error in the GSE37418 catalog, study page, compatibility object and portable metadata. [GSM918607](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM918607) specifies ln(signal + 20). Both readers now divide by ln(2) and reject the earlier label. Convert older estimates and standard errors by dividing by ln(2) when the model is linear on the supplied scale. Recalculate effect cutoffs. The reported MAS5 target conflicts with the reconstructed trimmed mean. Keep both findings visible rather than forcing agreement.
+- Updated the medulloblastoma ZIP to 2026-12-18.3 and refreshed ZIP and RDS checksums. The compatibility schema stays at 2026-12-18.1. Eleven other ZIPs retain their previous bytes and versions. No expression values, annotations, sample labels, original records or sample selections changed.
+- Added per-study evidence and per-profile statistics, distribution plots and PCA. Twenty-two profiles merit review. Distribution flags alone do not justify removal. The two groups of diet arrays show a batch association. Use a batch term where supported by the design. A second global normalization could remove biological variation and was not applied.
+- Verified within-array standardization for leukemia before control removal. Distinguished the IRF6 paper’s dChip processing from the deposited MAS5 matrix. Recorded GEO scaling evidence and unresolved algorithm details for the ape data. The updated scale rules supersede the earlier tally below.
+- Strict reconstruction from 21 verified inputs reproduced all archives and the catalog. R and Python agreed on analysis values within 1e-13. Independent R checks verified medians, IQRs and median correlations for 481 profiles within 1e-7.
+
 ## 2026-12-18 · Common analysis workflow
 
 The [scale rules](curated/README.md#analysis-scales) preserve all distributed matrices and digests. Three positive intensity matrices allow a direct logarithm. Three zeros among the aging measurements motivate a fixed offset of one for that study, including subsets. Six matrices already have log₂-based units. The two remaining studies have meaningful negative values and distinct interpretations. Keeping both representations makes each choice inspectable and avoids double transformation. The [cross-language test](scripts/check_analysis.py) checks identities, labels, reversible transformations and agreement to absolute tolerance 1e-13.

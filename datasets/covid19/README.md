@@ -14,6 +14,12 @@ Hospitalized patients are grouped by COVID-19 status. ICU status is observationa
 | Groups | COVID (100), NONCOVID (26) |
 | Scale | log2(TPM + 1) |
 
+## Normalization
+
+RSEM transcripts per million (documented). TPM accounts for transcript length and library composition through relative abundance. Zero fractions range from 14.4% to 24.8%. Check severity, cell composition and covariates before interpreting differences. Use counts and an appropriate count workflow for count-based inference. Do not quantile normalize the TPM matrix.
+
+[Sample distributions, PCA and review flags](../../qc/README.md#covid19) · [Evidence and analysis units](../../qc/normalization.tsv)
+
 ## Curation and interpretation
 
 Computed log2(TPM + 1) from the deposited supplement at full precision. Excluded 1,154 all-zero genes. Retained all participants without imputing covariates.

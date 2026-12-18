@@ -1,6 +1,6 @@
 # Reproducing the collection
 
-**Release 2026-12-18.2** · [Source records](provenance/README.md) · [Study inventory](curated/catalog.json) · [Decision history](AUDIT-LOG.md)
+**Collection 2026-12-18.3** · [Source records](provenance/README.md) · [Study inventory](curated/catalog.json) · [Decision history](AUDIT-LOG.md)
 
 Record the repository revision with `git rev-parse HEAD` or use GitHub’s copy-commit control. Use the same revision for data, scripts and manifests. The commands below run from the repository root. Choose the check appropriate to your use.
 
@@ -58,3 +58,18 @@ The 18 December 2026 verification used R 4.5.2, Python 3.11.15, NumPy 2.4.6, pan
 ## Reproduce the analysis matrices
 
 From the repository root, run `python3 scripts/check_analysis.py` with the same dependencies. It runs both [examples](curated/README.md) on every archive. It checks labels, transformations, units and agreement to absolute tolerance 1e-13. Save the Git revision of the helpers with your analysis. The supplied ZIP files remain unchanged.
+
+## Normalization audit
+
+The collection revision is 2026-12-18.3. Only the medulloblastoma ZIP has version 2026-12-18.3. The other eleven ZIPs remain at 2026-12-18.2. Use the current checksums for both ZIP and RDS files. All supplied expression tables are identical to the [previous revision](https://github.com/ahmedmoustafa/gene-expression-datasets/tree/2597d191d3236c79a7219f369afbc3dda39d8782).
+
+Run these commands in the release environment after the source rebuild above. Matplotlib is only needed to regenerate the plots. The optional output directory keeps the published reports intact.
+
+```sh
+python -m pip install matplotlib==3.11.0
+python scripts/check_catalog.py
+python scripts/normalization.py ../expression-rebuild/qc
+Rscript --vanilla scripts/check_normalization.R ../expression-rebuild/geo
+```
+
+Compare the regenerated studies.tsv and samples.tsv to the published [QC files](qc/README.md). The R command independently checks published profile statistics against the RDS data and evaluates full profiles before control removal. It reports intensity grids, trimmed means, the ape centering sensitivity, the TPM zero fraction and the batch association. PCA signs are oriented by the largest absolute score. Small numerical or rendering differences can occur across linear algebra and font libraries. The release check for identical bytes applies to ZIPs and the catalog. The normalization evidence table records a human review of processing records. Regenerating figures cannot establish upstream methods.

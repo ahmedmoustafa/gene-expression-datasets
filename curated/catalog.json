@@ -283,11 +283,11 @@
     "bytes": 1539296
   },
   {
-    "version": "2026-12-18.2",
+    "version": "2026-12-18.3",
     "study": "medulloblastoma",
     "source": "GSE37418",
     "platform": "GPL570",
-    "scale": "log2",
+    "scale": "natural log",
     "rows": 54613,
     "samples": 73,
     "controls": 62,
@@ -298,7 +298,7 @@
     "organism": "Human",
     "tissue": "Brain tumor (primary medulloblastoma)",
     "design": "Primary tumors represent the WNT, SHH, Group 3 and Group 4 subgroups. Expression alone cannot establish mutation status.",
-    "processing": "Retained 73 classified profiles. The three omitted GEO records carry SHH OUTLIER or U labels. Removed 62 AFFX control probes to separate assay controls from biological features.",
+    "processing": "GEO specifies MAS 5.0 global scaling and a natural-log start transformation. Values are preserved. Divide by ln(2) to change log base for analysis. GSM918607 and GSM918628 define the supplied value as ln(signal + 20). The analysis uses log2(signal + 20). Interpret differences on this shifted scale. Retained 73 classified profiles. The three omitted GEO records carry SHH OUTLIER or U labels. Removed 62 AFFX control probes to separate assay controls from biological features.",
     "pmid": "22722829",
     "citation": "Robinson G et al., 2012. Novel mutations target distinct subgroups of medulloblastoma. Nature.",
     "groups": {
@@ -312,8 +312,8 @@
     "reuse": "Review the NCBI data policy and any applicable contributor terms at https://www.ncbi.nlm.nih.gov/home/about/policies/",
     "annotation": "Feature IDs are probe sets. The GEO platform annotation preserves multiple assignments separated by ///. Retain the probe ID when a symbol is ambiguous or missing.",
     "archive": "medulloblastoma.zip",
-    "sha256": "75d26f1eb00788a35ecb74475f8b160e6f8d8e10e70ddfd0dec3cb9a44a0bbfc",
-    "bytes": 13966051
+    "sha256": "b5354aace526f536f3c45314b013103cdbfc451a06e6e03d1296102eb763129d",
+    "bytes": 13966393
   },
   {
     "version": "2026-12-18.2",

@@ -22,6 +22,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def readme(m):
+    version = m["version"]
     k = m["study"]
     return f"""# {m['title']}
 
@@ -91,7 +92,7 @@ def build(row):
     info = dict(studies[k])
     for key in ("rows","samples","controls","duplicates","no_symbol","ambiguous"):
         row[key] = int(row[key])
-    m = dict(version=version, **row, **info)
+    m = dict(version="2026-12-18.3" if k=="medulloblastoma" else version, **row, **info)
     with (path/"samples.tsv").open(encoding="utf8") as f:
         m["groups"] = dict(Counter(r["group"] for r in csv.DictReader(f,delimiter="\t")))
     m["source_url"] = package if k=="leukemia" else geo+m["source"]

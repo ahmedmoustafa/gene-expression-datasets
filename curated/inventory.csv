@@ -9,5 +9,5 @@
 "cognitive_aging","GSE9990","GPL341","linear",15866,49,57,0,2298,670
 "covid19","GSE157103","GPL24676","log2(TPM + 1)",18318,126,0,0,0,0
 "huntingtons","GSE8762","GPL570","log2",54613,22,62,0,9505,2214
-"medulloblastoma","GSE37418","GPL570","log2",54613,73,62,0,9505,2214
+"medulloblastoma","GSE37418","GPL570","natural log",54613,73,62,0,9505,2214
 "irf6","GSE5800","GPL1261","linear",45037,6,64,0,5190,1196
