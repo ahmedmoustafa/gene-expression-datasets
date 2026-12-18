@@ -1,0 +1,24 @@
+name: Publish verified collection v1.1.1
+on:
+  push:
+    branches: [publish-verified-v1.1.1]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'ahmedmoustafa/gene-expression-datasets'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Publish the validated revision and verify its tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ahmedmoustafa/gene-expression-datasets
+          TARGET: 0ee49adc85fbe4cda2a30a0061eda9dfd710c82e
+        run: |
+          set -eu
+          test "$(gh api repos/$GH_REPO/commits/main --jq .sha)" = "$TARGET"
+          gh release create v1.1.1 --target "$TARGET" --title "Curated Gene Expression Datasets v1.1.1" --latest --notes "This patch corrects the statistical interpretation in the IRF6 worked example and both notebooks, clarifies comparison-specific variance checks, and provides fixed archive links. All 24 ZIP archives and their checksums remain identical to v1.1.0."
+          test "$(gh api repos/$GH_REPO/git/ref/tags/v1.1.1 --jq .object.sha)" = "$TARGET"
+          gh release view v1.1.1 --json url,tagName,isDraft,isPrerelease
+          test "$(gh api repos/$GH_REPO/releases/latest --jq .tag_name)" = v1.1.1
