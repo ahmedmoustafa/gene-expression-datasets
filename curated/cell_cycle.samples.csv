@@ -1,0 +1,15 @@
+"id","accession","group","hours","position"
+"T0.0","GSM940","elutriation",0,1
+"T0.5","GSM942","elutriation",0.5,2
+"T1.0","GSM910","elutriation",1,3
+"T1.5","GSM969","elutriation",1.5,4
+"T2.0","GSM970","elutriation",2,5
+"T2.5","GSM973","elutriation",2.5,6
+"T3.0","GSM974","elutriation",3,7
+"T3.5","GSM975","elutriation",3.5,8
+"T4.0","GSM976","elutriation",4,9
+"T4.5","GSM984","elutriation",4.5,10
+"T5.0","GSM977","elutriation",5,11
+"T5.5","GSM903","elutriation",5.5,12
+"T6.0","GSM906","elutriation",6,13
+"T6.5","GSM985","elutriation",6.5,14

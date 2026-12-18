@@ -19,8 +19,10 @@ if len(sys.argv) != 2:
 cache = Path(sys.argv[1])
 cache.mkdir(parents=True, exist_ok=True)
 with open("provenance/geo-files.tsv") as manifest:
-    for name, expected, url in list(csv.reader(manifest, delimiter="\t"))[1:]:
-        if Path(name).name != name or not url.startswith("https://ftp.ncbi.nlm.nih.gov/geo/"):
+    entries = list(csv.reader(manifest, delimiter="\t"))[1:]
+with open("provenance/curation-inputs.csv") as manifest:
+    for name, expected, url in entries + list(csv.reader(manifest))[1:]:
+        if Path(name).name != name or not url.startswith(("https://ftp.ncbi.nlm.nih.gov/geo/", "https://bioconductor.org/packages/3.24/data/experiment/src/contrib/")):
             sys.exit("Invalid manifest entry")
         target = cache / name
         if target.exists():

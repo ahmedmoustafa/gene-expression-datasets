@@ -1,0 +1,6 @@
+file,sha256,url
+GPL341.annot.gz,75690184d37006749d3bebec312fd1b95d2dae1dbadc818a52cc7bbec2cb8da7,https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL341/annot/GPL341.annot.gz
+GPL8300.annot.gz,318e71026be4c7c5abafe8c4d87b694d8c8acfc3c87ce6022d12d697482749fe,https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL8nnn/GPL8300/annot/GPL8300.annot.gz
+GPL1261.annot.gz,394c103cf4ca99500d06369e4fb2b9b9bffc2c10fd3cbeb0b0d64c51c3fc95f8,https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL1nnn/GPL1261/annot/GPL1261.annot.gz
+GPL80.annot.gz,60efdfaa032a98cbe0caa0195b6b14a1b51f9e67cab69caa23ed6b92531a29a3,https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL80/annot/GPL80.annot.gz
+golubEsets_1.56.0.tar.gz,44393f85cedefe4d7d3789c04a4998c9432dd3414c9bc990c005249cb39e8c5c,https://bioconductor.org/packages/3.24/data/experiment/src/contrib/golubEsets_1.56.0.tar.gz

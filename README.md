@@ -4,7 +4,11 @@
 
 A collection of published gene expression datasets, mostly from [microarray](https://en.wikipedia.org/wiki/DNA_microarray) and [RNA-seq](https://en.wikipedia.org/wiki/RNA-Seq) studies, packaged for teaching and reproducible analysis.
 
-## Prepare an analysis matrix
+## Start here for student projects
+
+[Download one curated RDS file per study](curated/README.md). Each file contains the matrix, matching sample records, feature annotations and measurement scale. See the [inventory](curated/inventory.csv) and [curation decisions](AUDIT-LOG.md). IRF6 keeps its separate classroom files for the sample matching exercise.
+
+## Working with the archived matrices
 
 After matching the sample key, supply a numeric matrix with unique feature and sample IDs in the original column order. This optional base R step preserves the input, sets aside AFFX controls and retains one copy of each exact expression profile. Review each flagged profile before using the result. See the [decision log and expected dimensions](AUDIT-LOG.md).
 
@@ -29,7 +33,7 @@ Each dataset lives in `datasets/{name}/` and contains:
 - `README.md`: dataset-level documentation, including the source citation, experimental design, sample breakdown, platform, the scale of the matrix (raw intensity, log2, log-ratio), and a one-line `pandas.read_table` snippet for loading
 - Sample sheets / metadata files where applicable (`*.samples.tsv`, `*.meta.csv`)
 
-## Datasets
+## Archived datasets and original scales
 
 Sorted approximately by analytical complexity. The first few are clean two-condition studies that drop into a standard differential-expression pipeline; the later ones include multi-condition designs, large cohorts with covariates, time courses, and RNA-seq.
 
@@ -48,7 +52,7 @@ Sorted approximately by analytical complexity. The first few are clean two-condi
 | [COVID-19](datasets/covid19) | COVID-19 severity (RNA-seq, leukocytes) | Human | 126 (2×2 factorial) | log2(TPM+1) | [33096026](https://pubmed.ncbi.nlm.nih.gov/33096026/) | [GSE157103](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157103) |
 | [Cell cycle (Spellman)](datasets/cell_cycle) | Yeast cell cycle time course | Yeast | 14 time points | Log-ratio | [9843569](https://pubmed.ncbi.nlm.nih.gov/9843569/) | [GSE24](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE24) |
 
-## Loading
+## Loading archived files
 
 Every dataset loads with one URL pattern:
 
