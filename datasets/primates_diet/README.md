@@ -67,3 +67,7 @@ sapply(data[, 1:min(8, ncol(data))],
 ```
 
 Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.
+
+## [GEO verification](../../provenance/README.md)
+
+All 43,014 rows across 24 samples equal ceiling(2^RMA) from the log2 GSE6297 matrix. The reason for omitting 2,087 rows is unknown. Use the GEO values directly on their log2 scale when working from that source.

@@ -4,7 +4,7 @@
 
 ## Background
 
-The linked study examined cell cycle regulation in budding yeast. This teaching file contains 14 ordered profiles, T0.0 through T6.5. Treat Spellman et al. as the biological reference until an exact sample crosswalk is available.
+The linked study examined cell cycle regulation in budding yeast. This teaching file contains 14 ordered profiles, T0.0 through T6.5.
 
 ## Experimental design
 
@@ -23,7 +23,7 @@ The linked study examined cell cycle regulation in budding yeast. This teaching 
 
 ## Notes
 
-There is one observation per time label. Preserve the order and analyze trajectories descriptively. Adjacent columns cannot serve as independent replicates. The teaching labels alone do not establish physical time units, synchronization method, or exact correspondence to a particular series from the linked paper. Report those limitations when comparing patterns.
+There is one observation per time label. Preserve the order and analyze trajectories descriptively. Adjacent columns cannot serve as independent replicates.
 
 ## Load
 
@@ -65,3 +65,7 @@ sapply(data[, 1:min(8, ncol(data))],
 ```
 
 Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.
+
+## [GEO verification](../../provenance/README.md)
+
+The [GSE24](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE24) elutriation samples span 0 to 6.5 hours at 30-minute intervals. Among 4,830 complete, uniquely mapped ORFs, 4,820 agree at every time point. Check the ten discrepancies before interpreting individual trajectories. The other 1,176 teaching rows lack a complete one-to-one comparison.

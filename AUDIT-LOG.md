@@ -75,3 +75,7 @@ The [base R helper](scripts/analysis_view.R) creates a separate matrix in memory
 | huntingtons | 54675 | 22 | 62 | 0 | 54613 | 22 |
 
 Run `Rscript --vanilla scripts/check_analysis_views.R` from a checkout containing the full data objects. See [matrix checks](MATRIX-CHECKS.md) for input validation.
+
+## 2026-12-18 · Original GEO deposits
+
+The [verified sample map, results, transformation rules and exceptions](provenance/README.md) supersede earlier provisional comparisons. Matched 11 series and left leukemia unresolved. Preserve every archived matrix and key so earlier work remains reproducible. Separate source matrices retain precision and allow investigators to assess historical filtering without assigning undocumented selection criteria. Never resolve conflicting yeast measurements by choosing the better result. No subject metadata were imputed. The optional analysis copy remains separate from both sources.

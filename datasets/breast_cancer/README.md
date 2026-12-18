@@ -65,3 +65,7 @@ sapply(data[, 1:min(8, ncol(data))],
 ```
 
 Inspect the sample labels, missing values and range together with the documented processing history. Numeric ranges alone cannot determine the measurement scale.
+
+## [GEO verification](../../provenance/README.md)
+
+All 22,277 probe sets agree exactly across 26 samples in [GSE39976](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE39976). Agreement of measurements does not imply identical statistical methods.
