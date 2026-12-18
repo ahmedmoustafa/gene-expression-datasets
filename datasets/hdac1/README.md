@@ -5,7 +5,7 @@
 [Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/hdac1_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/hdac1.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`hdac1_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md) and the worked examples. The Supplied archive (`hdac1.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`hdac1_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`hdac1.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `hdac1` · Analysis units **log2 intensity** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,14 +23,7 @@ Zupkovitz and colleagues compared mouse embryonic stem cells that lack the gene 
 
 **Predict.** If HDAC1 helps to keep Peg3 switched off, will the Peg3 signal be higher or lower in knockout cells?
 
-<details>
-<summary>Check what the data show</summary>
-
-The mean log₂ intensity is 9.5645 in KO and 8.0946 in WT, so KO minus WT is **+1.47**, a ratio of about 2.77. The [first study](../../first_study.md) works through this calculation and compares the three Peg3 probe sets.
-
-</details>
-
-Both notebooks open with this feature when you enter the study code `hdac1`.
+This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
 
 ## Study record
 
@@ -48,7 +41,7 @@ Both notebooks open with this feature when you enter the study code `hdac1`.
 
 MAS5 global scaling to 500 (documented). All retained intensities are positive. The full profiles have trimmed means close to 500. With three arrays per condition, inspect individual profiles and repeat contrasts leaving one out.
 
-[Sample distributions, PCA and review flags](../../qc/README.md#hdac1) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
+[Normalization record](../../qc/README.md#hdac1) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
 
 ## Curation and interpretation
 

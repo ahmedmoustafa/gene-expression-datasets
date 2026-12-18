@@ -2,6 +2,18 @@
 
 Entries appear newest first. To maintain the log, add a dated entry whenever a study, key, checksum or interpretation changes. Record the source, prior and new values, evidence, remaining uncertainty, commit or PR, and validation outcome. Keep historical files available. Only the Huntington’s matrix received a complete row-by-row comparison against a GEO series matrix during this review. Structural validation of other studies does not establish their full provenance.
 
+## 2026-12-18 · After v1.0.1: worked results limited to IRF6
+
+[Version history](../CHANGELOG.md)
+
+The collection serves a course in which IRF6 is taught in class and the other studies are assigned as projects. Published solutions for the project studies defeat that use. We therefore limited worked results to IRF6. No supplied archive, analysis archive, RDS file, sample table or measurement changed.
+
+- **Teaching.** The first study and the worked example were rewritten for IRF6 (Lor, then all 45,037 probe sets). The four earlier worked examples and the expected results in eleven study records were removed. Both notebooks default to `irf6` and no longer list a starter for other studies.
+- **Validation.** `validate_biology.R` computes IRF6 only: 6,557 raw, 253 BH and 5 Bonferroni discoveries, and the Lor and Irf6 probe sets. The influence, design, COVID-19 and covariate tables and `check_covariates.R` were removed. `check_covid.R` keeps its audit of labels and the TPM transformation and writes no table.
+- **Quality reports.** `normalization.py` still computes every study but publishes PCA scores, review flags and a figure for IRF6 only. `check_catalog.py` fails if these appear for another study. Distribution statistics for all 481 profiles remain.
+- **Observation.** Xist and Y-linked probe sets indicate that WT2 and WT3 are female and the other four IRF6 embryos are male. The sample table does not record sex. The worked example reports this as a partial confound.
+- **Deferred.** `qc/qc_normalization.tsv` and the README inside each analysis archive still contain analysis advice for several studies, including the batch share in the diet study and the names of flagged profiles. Changing them alters analysis archive digests, so they wait for the next release.
+
 ## 2026-12-18 · Collection v1.0.1: teaching materials, file names and independent audit
 
 [Previous release](https://github.com/ahmedmoustafa/gene-expression-datasets/tree/v1.0.0) · [Version history](../CHANGELOG.md)

@@ -5,7 +5,7 @@
 [Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/cognitive_aging_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cognitive_aging.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`cognitive_aging_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md) and the worked examples. The Supplied archive (`cognitive_aging.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`cognitive_aging_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`cognitive_aging.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `cognitive_aging` · Analysis units **log2(intensity + 1)** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,14 +23,7 @@ Kadish and colleagues measured gene expression in the CA1 region of the hippocam
 
 **Predict.** Apoe takes part in cholesterol transport. Do you expect a large or a small change between the youngest and the oldest group, and do you expect it to be gradual?
 
-<details>
-<summary>Check what the data show</summary>
-
-The group means are 13.721 (M3), 13.817 (M6), 13.747 (M9), 13.885 (M12) and 13.918 (M23) in log₂(intensity + 1), so M23 minus M3 is **+0.20**. The change is small and not strictly gradual, and it does not pass adjustment for multiple testing. A second Apoe probe set, `1371288_at`, has values near 2, which is close to background, so its larger difference (+0.33) deserves less trust.
-
-</details>
-
-Both notebooks open with this feature when you enter the study code `cognitive_aging`.
+This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
 
 ## Study record
 
@@ -46,9 +39,9 @@ Both notebooks open with this feature when you enter the study code `cognitive_a
 
 ## Normalization
 
-MAS5 global scaling to 500 (documented). Three zeros motivate log₂(x + 1). Compare an offset of 0.5 for low signals. Check M6_3 within its age group. Keep the deposited age labels.
+MAS5 global scaling to 500 (documented). Three zeros motivate log₂(x + 1). Compare an offset of 0.5 for low signals. Keep the deposited age labels.
 
-[Sample distributions, PCA and review flags](../../qc/README.md#cognitive_aging) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
+[Normalization record](../../qc/README.md#cognitive_aging) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
 
 ## Curation and interpretation
 

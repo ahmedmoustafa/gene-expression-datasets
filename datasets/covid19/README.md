@@ -5,7 +5,7 @@
 [Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/covid19_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/covid19.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`covid19_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md) and the worked examples. The Supplied archive (`covid19.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`covid19_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`covid19.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `covid19` · Analysis units **log2(TPM + 1)** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,14 +23,7 @@ Overmyer and colleagues measured RNA in blood leukocytes from 126 hospitalized p
 
 **Predict.** DEFA4 is produced by neutrophils. If severe illness of any kind raises neutrophil transcripts, how should the comparison look inside the ICU group?
 
-<details>
-<summary>Check what the data show</summary>
-
-The mean is 6.421 in patients with COVID-19 and 4.182 in the others, a difference of **+2.24** in log₂(TPM + 1). The difference remains within the ICU (+2.55) and outside it (+2.21). The [covariate example](../../worked_examples.md#3-covariates-does-severity-explain-the-difference) works through the comparison.
-
-</details>
-
-Both notebooks open with this feature when you enter the study code `covid19`.
+This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
 
 ## Study record
 
@@ -51,7 +44,7 @@ Both notebooks open with this feature when you enter the study code `covid19`.
 
 RSEM transcripts per million (documented). TPM scales each transcript by its length and each library to a total of one million. It does not correct for differences in RNA composition between samples. Zero fractions range from 14.4% to 24.8%. Check severity, cell composition and covariates before interpreting differences. Use counts and an appropriate count workflow for count-based inference. Do not quantile normalize the TPM matrix.
 
-[Sample distributions, PCA and review flags](../../qc/README.md#covid19) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
+[Normalization record](../../qc/README.md#covid19) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
 
 ## Curation and interpretation
 

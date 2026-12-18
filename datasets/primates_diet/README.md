@@ -5,7 +5,7 @@
 [Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/primates_diet_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/primates_diet.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`primates_diet_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md) and the worked examples. The Supplied archive (`primates_diet.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`primates_diet_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`primates_diet.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `primates_diet` · Analysis units **log2 RMA** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,14 +23,7 @@ Somel and colleagues asked whether diet can explain some of the expression diffe
 
 **Predict.** If the two batches differ only by a constant shift, should the difference between two diets be the same in each batch?
 
-<details>
-<summary>Check what the data show</summary>
-
-PelletDiet minus ChimpanzeeDiet is **+3.02** in batch 1 and **+2.32** in batch 2. The direction agrees and the size differs. The [batch example](../../worked_examples.md#1-batch-does-a-diet-effect-hold-in-both-batches) gives the full table and explains why the model needs a batch term.
-
-</details>
-
-Both notebooks open with this feature when you enter the study code `primates_diet`.
+This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
 
 ## Study record
 
@@ -46,9 +39,9 @@ Both notebooks open with this feature when you enter the study code `primates_di
 
 ## Normalization
 
-RMA quantile normalization (documented). Batch explains 77.1% of variation in PC1 scores in a one-factor model. This percentage applies to PC1 alone. Both flagged profiles are in batch 2. Include batch in the design and check effect directions within each batch. Repeating quantile normalization cannot substitute for modeling batch.
+RMA quantile normalization (documented). The arrays were processed in two batches, and the sample table records the batch of every profile.
 
-[Sample distributions, PCA and review flags](../../qc/README.md#primates_diet) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
+[Normalization record](../../qc/README.md#primates_diet) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
 
 ## Curation and interpretation
 

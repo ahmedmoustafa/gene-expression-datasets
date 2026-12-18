@@ -24,4 +24,4 @@ Download one ZIP. The notebooks read it directly. For other software, extract th
 
 The seven unchanged matrices preserve the supplied expression file bytes. Five transformed matrices use 13 decimal places. The [verification script](../scripts/check_release.py) checks every value within 1e-13 and compares both notebooks. The units table identifies the input digest and release. The JSON record includes the original citation and normalization evidence. Each ZIP contains a checksum list for its six payload files.
 
-[Interpretation and caveats](../validation/README.md) · [How to rebuild](../reproducibility.md#release-checks)
+[Checks for the worked study](../validation/README.md) · [How to rebuild](../reproducibility.md#release-checks)

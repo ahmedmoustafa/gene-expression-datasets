@@ -5,7 +5,7 @@
 [Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/huntingtons_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/huntingtons.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`huntingtons_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md) and the worked examples. The Supplied archive (`huntingtons.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`huntingtons_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`huntingtons.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `huntingtons` · Analysis units **log2** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -21,16 +21,9 @@ Runne and colleagues measured RNA in blood lymphocytes from 12 people with Hunti
 |---|---|---|
 | `201631_s_at` (IER3) | HD minus Ctrl | log2 |
 
-**Predict.** The mean difference for IER3 is large. Does a large mean difference guarantee statistical support?
+**Predict.** The authors report a modest increase of IER3. Would a large mean difference guarantee statistical support in a cohort of this size?
 
-<details>
-<summary>Check what the data show</summary>
-
-HD minus Ctrl is **+1.33** log₂ units, but the individual values overlap widely: they range from 5.36 to 10.44 in the HD group and from 4.84 to 7.72 in controls. After adjustment across all 54,613 probe sets, the adjusted P value is close to 1, and no probe set in the study passes the threshold. A screen without discoveries does not show that the groups are the same. It shows that this sample size cannot separate a real difference from variation between people.
-
-</details>
-
-Both notebooks open with this feature when you enter the study code `huntingtons`.
+This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
 
 ## Study record
 
@@ -46,9 +39,9 @@ Both notebooks open with this feature when you enter the study code `huntingtons
 
 ## Normalization
 
-RMA quantile normalization (documented). The correlation screen identifies profiles in both groups. Review the three listed accessions and compare group estimates with each left out in turn. Use individual accession IDs.
+RMA quantile normalization (documented). Use individual accession IDs.
 
-[Sample distributions, PCA and review flags](../../qc/README.md#huntingtons) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
+[Normalization record](../../qc/README.md#huntingtons) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
 
 ## Curation and interpretation
 

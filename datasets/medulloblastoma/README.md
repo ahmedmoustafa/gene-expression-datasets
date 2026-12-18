@@ -5,7 +5,7 @@
 [Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/medulloblastoma_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/medulloblastoma.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`medulloblastoma_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md) and the worked examples. The Supplied archive (`medulloblastoma.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`medulloblastoma_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`medulloblastoma.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `medulloblastoma` · Analysis units **log2(signal + 20)** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,14 +23,7 @@ Robinson and colleagues profiled primary medulloblastomas, a childhood brain tum
 
 **Predict.** GLI1 is switched on by Sonic hedgehog (SHH) signaling. In which subgroup should it be highest?
 
-<details>
-<summary>Check what the data show</summary>
-
-The subgroup means are 9.209 (SHH), 6.065 (G3), 6.031 (WNT) and 6.004 (G4) in log₂(signal + 20), so SHH minus WNT is **+3.18**. Only the SHH subgroup stands out. Because 20 was added to the signal before the logarithm, a difference of 3.18 means that signal plus 20 is about nine times higher, and the ratio of the signals themselves is somewhat larger.
-
-</details>
-
-Both notebooks open with this feature when you enter the study code `medulloblastoma`.
+This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
 
 ## Study record
 
@@ -46,9 +39,9 @@ Both notebooks open with this feature when you enter the study code `medulloblas
 
 ## Normalization
 
-MAS5 global scaling, reported target 100 (documented). The sample records specify ln(signal + 20). Divide by ln(2) to express the same data as log₂(signal + 20). A one-unit difference refers to a doubling of shifted signal. The inverse natural log recovers a 0.1 intensity grid far more often than the inverse base-2 log. The reconstructed trimmed mean of the unshifted signal is near 500, so the reported target of 100 remains inconsistent with the deposit. Do not rescale to either target. Review the flagged profiles within subgroup.
+MAS5 global scaling, reported target 100 (documented). The sample records specify ln(signal + 20). Divide by ln(2) to express the same data as log₂(signal + 20). A one-unit difference refers to a doubling of shifted signal. The inverse natural log recovers a 0.1 intensity grid far more often than the inverse base-2 log. The reconstructed trimmed mean of the unshifted signal is near 500, so the reported target of 100 remains inconsistent with the deposit. Do not rescale to either target.
 
-[Sample distributions, PCA and review flags](../../qc/README.md#medulloblastoma) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
+[Normalization record](../../qc/README.md#medulloblastoma) · [Evidence and analysis units](../../qc/qc_normalization.tsv)
 
 ## Curation and interpretation
 
