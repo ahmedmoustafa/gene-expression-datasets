@@ -15,26 +15,20 @@ y = prepare_expression(a$expression,k,a$scale)$values
 s = qc[qc$study==k,]
 stopifnot(identical(s$id,colnames(y)),identical(d$id,s$id),identical(sort(unique(d$group)),sort(target[1:2])))
 flagged = s$id[nzchar(s$review)]
-# One two-sided, equal-variance t test per feature, as ordinary least squares on
-# an indicator of the first group. With two groups this equals the nested F test.
-d$target_indicator = as.numeric(d$group==target[1])
-design = model.matrix(~target_indicator,d)
-stopifnot(qr(design)$rank==ncol(design),colnames(design)[2]=="target_indicator")
-fit = lm.fit(design,t(y))
-df = nrow(design)-ncol(design)
-sigma2 = colSums(fit$residuals^2)/df
-se = sqrt(sigma2*solve(crossprod(design))[2,2])
-usable = sigma2>1e-18/df & is.finite(se)
-effect = fit$coefficients[2,]
-p = rep(NA_real_,nrow(y))
-p[usable] = 2*pt(-abs(effect[usable]/se[usable]),df)
+# One two-sided Welch t test per feature, the default of t.test, as in the notebook.
+first = y[,d$group==target[1],drop=FALSE]
+second = y[,d$group==target[2],drop=FALSE]
+effect = rowMeans(first)-rowMeans(second)
+test = function(i,...) t.test(first[i,],second[i,],...)$p.value
+p = sapply(seq_len(nrow(y)),test)
 q = p.adjust(p,"BH")
-# Verify the signed effects independently as differences of group means.
-reference = rowMeans(y[,d$group==target[1],drop=FALSE])-rowMeans(y[,d$group==target[2],drop=FALSE])
-stopifnot(max(abs(reference-effect))<1e-10)
-groups = data.frame(study=k,n=nrow(d),groups=length(unique(d$group)),tested=sum(usable),
-                    raw_hits=sum(p[usable]<.05),bh_hits=sum(q[usable]<=.05),
-                    bonferroni_hits=sum(p.adjust(p,"bonferroni")[usable]<=.05),flags=length(flagged))
+# The classical test with equal variances, reported for comparison only.
+p_equal = sapply(seq_len(nrow(y)),test,var.equal=TRUE)
+stopifnot(all(is.finite(p)),all(is.finite(p_equal)))
+groups = data.frame(study=k,n=nrow(d),groups=length(unique(d$group)),tested=length(p),
+                    raw_hits=sum(p<.05),bh_hits=sum(q<=.05),
+                    bonferroni_hits=sum(p.adjust(p,"bonferroni")<=.05),
+                    equal_variance_bh_hits=sum(p.adjust(p_equal,"BH")<=.05),flags=length(flagged))
 j = which(a$features$symbol %in% target[-(1:2)])
 stopifnot(length(j)==4)
 markers = data.frame(study=k,contrast=paste(target[1:2],collapse="-"),n=nrow(d),symbol=a$features$symbol[j],

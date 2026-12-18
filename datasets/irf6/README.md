@@ -2,10 +2,10 @@
 
 **Do skin differentiation markers change together after the knockout?**
 
-[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/irf6_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/irf6.zip) · [Notebook](../../notebooks/irf6_analysis.ipynb) · [All studies](../../README.md#study-catalog)
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/irf6_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/irf6.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`irf6_analysis.zip`) is ready for the [notebook](../../notebooks/irf6_analysis.ipynb), the [first study](../../first_study.md) and the [worked example](../../worked_examples.md). The Supplied archive (`irf6.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`irf6_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md), the [first study](../../first_study.md) and the [worked example](../../worked_examples.md). The Supplied archive (`irf6.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `irf6` · Analysis units **log2 intensity** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -30,7 +30,7 @@ The log₂ intensities are 14.00, 13.40 and 13.84 in KO and 16.91, 16.84 and 16.
 
 </details>
 
-The [notebook](../../notebooks/irf6_analysis.ipynb) starts from this feature and continues with the whole array.
+The [notebooks](../../notebooks/README.md) start from this feature and continue with the whole array.
 
 ## Study record
 

@@ -77,10 +77,10 @@ Compare the regenerated studies.tsv and samples.tsv to the published [QC files](
 
 ## Release checks
 
-Run from the repository root with R and Python on the path. Use the supplied requirements above and install Matplotlib and nbformat in the same Python environment. The release checks read the distributed files. Only the COVID-19 source check needs the verified input cache from the full rebuild.
+Run from the repository root with R and Python on the path. Use the supplied requirements above and install Matplotlib, SciPy, seaborn and nbformat in the same Python environment. The release checks read the distributed files. Only the COVID-19 source check needs the verified input cache from the full rebuild.
 
 ```sh
-python -m pip install matplotlib nbformat
+python -m pip install matplotlib scipy seaborn nbformat
 python scripts/check_catalog.py
 python scripts/check_release.py
 python scripts/check_testable.py
@@ -92,4 +92,4 @@ Rscript --vanilla scripts/check_covid.R ../expression-source-cache
 
 Use fresh output directories. Compare the regenerated checksums in ../prepared-check with [the analysis digest list](analysis/analysis_checksums.sha256). The v1.0.1 analysis archives were built on Linux with Python 3.13.18, NumPy 2.5.3, pandas 3.0.5 and zlib-ng 1.3.1, so a build with another compression library can produce different bytes from identical tables. Compression and last-bit arithmetic can vary by platform. For each prepared matrix the release test checks that every label matches and every measurement agrees with independent R and Python preparation to absolute tolerance 1e-13. The seven identity transformations retain the original compressed matrix. The five transformed matrices use 13 digits after the decimal point.
 
-The [workflow](.github/workflows/validate.yml) runs the notebook code cells in order using Python and Rscript locally on the runner. It runs the IRF6 notebook and checks its main results. It reads all 12 analysis archives directly and checks every value. It also recomputes the IRF6 tests from the release. The source-level COVID-19 label check is separate because it uses the original downloads. A successful run verifies the specified calculations. It cannot establish the validity of every claim in the papers.
+The [workflow](.github/workflows/validate.yml) runs the notebook code cells in order using Python and Rscript locally on the runner. It runs the R and Python notebooks on IRF6 and checks that both give the same main results. It reads all 12 analysis archives directly and checks every value. It also recomputes the IRF6 tests from the release. The source-level COVID-19 label check is separate because it uses the original downloads. A successful run verifies the specified calculations. It cannot establish the validity of every claim in the papers.

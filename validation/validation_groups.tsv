@@ -1,2 +1,2 @@
-study	n	groups	tested	raw_hits	bh_hits	bonferroni_hits	flags
-irf6	6	2	45037	6557	253	5	0
+study	n	groups	tested	raw_hits	bh_hits	bonferroni_hits	equal_variance_bh_hits	flags
+irf6	6	2	45037	5097	9	2	253	0
