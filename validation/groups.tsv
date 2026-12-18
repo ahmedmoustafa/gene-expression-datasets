@@ -1,0 +1,12 @@
+study	n	groups	tested	bh_hits	flags
+african_apes	38	3	12557	3269	0
+breast_cancer	26	3	22215	1365	1
+cognitive_aging	49	5	15866	167	1
+covid19	124	2	18313	8464	9
+hdac1	6	2	12422	123	0
+huntingtons	22	2	54613	0	3
+irf6	6	2	45037	253	0
+leukemia	38	2	7071	596	1
+medulloblastoma	73	4	54613	20570	3
+parkinsons	59	2	22215	0	1
+primates_diet	24	4	45037	1038	2
