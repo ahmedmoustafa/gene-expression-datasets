@@ -2,10 +2,10 @@
 
 **How do irradiated lymphocytes from BRCA2 carriers compare with those from noncarriers?**
 
-[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/breast_cancer_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/breast_cancer.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/breast_cancer_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/breast_cancer.zip) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`breast_cancer_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`breast_cancer.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`breast_cancer_analysis.zip`) is ready for plots and models. The Supplied archive (`breast_cancer.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `breast_cancer` · Analysis units **log2** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,7 +23,7 @@ Salmon and colleagues collected lymphocytes from women who carry a BRCA1 mutatio
 
 **Predict.** Choose one carrier group before you look at the data. Is YTHDF3 higher or lower in BRCA2 carriers than in controls?
 
-This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
+This study is supplied without a worked result.
 
 ## Study record
 

@@ -2,10 +2,10 @@
 
 **How do expression patterns vary among the four tumor subgroups?**
 
-[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/medulloblastoma_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/medulloblastoma.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/medulloblastoma_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/medulloblastoma.zip) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`medulloblastoma_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`medulloblastoma.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`medulloblastoma_analysis.zip`) is ready for plots and models. The Supplied archive (`medulloblastoma.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `medulloblastoma` · Analysis units **log2(signal + 20)** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,7 +23,7 @@ Robinson and colleagues profiled primary medulloblastomas, a childhood brain tum
 
 **Predict.** GLI1 is switched on by Sonic hedgehog (SHH) signaling. In which subgroup should it be highest?
 
-This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
+This study is supplied without a worked result.
 
 ## Study record
 

@@ -2,10 +2,10 @@
 
 **Is an age-related change gradual across all five groups?**
 
-[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/cognitive_aging_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cognitive_aging.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/cognitive_aging_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cognitive_aging.zip) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`cognitive_aging_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`cognitive_aging.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`cognitive_aging_analysis.zip`) is ready for plots and models. The Supplied archive (`cognitive_aging.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `cognitive_aging` · Analysis units **log2(intensity + 1)** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,7 +23,7 @@ Kadish and colleagues measured gene expression in the CA1 region of the hippocam
 
 **Predict.** Apoe takes part in cholesterol transport. Do you expect a large or a small change between the youngest and the oldest group, and do you expect it to be gradual?
 
-This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
+This study is supplied without a worked result.
 
 ## Study record
 

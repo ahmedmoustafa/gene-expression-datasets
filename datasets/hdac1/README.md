@@ -2,10 +2,10 @@
 
 **Do different Peg3 probes agree about the effect of the knockout?**
 
-[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/hdac1_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/hdac1.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/hdac1_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/hdac1.zip) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`hdac1_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`hdac1.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`hdac1_analysis.zip`) is ready for plots and models. The Supplied archive (`hdac1.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `hdac1` · Analysis units **log2 intensity** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,7 +23,7 @@ Zupkovitz and colleagues compared mouse embryonic stem cells that lack the gene 
 
 **Predict.** If HDAC1 helps to keep Peg3 switched off, will the Peg3 signal be higher or lower in knockout cells?
 
-This study is supplied without a worked result. Enter the study code, the feature and the two groups in section 4 of either [notebook](../../notebooks/README.md) to plot the values.
+This study is supplied without a worked result.
 
 ## Study record
 

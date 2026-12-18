@@ -2,7 +2,7 @@
 
 [Worked example](../first_study.md) · [Notebooks](../notebooks/README.md) · [Source tables](../curated/README.md) · [SHA-256](analysis_checksums.sha256) · [Machine-readable index](analysis_index.tsv)
 
-Download one ZIP. The notebooks read it directly. For other software, extract the ZIP and read `analysis.tsv.gz` as a gzip-compressed, tab-separated text file. Preserve IDs as text. The first column identifies features. The remaining columns follow the IDs in `samples.tsv`. The rows follow `features.tsv`.
+Download one ZIP. The notebooks read the IRF6 archive. For other software, extract the ZIP and read `analysis.tsv.gz` as a gzip-compressed, tab-separated text file. Preserve IDs as text. The first column identifies features. The remaining columns follow the IDs in `samples.tsv`. The rows follow `features.tsv`.
 
 > [!IMPORTANT]
 > The analysis rule has already been applied. Read `units.tsv` before interpreting effects. Use the supplied edition if you want to change the transformation. Never combine these studies as if they shared the same measurement system.
@@ -22,6 +22,6 @@ Download one ZIP. The notebooks read it directly. For other software, extract th
 | [Parkinson’s disease in blood](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/parkinsons_analysis.zip) | unchanged | log2 | 7.4 MB |
 | [Diet and liver expression](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/primates_diet_analysis.zip) | unchanged | log2 RMA | 9.0 MB |
 
-The seven unchanged matrices preserve the supplied expression file bytes. Five transformed matrices use 13 decimal places. The [verification script](../scripts/check_release.py) checks every value within 1e-13 and compares both notebooks. The units table identifies the input digest and release. The JSON record includes the original citation and normalization evidence. Each ZIP contains a checksum list for its six payload files.
+The seven unchanged matrices preserve the supplied expression file bytes. Five transformed matrices use 13 decimal places. The [verification script](../scripts/check_release.py) checks every value within 1e-13 and runs both notebooks on IRF6. The units table identifies the input digest and release. The JSON record includes the original citation and normalization evidence. Each ZIP contains a checksum list for its six payload files.
 
 [Checks for the worked study](../validation/README.md) · [How to rebuild](../reproducibility.md#release-checks)

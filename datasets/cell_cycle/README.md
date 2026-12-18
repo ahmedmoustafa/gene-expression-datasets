@@ -2,10 +2,10 @@
 
 **When does a selected transcript reach its highest observed value?**
 
-[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/cell_cycle_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cell_cycle.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
+[Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/cell_cycle_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/cell_cycle.zip) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`cell_cycle_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md). The Supplied archive (`cell_cycle.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`cell_cycle_analysis.zip`) is ready for plots and models. The Supplied archive (`cell_cycle.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `cell_cycle` · Analysis units **signed log ratio** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -23,7 +23,7 @@ Spellman and colleagues synchronized yeast cultures so that the cells passed thr
 
 **Predict.** CLB2 encodes a mitotic cyclin. Should its values change smoothly over time or jump between neighboring time points?
 
-This study is supplied without a worked result. Enter the study code and the feature in section 4 of either [notebook](../../notebooks/README.md) to plot the values in time order.
+This study is supplied without a worked result.
 
 ## Study record
 

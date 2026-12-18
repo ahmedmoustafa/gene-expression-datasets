@@ -1,6 +1,6 @@
 # Teaching guide
 
-[First study](first_study.md) · [Worked examples](worked_examples.md) · [Notebooks](notebooks/README.md) · [Glossary](glossary.md) · [Study catalog](README.md#study-catalog)
+[First study](first_study.md) · [Worked example](worked_examples.md) · [Notebooks](notebooks/README.md) · [Glossary](glossary.md) · [Study catalog](README.md#study-catalog)
 
 This guide is for instructors. It maps each study to a learning objective and a starter feature, so that an exercise can be chosen by what students should learn and not by the disease or organism.
 
@@ -25,7 +25,7 @@ flowchart LR
 
 ## Choose a study by objective
 
-Levels follow the design. **Level 1** studies compare two groups. **Level 2** studies add several groups, a batch or a zero-handling decision. **Level 3** studies add covariates, time order, cross-species measurement or a null result. The time is an estimate for one guided session with the notebook, and it has not been measured in a classroom.
+Levels follow the design. **Level 1** studies compare two groups. **Level 2** studies add several groups, a batch or a zero-handling decision. **Level 3** studies add covariates, time order, cross-species measurement or a null result. The time is an estimate for one guided session, and it has not been measured in a classroom.
 
 | Level | Study and code | Students learn to | Starter feature and contrast | Time |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Worked results are published for IRF6 only. The [first study](first_study.md) so
 
 ## Prerequisites
 
-Students need the meaning of a mean, a logarithm and a scatter plot. The first study introduces everything else. Level 2 and level 3 exercises assume that students have completed the first study and can run a notebook. An exercise that screens all features also assumes a first course in statistical testing.
+Students need the meaning of a mean, a logarithm and a scatter plot. The first study introduces everything else. Level 2 and level 3 exercises assume that students have completed the first study and can run the IRF6 notebook. An exercise that screens all features also assumes a first course in statistical testing.
 
 ## A short exercise on excluding samples
 

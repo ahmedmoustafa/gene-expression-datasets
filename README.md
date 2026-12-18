@@ -9,7 +9,7 @@ This collection brings together **12 published studies and 481 expression profil
 | Your goal | Start here |
 |---|---|
 | Read an expression matrix for the first time | [Compare six mouse skin samples](first_study.md). The example needs no software and takes about 20 minutes. |
-| Analyze a study in R or Python | Download an **Analysis** archive from the catalog and open it in the [R](notebooks/explore_r.ipynb) or [Python](notebooks/explore_python.ipynb) notebook. |
+| Explore the first study in R or Python | Download the IRF6 **Analysis** archive and open it in the [R](notebooks/explore_r.ipynb) or [Python](notebooks/explore_python.ipynb) notebook. |
 | Go from one probe set to the whole array | Follow the [worked example](worked_examples.md), which tests every probe set of the first study and adjusts for multiple testing. |
 | Teach with real data | Choose an exercise by learning objective in the [teaching guide](teaching_guide.md). |
 | Change the preprocessing or review a publication | Download a **Supplied** archive, which keeps the scale of the public deposit. |
