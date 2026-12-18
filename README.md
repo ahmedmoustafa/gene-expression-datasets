@@ -2,15 +2,14 @@
 
 This collection brings together **12 published studies and 481 expression profiles** for teaching and for method evaluation: 11 microarray studies and one RNA sequencing study, covering five organisms. Each study is distributed as a ZIP archive that contains the measurements, a sample table, a feature table and a record of the source. Every archive has the same layout, so one piece of code reads all twelve.
 
-[First study](first_study.md) · [Study catalog](#study-catalog) · [Worked example](worked_examples.md) · [Notebooks](notebooks/README.md) · [Teaching guide](teaching_guide.md) · [Glossary](glossary.md) · [Citation and reuse](reuse_and_citation.md)
+[Study catalog](#study-catalog) · [IRF6 worked example](irf6_worked_example.md) · [Notebooks](notebooks/README.md) · [Teaching guide](teaching_guide.md) · [Glossary](glossary.md) · [Citation and reuse](reuse_and_citation.md)
 
 ## Where to begin
 
 | Your goal | Start here |
 |---|---|
-| Read an expression matrix for the first time | [Compare six mouse skin samples](first_study.md). The example needs no software and takes about 20 minutes. |
+| Learn the analysis step by step | Follow the [IRF6 worked example](irf6_worked_example.md). It starts with one gene that you can compute by hand and continues to the whole array, as questions with hidden answers. |
 | Run a complete analysis in R or Python | Download the IRF6 **Analysis** archive and open the [R](notebooks/irf6_analysis_r.ipynb) or [Python](notebooks/irf6_analysis_python.ipynb) notebook. Both go from the data files to a biological conclusion. |
-| Understand each step of the analysis | Follow the [worked example](worked_examples.md), which discusses the same analysis as a set of questions. |
 | Teach with real data | Choose an exercise by learning objective in the [teaching guide](teaching_guide.md). |
 | Change the preprocessing or review a publication | Download a **Supplied** archive, which keeps the scale of the public deposit. |
 

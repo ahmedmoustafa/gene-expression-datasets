@@ -1,6 +1,6 @@
 # IRF6 analysis notebooks
 
-[R notebook](irf6_analysis_r.ipynb) · [Python notebook](irf6_analysis_python.ipynb) · [First study](../first_study.md) · [Worked example](../worked_examples.md)
+[R notebook](irf6_analysis_r.ipynb) · [Python notebook](irf6_analysis_python.ipynb) · [IRF6 worked example](../irf6_worked_example.md)
 
 Each notebook is one complete gene expression analysis. It takes the Irf6 knockout study from the data files to a biological conclusion: scale check, sample clustering and PCA, a test for every probe set, multiple testing, a volcano plot, a candidate list, a heatmap, gene families and a comparison with the original paper.
 

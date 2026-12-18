@@ -1,6 +1,6 @@
 # Glossary
 
-[First study](first_study.md) · [Worked examples](worked_examples.md) · [Data dictionary](curated/data_dictionary.md)
+[IRF6 worked example](irf6_worked_example.md) · [Data dictionary](curated/data_dictionary.md)
 
 The terms below are used throughout the collection. Each definition is limited to the meaning used here.
 

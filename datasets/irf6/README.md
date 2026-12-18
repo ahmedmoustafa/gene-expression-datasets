@@ -5,7 +5,7 @@
 [Analysis ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/analysis/irf6_analysis.zip) · [Supplied ZIP](https://raw.githubusercontent.com/ahmedmoustafa/gene-expression-datasets/main/curated/irf6.zip) · [Notebooks](../../notebooks/README.md) · [All studies](../../README.md#study-catalog)
 
 > [!IMPORTANT]
-> **Two editions, same IDs.** The Analysis archive (`irf6_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md), the [first study](../../first_study.md) and the [worked example](../../worked_examples.md). The Supplied archive (`irf6.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
+> **Two editions, same IDs.** The Analysis archive (`irf6_analysis.zip`) is ready for the [notebooks](../../notebooks/README.md), and the [IRF6 worked example](../../irf6_worked_example.md). The Supplied archive (`irf6.zip`) keeps the deposited scale. If a course or another notebook asks for the study ZIP by its code, download the Supplied archive.
 
 Study code `irf6` · Analysis units **log2 intensity** · [Scale and file definitions](../../curated/data_dictionary.md)
 
@@ -26,7 +26,7 @@ Ingraham and colleagues studied mice that lack the transcription factor IRF6. In
 <details>
 <summary>Check what the data show</summary>
 
-The log₂ intensities are 14.00, 13.40 and 13.84 in KO and 16.91, 16.84 and 16.66 in WT, so KO minus WT is **−3.06**. Every KO value lies below every WT value, which agrees with the loss of loricrin reported in the paper. The original analysis paired each knockout embryo with a littermate. The deposit does not identify the pairs, so the samples must be analyzed as two independent groups. The [first study](../../first_study.md) works through this calculation, and the [worked example](../../worked_examples.md) extends it to the whole array.
+The log₂ intensities are 14.00, 13.40 and 13.84 in KO and 16.91, 16.84 and 16.66 in WT, so KO minus WT is **−3.06**. Every KO value lies below every WT value, which agrees with the loss of loricrin reported in the paper. The original analysis paired each knockout embryo with a littermate. The deposit does not identify the pairs, so the samples must be analyzed as two independent groups. The [IRF6 worked example](../../irf6_worked_example.md) works through this calculation and extends it to the whole array.
 
 </details>
 

@@ -10,9 +10,9 @@ The collection publishes worked results for one study, [Irf6 knockout in embryon
 |---|---|---|
 | [Ingraham et al., 2006](https://pmc.ncbi.nlm.nih.gov/articles/PMC2082114/) | All three Lor probe sets were lower in knockout skin (−3.06, −2.63 and −0.39), consistent with the reported loss of loricrin. One passed adjustment. The Irf6 probe set was lower in every knockout sample (−3.99) and did not pass adjustment. | Unpaired Welch t test on MAS5 values with three profiles per genotype. The deposited table does not supply a verified pairing key or the original dChip model. The expression values indicate that all three knockout embryos and one wild-type embryo are male, so sex is partly confounded with genotype. |
 
-[Screen summary](validation_groups.tsv) · [Feature results](validation_markers.tsv) · [Worked example](../worked_examples.md)
+[Screen summary](validation_groups.tsv) · [Feature results](validation_markers.tsv) · [Worked example](../irf6_worked_example.md)
 
-The screen tested 45,037 probe sets with Welch's t test. Raw P values below 0.05 were found for 5,097, and 9 passed BH adjustment at 0.05. Two passed Bonferroni adjustment. The [quality report](../qc/README.md#irf6) flags no profile in this study, so no influence analysis was run. With the equal-variance t test in place of Welch's test, 253 probe sets pass BH adjustment. The [worked example](../worked_examples.md) explains each of these numbers.
+The screen tested 45,037 probe sets with Welch's t test. Raw P values below 0.05 were found for 5,097, and 9 passed BH adjustment at 0.05. Two passed Bonferroni adjustment. The [quality report](../qc/README.md#irf6) flags no profile in this study, so no influence analysis was run. With the equal-variance t test in place of Welch's test, 253 probe sets pass BH adjustment. The [worked example](../irf6_worked_example.md) explains each of these numbers.
 
 The feature table lists every probe set whose symbol is exactly Lor or Irf6, including the one that disagrees in size. Each effect is KO minus WT in log₂ intensity. `p` is the raw two-sided P value and `contrast_q` is its BH adjustment across all 45,037 probe sets.
 

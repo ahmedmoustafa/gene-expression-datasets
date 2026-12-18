@@ -9,7 +9,7 @@
 
 | Reader task | Problem identified | Revision and acceptance check |
 |---|---|---|
-| Interpret the first matrix | Earlier examples assumed familiarity with probes, units and logarithms. | A [six-profile example](../first_study.md) introduces the biological question before the operation. It includes the numbers, a prediction, feedback, a reversed contrast and a second probe. Both calculations were tested in both languages. |
+| Interpret the first matrix | Earlier examples assumed familiarity with probes, units and logarithms. | A [six-profile example](../irf6_worked_example.md) introduces the biological question before the operation. It includes the numbers, a prediction, feedback, a reversed contrast and a second probe. Both calculations were tested in both languages. |
 | Choose a study | A long file list left the reader to infer what each dataset could answer. | Added a goal-based opening, common catalog headings, study questions and a teaching guide organized by learning objective. Each study has two named downloads with matching IDs. |
 | Learn without a specific programming language | Reading the data required separate preparation code to get comparable analysis units. | Added precomputed tables with units, independent file checks and equivalent notebooks. A reader can use the six-profile example without a kernel. |
 | Evaluate evidence | Statistical discoveries could be mistaken for independent biological confirmation. | Linked the original studies and separated directional agreement, sample influence, null findings, design limitations and missing validation data. |
