@@ -1,6 +1,6 @@
 # Analysis matrices
 
-[Worked example](../first_study.md) · [Notebooks](../notebooks/README.md) · [Source tables](../curated/README.md) · [SHA-256](analysis_checksums.sha256) · [Machine-readable index](analysis_index.tsv)
+[Worked example](../irf6_worked_example.md) · [Notebooks](../notebooks/README.md) · [Source tables](../curated/README.md) · [SHA-256](analysis_checksums.sha256) · [Machine-readable index](analysis_index.tsv)
 
 Download one ZIP. The notebooks read the IRF6 archive. For other software, extract the ZIP and read `analysis.tsv.gz` as a gzip-compressed, tab-separated text file. Preserve IDs as text. The first column identifies features. The remaining columns follow the IDs in `samples.tsv`. The rows follow `features.tsv`.
 
