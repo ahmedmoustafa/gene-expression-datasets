@@ -1,0 +1,21 @@
+name: Validate both editions
+on:
+  push:
+    branches: [validate-irf6-tables]
+permissions:
+  contents: read
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m pip install scipy numpy pandas
+          python scripts/check_irf6_tables.py
