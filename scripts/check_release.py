@@ -83,7 +83,7 @@ stopifnot(abs(means["KO"]-means["WT"]+3.05743235841)<1e-8,
           nrow(significant)==9, nrow(candidates)==1463,
           sum(p.adjust(p_equal,method="BH")<=0.05)==253,
           identical(pct[1:2],c(27.0,21.0)))
-cat("CHECK",sprintf("%.12g",c(difference,p)),"\\n")
+cat("CHECK",sprintf("%.12g",c(difference,p,q,bonferroni,p_equal,pct)),"\\n")
 '''
 root = Path.cwd()
 with tempfile.TemporaryDirectory() as tmp:
@@ -108,5 +108,13 @@ with tempfile.TemporaryDirectory() as tmp:
     assert (env["stats"].false_discovery_control(env["p_equal"],method="bh")<=0.05).sum()==253
     assert list(env["pct"][:2])==[27.0,21.0]
     # R and Python must agree on every difference and every P value.
-    np.testing.assert_allclose(other,np.concatenate([env["difference"].to_numpy(),env["p"]]),rtol=1e-8,atol=1e-12)
+    np.testing.assert_allclose(other,np.concatenate([env["difference"].to_numpy(),env["p"],env["q"],env["bonferroni"],env["p_equal"],env["pct"]]),rtol=1e-8,atol=1e-12)
+    assert len(env["pct"])==6 and env["pct"][5]==0
+    # Six centered points on a line give one component carrying all variance.
+    line = np.outer(np.arange(6, dtype=float), [1., 2., -1.])
+    singular = np.linalg.svd(line-line.mean(axis=0), compute_uv=False)
+    assert np.isclose(singular[0]**2 / (singular**2).sum(), 1.)
+    prose = (root/"irf6_worked_example.md").read_text()
+    assert "first component cannot carry" not in prose
+    assert "27.0%" in prose and "21.0%" in prose
 print("notebooks verified",flush=True)
