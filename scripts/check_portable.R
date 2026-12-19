@@ -1,6 +1,8 @@
 path=commandArgs(TRUE)[1]
 k=basename(path)
-a=readRDS(file.path("curated",paste0(k,".rds")))
+args=commandArgs(TRUE)
+objects=if(length(args)==2) args[2] else "curated"
+a=readRDS(file.path(objects,paste0(k,".rds")))
 tab=function(file,types="character")read.delim(file.path(path,file),quote="",check.names=FALSE,
     colClasses=types,na.strings="",stringsAsFactors=FALSE)
 for(field in c("samples","features")){

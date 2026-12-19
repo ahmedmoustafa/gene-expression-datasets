@@ -46,4 +46,4 @@ for m in catalog:
         for table,name in [(s,"samples"),(f,"features")]:
             table.to_csv(d/(name+".check"),sep="\t",index=False,lineterminator="\n",quoting=3)
             assert (d/(name+".check")).read_bytes()==(d/(name+".tsv")).read_bytes()
-        subprocess.run(["Rscript","--vanilla","scripts/check_portable.R",str(d)],check=True)
+        subprocess.run(["Rscript","--vanilla","scripts/check_portable.R",str(d),*sys.argv[2:]],check=True)
