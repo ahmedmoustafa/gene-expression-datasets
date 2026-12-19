@@ -38,7 +38,7 @@ git lfs pull
 python scripts/reproduce.py --cache ../expression-source-cache --out ../expression-rebuild
 ```
 
-Use a new output path each time. The source cache is reusable. On first use, the script retrieves the [16 GEO inputs](provenance/geo_files.tsv) and [five additional inputs](provenance/curation_inputs.csv). An altered input stops the build. Investigate its provenance before revising a hash. If a source is unavailable, supply the exact checksummed file in the cache.
+Use a new output path each time. The source cache is reusable. On first use, the script retrieves the [16 GEO inputs](provenance/geo_files.tsv) and [five additional inputs](provenance/curation_inputs.csv). An altered input stops the build. Investigate its provenance before revising a hash. If the primary Bioconductor server is unavailable, the downloader tries the Dortmund mirror for the same package and verifies the original SHA-256 digest. If neither server responds, supply the exact checksummed file in the cache.
 
 | Stage | Evidence |
 |---|---|
@@ -51,6 +51,8 @@ Use a new output path each time. The source cache is reusable. On first use, the
 The output includes intermediate R objects for the source comparison and compatibility, staged tables and distributable archives. Only the TSV files, metadata and documentation belong in the ZIP. A missing Biobase installation can produce a namespace warning while reading the historical Golub object. The script reads its stored arrays and labels and checks every reconstructed value against the archived matrix.
 
 ## Reproducing exact bytes
+
+For a comparison across operating systems, add `--portable` to the reconstruction command. The released ZIPs must still match their published checksums. Each export must reproduce its own R object's numbers exactly when read in Python. The two builds must agree on row and column identifiers, ordering and all metadata. Only the comparison between the released and rebuilt expression values permits an absolute difference up to 10⁻¹³. The script reports the count and maximum difference for each affected matrix. Without this flag, the uncompressed tables must match byte for byte.
 
 Add `--strict` to the full command to compare the finished ZIP files and catalog byte for byte. The default rebuild also checks each uncompressed table and document. Compression libraries, serialization and numerical implementations can vary by platform. A byte mismatch requires investigation even if the numeric checks pass.
 
@@ -83,6 +85,7 @@ Run from the repository root with R and Python on the path. Use the supplied req
 python -m pip install matplotlib scipy seaborn nbformat
 python scripts/check_catalog.py
 python scripts/check_release.py
+python scripts/check_irf6_tables.py
 python scripts/check_testable.py
 python scripts/build_analysis.py ../prepared-check
 Rscript --vanilla scripts/validate_biology.R ../biology-check
