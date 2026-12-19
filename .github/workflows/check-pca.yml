@@ -1,0 +1,28 @@
+name: Validate both editions
+on:
+  push:
+    branches: [check-pca-release]
+permissions:
+  contents: read
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base
+          python -m pip install -r scripts/requirements.txt scipy matplotlib seaborn nbformat
+      - run: |
+          python scripts/check_catalog.py
+          python scripts/check_release.py > /tmp/test.log 2>&1 || { tail -25 /tmp/test.log; exit 1; }
+          tail -3 /tmp/test.log
+      - if: always()
+        run: python references.py
