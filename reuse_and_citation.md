@@ -4,13 +4,13 @@ Cite the original article and the specific data source for each study. Record th
 
 For example, a methods section might describe the diet data as follows.
 
-> We analyzed mouse liver expression from Somel et al. (2008), GEO GSE6297, using the supplied primates_diet archive (input revision 2026-12-18.2) from Curated Gene Expression Datasets, version 1.1.1 (Moustafa, 2026). We used the deposited log₂ RMA values after exclusion of array controls.
+> We analyzed mouse liver expression from Somel et al. (2008), GEO GSE6297, using the supplied primates_diet archive (input revision 2026-12-18.2) from Curated Gene Expression Datasets, version 1.1.2 (Moustafa, 2026). We used the deposited log₂ RMA values after exclusion of array controls.
 
 Add the commit and digest to the analysis record, together with any subsequent filtering or modeling.
 
 ## Versions
 
-Record the collection version and input revision. Collection v1.1.1 reuses every v1.1.0 ZIP unchanged. The Analysis build label therefore remains v1.1.0. The **collection version** (v1.1.1) covers the repository as a whole: documents, notebooks, scripts and the analysis archives. The **input revision** (2026-12-18.2, or 2026-12-18.3 for medulloblastoma) identifies the measurements in a supplied archive and appears in its `study.tsv`. The supplied archives did not change between v1.0.0 and v1.1.0. The analysis archives were rebuilt for v1.0.1 under new file names and again for v1.1.0 with shorter notes, each time with the same values.
+Record the collection version and input revision. Collection v1.1.2 reuses every v1.1.0 ZIP unchanged. The Analysis build label therefore remains v1.1.0. The **collection version** (v1.1.2) covers the repository as a whole: documents, notebooks, scripts and the analysis archives. The **input revision** (2026-12-18.2, or 2026-12-18.3 for medulloblastoma) identifies the measurements in a supplied archive and appears in its `study.tsv`. The supplied archives did not change between v1.0.0 and v1.1.0. The analysis archives were rebuilt for v1.0.1 under new file names and again for v1.1.0 with shorter notes, each time with the same values.
 
 ## Scope of the repository license
 
@@ -22,9 +22,9 @@ The repository carries a [CC0 1.0 dedication](LICENSE) for rights held by the co
 
 The profiles are suitable for research and method evaluation. They do not constitute clinical validation. Avoid attempts to identify participants.
 
-## Collection v1.1.1
+## Collection v1.1.2
 
-Suggested citation for the collection: Moustafa A. Curated Gene Expression Datasets. Version 1.1.1. 2026. [Repository](https://github.com/ahmedmoustafa/gene-expression-datasets). Add the specific study record, archive edition, digest and original paper. The [citation file](CITATION.cff) identifies the collection. No DOI is asserted.
+Suggested citation for the collection: Moustafa A. Curated Gene Expression Datasets. Version 1.1.2. 2026. [Repository](https://github.com/ahmedmoustafa/gene-expression-datasets). Add the specific study record, archive edition, digest and original paper. The [citation file](CITATION.cff) identifies the collection. No DOI is asserted.
 
 ### Source and rights review
 

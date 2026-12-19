@@ -1,5 +1,9 @@
 # Change history
 
+## v1.1.2 · 19 December 2026
+
+Corrected the interpretation of the first principal component in the IRF6 example. Six centered samples permit up to five nonzero components. The observed 27.0% is specific to these data. Added checks of the numerical example and cross-language agreement. All 24 study archives, the notebook calculations and the study identifiers are unchanged.
+
 ## v1.1.1 · 18 December 2026
 
 Corrected the IRF6 interpretation, clarified comparison-specific variance checks and added permanent download links. The R and Python notebooks now explain the complete-null expectation, false discovery rate and uncertainty in sex inferred from expression. The worked example gives the KO/WT ratio in the correct direction. Both archive editions and their SHA-256 digests are unchanged from v1.1.0.

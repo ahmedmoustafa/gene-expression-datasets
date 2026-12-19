@@ -75,7 +75,7 @@ KO minus WT for the Irf6 probe set is **−3.99**, and every KO value lies below
 
 The pairwise Pearson correlations between samples range from 0.896 to 0.930. Correlations within a genotype (0.910 to 0.930) are only slightly higher than correlations between genotypes (0.896 to 0.914). In a principal component analysis, the first component carries 27.0% of the variation and separates the three KO samples from the three WT samples. The second component carries 21.0% and the third 18.6%, and neither separates the genotypes. No sample stands apart from its group, and the [quality report](qc/README.md#irf6) flags none.
 
-With six samples, the first component cannot carry most of the variation: sample-to-sample noise across 45,037 probe sets is spread over all five available components.
+With six samples, centering each probe set leaves at most five principal components with nonzero variance. The first component can still explain all the variation if the six samples lie on a single straight line. In these data, it explains 27.0%. The first two components together explain about 48.0%, so the two-dimensional plot leaves out more than half of the variation.
 
 </details>
 
