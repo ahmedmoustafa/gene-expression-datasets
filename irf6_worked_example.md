@@ -201,6 +201,24 @@ Nine probe sets are too few to show which processes change. To describe patterns
 
 **Common error.** Ranking by P value and describing the top of the list as "the most changed genes".
 
+### Why did an earlier exercise select 276 probe sets?
+
+An earlier classroom exercise kept rows with an absolute KO minus WT log2 difference of at least 2 and a two-sided Welch P value of at most 0.01. A difference of +2 means four times the WT geometric mean. A difference of −2 means one quarter of it. Predict whether this rule will retain the *Irf6* probe before checking the overlap.
+
+| Selection rule | Biological probe sets |
+|---|---:|
+| Absolute log2 difference ≥ 2 | 1,051 |
+| Raw P ≤ 0.01 | 1,563 |
+| Both cutoffs | 276 |
+| Welch BH adjusted P ≤ 0.05 | 9 |
+| Both cutoffs and BH adjusted P ≤ 0.05 | 6 |
+
+Of the 276 exploratory candidates, 95 have higher and 181 have lower signal in KO. Probe `1418301_at` passes the two exploratory cutoffs. Its adjusted P value of about 0.279 keeps it out of the nine BH discoveries. Conversely, the small change for *Triobp* passes BH but misses the effect cutoff. The two lists answer different questions.
+
+The original 45,101-row table contains 64 technical controls. One control meets the raw P cutoff alone, giving 1,564 rows at that step. The curated matrix excludes controls and already uses log2 values. The final 276 IDs agree in both versions. Adjust P values across the full biological family before inspecting selected rows.
+
+**Try the comparison.** Rank all 45,037 probe sets by absolute effect and then by raw P value. Retain the sign and break ties by probe ID. Only `1449959_x_at` (*Lce1h*) appears in both top tens. Inspect the individual embryo values to explain how a large change can have weaker statistical evidence.
+
 ## 8. Read the biology
 
 A list of probe sets is not yet a result. Ask whether related genes change together and whether the changes fit the phenotype.

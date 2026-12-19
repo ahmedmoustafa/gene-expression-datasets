@@ -2,6 +2,10 @@
 
 Entries appear newest first. To maintain the log, add a dated entry whenever a study, key, checksum or interpretation changes. Record the source, prior and new values, evidence, remaining uncertainty, commit or PR, and validation outcome. Keep historical files available. The early comparison scope is historical. The current [source comparison](../provenance/geo_comparison.csv) lists the study-specific coverage and selection rules.
 
+## 19 December 2026 · Historical IRF6 selection
+
+Added a comparison in [the worked example](../irf6_worked_example.md) to distinguish the earlier fourfold and raw Welch screen from multiplicity correction. Local R 4.5.0 reproduced the archived 276 probe identifiers in order on the original matrix and after excluding 64 controls. The lists contain 95 higher and 181 lower signals. Six of nine biological Welch BH discoveries also meet the exploratory cutoffs. The two top-ten rankings share one probe. The 2025 course archive is the historical reference. No curated values, input files, release tags or project assignments changed.
+
 ## 19 December 2026 · Collection v1.1.2
 
 **PCA interpretation.** The IRF6 example incorrectly attributed the first component's 27.0% to a mathematical restriction imposed by six samples. Centering limits the rank to five. Six points on a line can still have 100% of their variance on the first component. The [release check](https://github.com/ahmedmoustafa/gene-expression-datasets/actions/runs/50450265459) tests this example and compares the R and Python notebooks across 45,037 probe sets. The comparison includes effects, Welch and pooled P values, BH and Bonferroni adjustments and PCA percentages. An [independent table check](https://github.com/ahmedmoustafa/gene-expression-datasets/actions/runs/50450486087) reproduced 79 displayed numerical entries at their reported precision. The paper column remains an attributed literature comparison.
