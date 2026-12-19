@@ -1,0 +1,29 @@
+name: Publish and verify v1.1.2
+on:
+  push:
+    branches: [publish-112-verified]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2fea27b507be761a40ca0d09b0a34940e1ae9b26
+          persist-credentials: false
+      - name: Verify tag target and publish maintenance release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          test "$(git rev-parse HEAD)" = "2fea27b507be761a40ca0d09b0a34940e1ae9b26"
+          python scripts/check_catalog.py
+          (cd analysis && sha256sum -c analysis_checksums.sha256)
+          (cd curated && sha256sum -c supplied_checksums.sha256)
+          if ! gh release view v1.1.2 > /dev/null 2>&1; then
+            gh release create v1.1.2 --target "2fea27b507be761a40ca0d09b0a34940e1ae9b26" --title "v1.1.2 · IRF6 principal component interpretation" --latest --notes "Corrects the explanation of how sample count constrains PCA. The observed first component explains 27.0% in these six samples. Adds cross-language and worked-table regression checks. All 24 study ZIPs and notebook calculations are unchanged."
+          fi
+          test "$(gh api repos/ahmedmoustafa/gene-expression-datasets/commits/v1.1.2 --jq .sha)" = "2fea27b507be761a40ca0d09b0a34940e1ae9b26"
+          test "$(gh api repos/ahmedmoustafa/gene-expression-datasets/releases/latest --jq .tag_name)" = v1.1.2
+          echo "RESULT v1.1.2 latest at 2fea27b507be761a40ca0d09b0a34940e1ae9b26"
