@@ -1,0 +1,34 @@
+name: Validate both editions
+on:
+  push:
+    branches: [audit-data-1219]
+permissions:
+  contents: read
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base
+          python -m pip install -r scripts/requirements.txt scipy matplotlib seaborn nbformat
+      - name: Reproduce the tables and notebook results
+        run: |
+          failed=0
+          for task in "check_catalog.py" "check_matrices.py" "reproduce.py" "check_release.py" "check_testable.py"; do
+            if python scripts/$task > /tmp/$task.log 2>&1; then echo "RESULT $task passed"; tail -3 /tmp/$task.log; else tail -12 /tmp/$task.log; failed=1; fi
+          done
+          Rscript --vanilla scripts/validate_biology.R ../bio-check
+          python scripts/compare_validation.py ../bio-check
+          exit "$failed"
+      - name: Rebuild from source downloads
+        if: always()
+        run: python scripts/reproduce.py --cache ../source-cache --out ../rebuilt
