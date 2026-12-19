@@ -1,0 +1,21 @@
+name: Validate both editions
+on:
+  push:
+    branches: [verify-public-candidate]
+permissions:
+  contents: read
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - run: |
+          python scripts/check_catalog.py
+          python -m pip install playwright
+      - run: python review.py
+        env:
+          GH_TOKEN: ${{ github.token }}
