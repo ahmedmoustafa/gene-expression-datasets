@@ -15,7 +15,10 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--cache", type=Path, help="download or reuse checksummed inputs")
 parser.add_argument("--out", type=Path, help="new directory for a full reconstruction")
 parser.add_argument("--strict", action="store_true", help="require byte-identical ZIP archives")
+parser.add_argument("--portable", action="store_true", help="allow only documented floating-point differences in a cross-platform rebuild")
 args = parser.parse_args()
+if args.portable and (not args.out or args.strict):
+    parser.error("--portable requires a full rebuild without --strict")
 if bool(args.out) != bool(args.cache) or (args.strict and not args.out):
     parser.error("Use --cache and --out together for a rebuild. --strict requires a rebuild.")
 if not __debug__:
@@ -58,7 +61,7 @@ if args.out:
     run("export_tables.R",work,tables)
     run("matrices.py",tables)
     run("package_studies.py",tables,archives)
-    run("check_portable.py",archives)
+    run("check_portable.py",archives,work)
     for m in json.loads((release/"supplied_catalog.json").read_text(encoding="utf8")):
         name=m["archive"]
         with zipfile.ZipFile(release/name) as a, zipfile.ZipFile(archives/name) as b:
@@ -70,6 +73,17 @@ if args.out:
                 left,right=a.read(member),b.read(member)
                 if member.endswith(".gz"):
                     left,right=gzip.decompress(left),gzip.decompress(right)
+                if args.portable and member.endswith("/expression.tsv.gz") and left!=right:
+                    import io, pandas as pd, numpy as np
+                    def matrix(buf):
+                        return pd.read_csv(io.BytesIO(buf),sep="\\t",index_col=0,dtype={"id":str},
+                                           na_filter=False,float_precision="round_trip")
+                    x,y=matrix(left),matrix(right)
+                    assert x.index.equals(y.index) and x.columns.equals(y.columns)
+                    delta=np.abs(x.to_numpy()-y.to_numpy())
+                    print(name,"different numeric entries",np.count_nonzero(delta),"max absolute error",delta.max(),flush=True)
+                    assert np.isfinite(delta).all() and delta.max()<=1e-13
+                    continue
                 if left!=right:
                     sys.exit("Table or documentation mismatch: "+member)
         if args.strict:

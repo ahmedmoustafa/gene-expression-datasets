@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import urllib.request
+import urllib.error
 from pathlib import Path
 
 def digest(path):
@@ -31,7 +32,15 @@ with open("provenance/curation_inputs.csv") as manifest:
         else:
             with tempfile.TemporaryDirectory(dir=cache) as folder:
                 tmp = Path(folder) / name
-                with urllib.request.urlopen(url, timeout=180) as src, tmp.open("wb") as out:
+                try:
+                    response = urllib.request.urlopen(url, timeout=180)
+                except urllib.error.URLError:
+                    if not url.startswith("https://bioconductor.org/packages/3.24/"):
+                        raise
+                    mirror = url.replace("https://bioconductor.org/", "https://bioconductor.statistik.tu-dortmund.de/", 1)
+                    print("Checking the Bioconductor mirror against the original digest", name, flush=True)
+                    response = urllib.request.urlopen(mirror, timeout=180)
+                with response as src, tmp.open("wb") as out:
                     shutil.copyfileobj(src, out)
                 if digest(tmp) != expected:
                     sys.exit(f"Check GEO revision for {name} before updating the manifest.")
