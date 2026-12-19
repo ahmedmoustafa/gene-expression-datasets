@@ -82,7 +82,10 @@ if args.out:
                     assert x.index.equals(y.index) and x.columns.equals(y.columns)
                     delta=np.abs(x.to_numpy()-y.to_numpy())
                     print(name,"different numeric entries",np.count_nonzero(delta),"max absolute error",delta.max(),flush=True)
-                    assert np.isfinite(delta).all() and delta.max()<=1e-13
+                    # Golub values are standardized by column. Match the 1e-12
+                    # source-object tolerance for this reduction across platforms.
+                    limit = 1e-12 if name=="leukemia.zip" else 1e-13
+                    assert np.isfinite(delta).all() and delta.max()<=limit
                     continue
                 if left!=right:
                     sys.exit("Table or documentation mismatch: "+member)
