@@ -1,6 +1,6 @@
-# Collection v1.1.0 through v1.1.2 downloads
+# Collection v1.1.0 through v1.1.3 downloads
 
-These links use the v1.1.0 release commit because the archive bytes are identical in all three releases. Verify your download using the matching checksum list. The Analysis edition includes the recommended scale transformation. The Supplied edition preserves the source scale.
+These links use the v1.1.0 release commit because the archive bytes are identical in all four releases. Verify your download using the matching checksum list. The Analysis edition includes the recommended scale transformation. The Supplied edition preserves the source scale.
 
 | Study | Organism | Profiles | Features | Supplied scale | ZIP downloads |
 |---|---|---:|---:|---|---|
