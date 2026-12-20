@@ -2,6 +2,12 @@
 
 Entries appear newest first. To maintain the log, add a dated entry whenever a study, key, checksum or interpretation changes. Record the source, prior and new values, evidence, remaining uncertainty, commit or PR, and validation outcome. Keep historical files available. The early comparison scope is historical. The current [source comparison](../provenance/geo_comparison.csv) lists the study-specific coverage and selection rules.
 
+## 20 December 2026 · Validation runner maintenance
+
+[Run 50647315690](https://github.com/ahmedmoustafa/gene-expression-datasets/actions/runs/50647315690) passed with a Node.js 20 deprecation warning for checkout v4 and setup-python v5. Updated the validation workflow to [checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) and [setup-python v7.1.0](https://github.com/actions/setup-python/releases/tag/v7.1.0). Both pinned action manifests declare Node.js 24. Python 3.11, read-only permissions, disabled credential persistence, Git LFS checks and all validation commands remain unchanged.
+
+This maintenance change leaves the v1.1.3 tag, study archives, notebooks and downstream release pins intact. The [validation history](https://github.com/ahmedmoustafa/gene-expression-datasets/actions/workflows/validate.yml) records the pull request and main runs. Check the job annotations as well as the exit status when reviewing runner changes.
+
 ## Collection v1.1.3 · 20 December 2026
 
 The v1.1.2 tag (2fea27b) preceded the historical comparison merged in [PR #26](https://github.com/ahmedmoustafa/gene-expression-datasets/pull/26) at 0a3808a. Release v1.1.3 includes that text without changing the calculations. Updated the citation files, version checks, download guide and collection documentation. Verified the two archive sets against the preceding tag. The 12 studies and 481 profiles are unchanged. The fixed v1.1.0 archive links continue to identify the same bytes. The collection version identifies the documentation as well as the data. External study limitations and the documented yeast discrepancies remain unchanged. See the [release record](https://github.com/ahmedmoustafa/gene-expression-datasets/releases/tag/v1.1.3) for verification details.
