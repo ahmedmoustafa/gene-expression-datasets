@@ -2,6 +2,10 @@
 
 Entries appear newest first. To maintain the log, add a dated entry whenever a study, key, checksum or interpretation changes. Record the source, prior and new values, evidence, remaining uncertainty, commit or PR, and validation outcome. Keep historical files available. The early comparison scope is historical. The current [source comparison](../provenance/geo_comparison.csv) lists the study-specific coverage and selection rules.
 
+## Collection v1.1.3 · 20 December 2026
+
+The v1.1.2 tag (2fea27b) preceded the historical comparison merged in [PR #26](https://github.com/ahmedmoustafa/gene-expression-datasets/pull/26) at 0a3808a. Release v1.1.3 includes that text without changing the calculations. Updated the citation files, version checks, download guide and collection documentation. Verified the two archive sets against the preceding tag. The 12 studies and 481 profiles are unchanged. The fixed v1.1.0 archive links continue to identify the same bytes. The collection version identifies the documentation as well as the data. External study limitations and the documented yeast discrepancies remain unchanged. See the [release record](https://github.com/ahmedmoustafa/gene-expression-datasets/releases/tag/v1.1.3) for verification details.
+
 ## 19 December 2026 · Historical IRF6 selection
 
 Added a comparison in [the worked example](../irf6_worked_example.md) to distinguish the earlier fourfold and raw Welch screen from multiplicity correction. Local R 4.5.0 reproduced the archived 276 probe identifiers in order on the original matrix and after excluding 64 controls. The lists contain 95 higher and 181 lower signals. Six of nine biological Welch BH discoveries also meet the exploratory cutoffs. The two top-ten rankings share one probe. The 2025 course archive is the historical reference. No curated values, input files, release tags or project assignments changed.

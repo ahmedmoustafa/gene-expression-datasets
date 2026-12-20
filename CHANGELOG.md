@@ -1,5 +1,9 @@
 # Change history
 
+## v1.1.3 · 20 December 2026
+
+Published the [historical IRF6 comparison](irf6_worked_example.md) from [PR #26](https://github.com/ahmedmoustafa/gene-expression-datasets/pull/26). The exploratory fourfold and raw Welch screen selected 276 probe sets. Nine passed the Benjamini–Hochberg threshold and six met both criteria. All 24 study ZIPs, measurements, annotations, notebooks and analysis code are unchanged from v1.1.2.
+
 ## v1.1.2 · 19 December 2026
 
 Corrected the interpretation of the first principal component in the IRF6 example. Six centered samples permit up to five nonzero components. The observed 27.0% is specific to these data. Added checks of the numerical example and cross-language agreement. All 24 study archives, the notebook calculations and the study identifiers are unchanged.
